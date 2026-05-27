@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Smoke-test BiMark and MPAC generation on Qwen2.5-1.5B-Instruct, then evaluate clean 8-bit extraction and perplexity."
+milestone: method_runs
+notes: "Run a larger 12-prompt, 100-token BiMark vs MPAC reproduction and evaluate extraction plus perplexity."

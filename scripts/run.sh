@@ -14,7 +14,7 @@ set -e
 cd /home/user
 
 export TOKENIZERS_PARALLELISM=false
-export NUM_PROMPTS=4
-export MAX_NEW_TOKENS=80
+export NUM_PROMPTS=12
+export MAX_NEW_TOKENS=100
 
 bash scripts/reproduce.sh

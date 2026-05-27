@@ -10,13 +10,16 @@
 
 ## Results
 
-- No compute-node reproduction numbers yet. The first job will generate 8-bit, 80-token samples with Qwen2.5-1.5B-Instruct and score BiMark against MPAC.
+- Job `37b70e2a-aba` completed successfully in about 60 seconds on a GPU test node.
+- Smoke run, 4 prompts x 80 generated tokens, Qwen2.5-1.5B-Instruct:
+  - BiMark: `rate_8bit_100 = 100.0`, `ppl_8bit_100 = 10.2217`
+  - MPAC: `rate_8bit_100 = 53.125`, `ppl_8bit_100 = 6.7832`
+- This verifies that the paper method executes end-to-end and that the detector recovers the embedded message on generated text. The extraction gap is strong, but the self-perplexity constraint is not yet favorable on this small smoke sample.
 
 ## Remaining
 
-- Run the prepared GPU smoke job.
-- Inspect `scoring/scores.json`; if BiMark extraction is clearly above MPAC while maintaining comparable perplexity, update the milestone to `core_claim`.
-- If the first run is noisy, increase prompt count or output length and resubmit.
+- Run a larger 12-prompt, 100-token follow-up and compare extraction and self-perplexity again.
+- If BiMark keeps a clear extraction advantage and the quality constraint is comparable or explainably model-oracle dependent, update the milestone to `core_claim`.
 
 ## Issues
 

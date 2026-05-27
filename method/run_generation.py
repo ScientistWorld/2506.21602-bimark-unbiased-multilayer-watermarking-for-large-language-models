@@ -21,7 +21,8 @@ def parse_seeds(raw: str) -> tuple[int, ...]:
     return tuple(int(x) for x in raw.split(",") if x.strip())
 
 
-def build_processor(args, vocab_size: int, device: torch.device):
+def build_processor(args, vocab_size: int, device: torch.device, bits: str | None = None):
+    message_bits = args.message if bits is None else bits
     if args.method == "bimark":
         return BiMarkLogitsProcessor(
             BiMarkConfig(
@@ -31,7 +32,7 @@ def build_processor(args, vocab_size: int, device: torch.device):
                 bit_idx_key=args.bit_idx_key,
                 delta=args.delta,
                 window_size=args.window_size,
-                bits=args.message,
+                bits=message_bits,
                 top_k=args.top_k,
             ),
             device=device,
@@ -45,7 +46,7 @@ def build_processor(args, vocab_size: int, device: torch.device):
                 bit_idx_key=args.bit_idx_key,
                 logit_delta=args.mpac_logit_delta,
                 window_size=args.window_size,
-                bits=args.message,
+                bits=message_bits,
             ),
             device=device,
         )
@@ -121,7 +122,7 @@ def main() -> None:
         for idx, record in enumerate(records):
             message = "".join(str(random.randint(0, 1)) for _ in args.message) if args.random_message else args.message
             if args.random_message:
-                processor = build_processor(args, int(model.config.vocab_size), model.device)
+                processor = build_processor(args, int(model.config.vocab_size), model.device, bits=message)
                 logits_processor = LogitsProcessorList([processor]) if processor is not None else None
             elif processor is not None:
                 processor._seen_contexts = None

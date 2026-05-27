@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -20,5 +20,10 @@
 - Added a local implementation of the paper method, an MPAC baseline, reusable prompt data, standalone evaluation, environment dependencies, and run/download scripts.
 - Prepared the first GPU smoke job to verify end-to-end generation and scoring.
 
+### [2026-05-27 19:40] - method_runs
+- Job `37b70e2a-aba` completed successfully on one GPU test node.
+- BiMark and MPAC generated 8-bit, 80-token samples with Qwen2.5-1.5B-Instruct and the evaluator wrote `scoring/scores.json`.
+- Smoke result: BiMark extraction was 100.0%, MPAC extraction was 53.125%; BiMark self-perplexity was higher than MPAC on this tiny run, so the quality constraint needs a larger follow-up before claiming `core_claim`.
+
 ## Stop Justification
-- Not stopped; first compute job is being submitted.
+- Not stopped; submitting a larger 100-token follow-up run to test the core claim more robustly.

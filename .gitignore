@@ -183,6 +183,7 @@ events.out.tfevents.*
 catboost_info/
 .aim/
 .neptune/
+scoring/bimark_eval_details*.json
 
 # Python tool caches
 .pytest_cache/
