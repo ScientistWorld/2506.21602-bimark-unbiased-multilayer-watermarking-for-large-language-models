@@ -302,6 +302,9 @@ def mean(values: list[float]) -> float:
 def method_name_from_params(raw_params: dict[str, Any]) -> str:
     raw_method = str(raw_params.get("method", "bimark")).lower()
     if raw_method == "mpac":
+        logit_delta = float(raw_params.get("mpac_logit_delta", 1.0))
+        if abs(logit_delta - 1.5) < 1e-9:
+            return "mpac_1_5"
         return "mpac_1"
     if raw_method == "bimark":
         return "bimark"

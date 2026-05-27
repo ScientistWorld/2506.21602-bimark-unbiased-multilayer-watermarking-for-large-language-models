@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run a larger 12-prompt, 100-token BiMark vs MPAC reproduction and evaluate extraction plus perplexity."
+notes: "Run 12-prompt, 100-token BiMark against MPAC-1.0 and MPAC-1.5 to check extraction and quality trade-offs."

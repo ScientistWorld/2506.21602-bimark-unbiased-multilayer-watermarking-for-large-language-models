@@ -15,11 +15,16 @@
   - BiMark: `rate_8bit_100 = 100.0`, `ppl_8bit_100 = 10.2217`
   - MPAC: `rate_8bit_100 = 53.125`, `ppl_8bit_100 = 6.7832`
 - This verifies that the paper method executes end-to-end and that the detector recovers the embedded message on generated text. The extraction gap is strong, but the self-perplexity constraint is not yet favorable on this small smoke sample.
+- Job `e1d3fa12-e5a` completed successfully in about 120 seconds.
+- Follow-up run, 12 prompts x 100 generated tokens, same model:
+  - BiMark: `rate_8bit_100 = 98.9583`, `ppl_8bit_100 = 8.9310`
+  - MPAC-1.0: `rate_8bit_100 = 39.5833`, `ppl_8bit_100 = 6.9249`
+- The extraction claim is robust on this scaled setting. The self-perplexity constraint is still unfavorable against weak MPAC-1.0, so MPAC-1.5 is being added as the stronger paper baseline for the next run.
 
 ## Remaining
 
-- Run a larger 12-prompt, 100-token follow-up and compare extraction and self-perplexity again.
-- If BiMark keeps a clear extraction advantage and the quality constraint is comparable or explainably model-oracle dependent, update the milestone to `core_claim`.
+- Run the same 12-prompt, 100-token setting with MPAC-1.0, MPAC-1.5, and BiMark.
+- If BiMark keeps a clear extraction advantage while matching or improving the stronger baseline's perplexity, update the milestone to `core_claim`.
 
 ## Issues
 

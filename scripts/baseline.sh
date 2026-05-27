@@ -11,13 +11,14 @@
 # You can decide what this baseline script should do yourself.
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh <output-dir> <mpac-logit-delta>
 
 set -e
 
 cd /home/user
 
 OUT_DIR="${1:-outputs/mpac_1}"
+MPAC_LOGIT_DELTA="${2:-1.0}"
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 NUM_PROMPTS="${NUM_PROMPTS:-8}"
 MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-100}"
@@ -30,7 +31,7 @@ python method/run_generation.py \
   --num-prompts "$NUM_PROMPTS" \
   --max-new-tokens "$MAX_NEW_TOKENS" \
   --message 01011010 \
-  --mpac-logit-delta 1.0 \
+  --mpac-logit-delta "$MPAC_LOGIT_DELTA" \
   --partition-seeds 11 \
   --top-k 50 \
   --temperature 1.0

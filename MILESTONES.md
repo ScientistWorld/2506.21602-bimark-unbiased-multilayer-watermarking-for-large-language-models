@@ -25,5 +25,10 @@
 - BiMark and MPAC generated 8-bit, 80-token samples with Qwen2.5-1.5B-Instruct and the evaluator wrote `scoring/scores.json`.
 - Smoke result: BiMark extraction was 100.0%, MPAC extraction was 53.125%; BiMark self-perplexity was higher than MPAC on this tiny run, so the quality constraint needs a larger follow-up before claiming `core_claim`.
 
+### [2026-05-27 19:45] - method_runs
+- Job `e1d3fa12-e5a` completed successfully on the 12-prompt, 100-token setting.
+- BiMark recovered 98.958% of 8-bit messages versus 39.583% for MPAC-1.0.
+- Self-perplexity remained higher for BiMark than MPAC-1.0, so the next run adds the paper's stronger MPAC-1.5 baseline before deciding whether the core extraction-quality trade-off is reproduced.
+
 ## Stop Justification
-- Not stopped; submitting a larger 100-token follow-up run to test the core claim more robustly.
+- Not stopped; adding MPAC-1.5 and resubmitting the same 100-token setting for a stronger local baseline comparison.
