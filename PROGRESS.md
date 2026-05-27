@@ -53,11 +53,17 @@
 - The lower BiMark delta improved quality versus the earlier stronger perturbation but did not consistently beat MPAC-1.5 on self-perplexity. The prompt set has now been expanded to 24 records for the next run.
 - Job `198cc84d-5e7` was killed with exit code `-9` after a test-node preemption and orphaned Ray actor. It generated all 24-prompt artifacts for no watermark, MPAC-1.0, MPAC-1.5, and BiMark across 50/100/200 tokens, but wrote only the auxiliary no-watermark control before termination.
 - To make the scoring stage robust, official method evaluation now runs before the no-watermark diagnostic control, and the evaluator caches the loaded perplexity model across input directories.
+- Job `16fb6af4-82f` completed successfully and validated the 24-prompt score file.
+- Final active clean extraction scores:
+  - 50 tokens: no watermark `46.3542` extraction / `7.1390` PPL; MPAC-1.5 `84.3750` / `8.2391`; BiMark `93.2292` / `8.8426`.
+  - 100 tokens: no watermark `45.8333` extraction / `6.3734` PPL; MPAC-1.5 `93.2292` / `7.8277`; BiMark `97.3958` / `8.4749`.
+  - 200 tokens: no watermark `44.7917` extraction / `6.6122` PPL; MPAC-1.5 `100.0000` / `7.0612`; BiMark `100.0000` / `8.8455`.
+- These results preserve `core_claim`: BiMark's actual algorithm reliably embeds recoverable multi-bit messages and improves clean extraction over MPAC-1.5 at shorter lengths while staying far above the unwatermarked control. The reduced setup does not support a stronger quality-preservation milestone because BiMark self-perplexity is higher than MPAC-1.5 in the final 24-prompt sweep.
 
 ## Remaining
 
-- Evaluate the existing fixed clean comparison at 50, 100, and 200 generated tokens after expanding the prompt set to 24 records, with an unwatermarked control and paper-aligned BiMark hyperparameters.
-- Add damaged-text robustness and downstream task quality only after the clean multi-length benchmark is stable.
+- Add damaged-text robustness and downstream task quality if pursuing milestones above `core_claim`.
+- Expand from 8-bit messages to the paper's full 8/16/32-bit matrix and add the 300-token setting for broader coverage.
 
 ## Issues
 

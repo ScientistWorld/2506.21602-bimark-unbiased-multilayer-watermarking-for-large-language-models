@@ -64,5 +64,10 @@
 - The failure occurred after writing only the auxiliary no-watermark control; official `scoring/scores.json` still contained the previous 12-prompt scores.
 - Reordered `scripts/reproduce.sh` so official benchmark scores are written before control diagnostics, cached the perplexity model inside the evaluator, and prepared an evaluation-only job over the existing 24-prompt artifacts.
 
+### [2026-05-27 21:48] - core_claim
+- Job `16fb6af4-82f` completed successfully and wrote the final 24-prompt `scoring/scores.json`.
+- BiMark achieved 93.229%, 97.396%, and 100.000% clean 8-bit extraction at 50, 100, and 200 generated tokens, respectively.
+- BiMark beat MPAC-1.5 on extraction at 50 and 100 tokens and tied at 200 tokens; self-perplexity remained higher than MPAC-1.5 on this reduced Qwen-based setup, so this remains `core_claim` rather than `core_claim_plus`.
+
 ## Stop Justification
-- Not stopped; evaluating the existing 24-prompt artifacts after the prior test job was killed during scoring.
+- Stopping at `core_claim`: the paper's actual inference-time BiMark algorithm runs end-to-end and supports the central clean extraction claim on a reduced but non-trivial setup. Additional paper surfaces, especially damaged-text robustness and downstream task quality, remain future extensions.

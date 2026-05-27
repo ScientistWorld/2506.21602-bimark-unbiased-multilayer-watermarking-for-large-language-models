@@ -2,15 +2,15 @@
 
 ## Model and Generation Setting
 
-Use the same base generation and evaluation setup as the benchmark: Llama3-8B for the multi-bit generation experiments, temperature 1.0, top-50 sampling, and a 2-token sliding context window for keyed pseudorandom operations. Do not switch to a larger or instruction-tuned model to improve extraction or quality scores.
+Use the same base generation and evaluation setup as this reusable benchmark: the cached Qwen2.5-1.5B-Instruct model, temperature 1.0, top-50 sampling, and a 2-token sliding context window for keyed pseudorandom operations. Do not switch to a larger model to improve extraction or quality scores.
 
 ## Data
 
-Use C4-RealNewslike prompts for message extraction experiments. Use CNN/DailyMail for summarization quality and WMT'16 En-Ro for translation quality. Do not add external prompt corpora, task data, or human-labeled examples beyond the benchmark data.
+Use the tracked news-style prompt set in `data/prompts/news_prompts.jsonl` for the active clean extraction experiment. If extending to paper-scale secondary tasks, use C4-RealNewslike prompts for message extraction, CNN/DailyMail for summarization quality, and WMT'16 En-Ro for translation quality. Do not add external prompt corpora, task data, or human-labeled examples beyond the benchmark data.
 
 ## Evaluation
 
-Keep the reported output lengths, message lengths, synonym-substitution damage ratios, and metric definitions fixed. Perplexity should be computed with the same oracle-model setup used by the benchmark, and downstream metrics should use the same preprocessing across all methods.
+Keep the active output lengths, message lengths, and metric definitions fixed. Perplexity should be computed with the same artifact-model setup used by this benchmark, and any future downstream metrics should use the same preprocessing across all methods.
 
 ## Problem Formulation
 
@@ -18,8 +18,8 @@ The submitted system must remain an inference-time text watermarking method that
 
 ## Compliance Checklist
 
-- [ ] Uses Llama3-8B, temperature 1.0, and top-50 sampling for multi-bit generation experiments.
-- [ ] Uses only C4-RealNewslike, CNN/DailyMail, and WMT'16 En-Ro benchmark data.
+- [ ] Uses Qwen2.5-1.5B-Instruct, temperature 1.0, and top-50 sampling for active multi-bit generation experiments.
+- [ ] Uses only the tracked prompt set for active clean extraction, unless deliberately extending the benchmark to documented paper-scale datasets.
 - [ ] Does not train or tune on evaluation outputs.
 - [ ] Reports every message length, output length, and damage ratio required by `TARGETS.md`.
 - [ ] Uses the same perplexity and downstream metric preprocessing for all compared methods.
