@@ -19,21 +19,34 @@ set -e
 cd /home/user
 
 LENGTHS="${LENGTHS:-${MAX_NEW_TOKENS:-100}}"
+MESSAGE_SPECS="${MESSAGE_SPECS:-8:01011010}"
 INPUT_DIRS=()
 CONTROL_DIRS=()
 
-for LEN in $LENGTHS; do
-  NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="$LEN" bash scripts/no_watermark.sh "outputs/no_watermark_len${LEN}"
-  CONTROL_DIRS+=("outputs/no_watermark_len${LEN}")
+for SPEC in $MESSAGE_SPECS; do
+  BIT_LABEL="${SPEC%%:*}"
+  MESSAGE="${SPEC#*:}"
+  if [ "$BIT_LABEL" = "$SPEC" ]; then
+    BIT_LABEL="${#MESSAGE}"
+  fi
 
-  NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="$LEN" bash scripts/baseline.sh "outputs/mpac_1_len${LEN}" 1.0
-  INPUT_DIRS+=("outputs/mpac_1_len${LEN}")
+  for LEN in $LENGTHS; do
+    NUM_PROMPTS="${NUM_PROMPTS:-8}" MESSAGE="$MESSAGE" MAX_NEW_TOKENS="$LEN" \
+      bash scripts/no_watermark.sh "outputs/no_watermark_${BIT_LABEL}bit_len${LEN}"
+    CONTROL_DIRS+=("outputs/no_watermark_${BIT_LABEL}bit_len${LEN}")
 
-  NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="$LEN" bash scripts/baseline.sh "outputs/mpac_1_5_len${LEN}" 1.5
-  INPUT_DIRS+=("outputs/mpac_1_5_len${LEN}")
+    NUM_PROMPTS="${NUM_PROMPTS:-8}" MESSAGE="$MESSAGE" MAX_NEW_TOKENS="$LEN" \
+      bash scripts/baseline.sh "outputs/mpac_1_${BIT_LABEL}bit_len${LEN}" 1.0
+    INPUT_DIRS+=("outputs/mpac_1_${BIT_LABEL}bit_len${LEN}")
 
-  NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="$LEN" bash scripts/method.sh "outputs/bimark_len${LEN}"
-  INPUT_DIRS+=("outputs/bimark_len${LEN}")
+    NUM_PROMPTS="${NUM_PROMPTS:-8}" MESSAGE="$MESSAGE" MAX_NEW_TOKENS="$LEN" \
+      bash scripts/baseline.sh "outputs/mpac_1_5_${BIT_LABEL}bit_len${LEN}" 1.5
+    INPUT_DIRS+=("outputs/mpac_1_5_${BIT_LABEL}bit_len${LEN}")
+
+    NUM_PROMPTS="${NUM_PROMPTS:-8}" MESSAGE="$MESSAGE" MAX_NEW_TOKENS="$LEN" \
+      bash scripts/method.sh "outputs/bimark_${BIT_LABEL}bit_len${LEN}"
+    INPUT_DIRS+=("outputs/bimark_${BIT_LABEL}bit_len${LEN}")
+  done
 done
 
 # Write the official benchmark score first. The no-watermark control is useful

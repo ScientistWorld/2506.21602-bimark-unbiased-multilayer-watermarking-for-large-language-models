@@ -22,6 +22,7 @@ MPAC_LOGIT_DELTA="${2:-1.0}"
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 NUM_PROMPTS="${NUM_PROMPTS:-8}"
 MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-100}"
+MESSAGE="${MESSAGE:-01011010}"
 
 rm -rf "$OUT_DIR"
 python method/run_generation.py \
@@ -30,7 +31,7 @@ python method/run_generation.py \
   --output-dir "$OUT_DIR" \
   --num-prompts "$NUM_PROMPTS" \
   --max-new-tokens "$MAX_NEW_TOKENS" \
-  --message 01011010 \
+  --message "$MESSAGE" \
   --mpac-logit-delta "$MPAC_LOGIT_DELTA" \
   --partition-seeds 11 \
   --top-k 50 \

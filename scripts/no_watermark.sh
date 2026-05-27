@@ -14,5 +14,6 @@ python method/run_generation.py \
   --max-new-tokens "${MAX_NEW_TOKENS:-100}" \
   --model "${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}" \
   --prompts "${PROMPTS_PATH:-data/prompts/news_prompts.jsonl}" \
+  --message "${MESSAGE:-01011010}" \
   --random-message \
   --seed "${SEED:-1234}"

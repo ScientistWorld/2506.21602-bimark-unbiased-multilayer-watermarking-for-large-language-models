@@ -7,6 +7,8 @@
 - Implemented the MPAC position-allocation baseline for comparison.
 - Added an evaluator in `eval/` that reads generated artifacts and recomputes message extraction without importing `method/`.
 - Added an offline prompt set and scripts for method, baseline, evaluation, download, and end-to-end reproduction.
+- Continuing-agent audit confirmed the current implementation is not a surrogate: the paper's sampling-time computational steps are visible in the code, and the evaluator scores generated artifacts rather than copying paper values.
+- The reproduction scripts now accept configurable message bit strings and can run the clean extraction matrix for 8-, 16-, and 32-bit messages.
 
 ## Results
 
@@ -62,8 +64,9 @@
 
 ## Remaining
 
-- Add damaged-text robustness and downstream task quality if pursuing milestones above `core_claim`.
-- Expand from 8-bit messages to the paper's full 8/16/32-bit matrix and add the 300-token setting for broader coverage.
+- Complete the submitted 8/16/32-bit clean extraction matrix and update `scores.json`; if successful, this should support `core_claim_plus`.
+- Add damaged-text robustness and downstream task quality if pursuing milestones above `core_claim_plus`.
+- Add the 300-token setting for broader coverage of Table 2.
 
 ## Issues
 

@@ -13,6 +13,10 @@
 - BiMark recovered messages above the unwatermarked control and improved extraction over MPAC-1.5 at 50 and 100 tokens while matching it at 200 tokens.
 - Packaged the reusable environment with method, baseline, evaluator, scripts, reference scores, reproduced scores, and benchmark guidance.
 
+### [2026-05-27 00:00] - core_claim
+- Continuing-agent audit found the implementation faithful enough to restore `core_claim`: the code implements sampling-time BiMark rather than a surrogate, and `eval/` reads generation artifacts without importing `method/`.
+- Parameterized the run scripts for 16- and 32-bit messages so the next job can expand clean extraction beyond the previous 8-bit-only surface.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.
-- Higher milestones would require adding damaged-text robustness, downstream task quality, and the full 8/16/32-bit by 50/100/200/300-token matrix.
+- Higher milestones would require completed 16-/32-bit clean extraction, damaged-text robustness, downstream task quality, and the full 300-token setting.
