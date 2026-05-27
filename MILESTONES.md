@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-05-27 19:35] - none
+- Read the BiMark paper and identified the core algorithm: fixed balanced vocabulary bipartitions, XOR-enhanced position allocation, multilayer bit-flip unbiased reweighting, and voting-based extraction.
+- Added a local implementation of the paper method, an MPAC baseline, reusable prompt data, standalone evaluation, environment dependencies, and run/download scripts.
+- Prepared the first GPU smoke job to verify end-to-end generation and scoring.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped; first compute job is being submitted.

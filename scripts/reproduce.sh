@@ -18,7 +18,6 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-100}" bash scripts/baseline.sh outputs/mpac_1
+NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-100}" bash scripts/method.sh outputs/bimark
+bash scripts/evaluate.sh outputs/mpac_1 outputs/bimark --compute-ppl

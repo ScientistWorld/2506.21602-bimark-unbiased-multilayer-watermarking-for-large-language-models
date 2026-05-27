@@ -17,4 +17,20 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+OUT_DIR="${1:-outputs/mpac_1}"
+MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
+NUM_PROMPTS="${NUM_PROMPTS:-8}"
+MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-100}"
+
+rm -rf "$OUT_DIR"
+python method/run_generation.py \
+  --method mpac \
+  --model "$MODEL_PATH" \
+  --output-dir "$OUT_DIR" \
+  --num-prompts "$NUM_PROMPTS" \
+  --max-new-tokens "$MAX_NEW_TOKENS" \
+  --message 01011010 \
+  --mpac-logit-delta 1.0 \
+  --partition-seeds 11 \
+  --top-k 50 \
+  --temperature 1.0

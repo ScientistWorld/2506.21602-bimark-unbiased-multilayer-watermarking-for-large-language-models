@@ -138,7 +138,7 @@ def parse_params(raw_params: dict[str, Any]) -> BimarkParams:
 
 
 def prf(prefix: tuple[int, ...], secret_key: int) -> int:
-    seed_str = "".join(map(str, prefix)) + str(secret_key)
+    seed_str = ",".join(str(int(token)) for token in prefix) + f":{secret_key}"
     return int(hashlib.sha256(seed_str.encode("utf-8")).hexdigest(), 16) % (2**32)
 
 
@@ -299,7 +299,16 @@ def mean(values: list[float]) -> float:
     return float(sum(values) / len(values)) if values else 0.0
 
 
-def summarize(records: list[dict[str, Any]], details_path: Path | None) -> dict[str, Any]:
+def method_name_from_params(raw_params: dict[str, Any]) -> str:
+    raw_method = str(raw_params.get("method", "bimark")).lower()
+    if raw_method == "mpac":
+        return "mpac_1"
+    if raw_method == "bimark":
+        return "bimark"
+    return raw_method
+
+
+def summarize(records: list[dict[str, Any]], details_path: Path | None, method_name: str) -> dict[str, Any]:
     if not records:
         raise ValueError("no evaluable records found")
 
@@ -309,36 +318,62 @@ def summarize(records: list[dict[str, Any]], details_path: Path | None) -> dict[
     decode_z = [float(record["decode_z_score"]) for record in records]
     verify_z = [float(record["verify_z_score"]) for record in records]
     valid_counts = [float(record["valid_count"]) for record in records]
+    ppls = [float(record["ppl"]) for record in records if "ppl" in record]
 
-    scores = {
-        "experiments": {
-            "bimark_extraction": {
-                "results": {
-                    "submitted_method": {
-                        "bit_accuracy": mean(bit_acc),
-                        "resolved_bit_accuracy": mean(resolved_acc),
-                        "mean_decode_z_score": mean(decode_z),
-                        "mean_verify_z_score": mean(verify_z),
-                        "mean_unresolved_bit_fraction": mean(unresolved),
-                        "mean_valid_count": mean(valid_counts),
-                        "num_generations": len(records),
-                    }
-                }
-            }
+    method_scores = {
+        method_name: {
+            "rate_8bit_100": 100.0 * mean(bit_acc),
         }
     }
+    if ppls:
+        method_scores[method_name]["ppl_8bit_100"] = mean(ppls)
 
     if details_path is not None:
         details_path.parent.mkdir(parents=True, exist_ok=True)
         with details_path.open("w", encoding="utf-8") as handle:
             json.dump({"records": records}, handle, indent=2)
 
-    return scores
+    return method_scores
 
 
-def evaluate(args: argparse.Namespace) -> dict[str, Any]:
-    input_path = Path(args.input).expanduser().resolve()
-    params_path = Path(args.params).expanduser().resolve() if args.params else None
+def load_ppl_model(model_name: str | None):
+    if model_name is None:
+        return None, None
+    try:
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+    except ImportError as exc:
+        raise RuntimeError("torch and transformers are required for --compute-ppl") from exc
+    tokenizer = AutoTokenizer.from_pretrained(model_name, local_files_only=True, trust_remote_code=True)
+    dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
+    model = AutoModelForCausalLM.from_pretrained(
+        model_name,
+        local_files_only=True,
+        trust_remote_code=True,
+        torch_dtype=dtype,
+        device_map="auto" if torch.cuda.is_available() else None,
+    )
+    if not torch.cuda.is_available():
+        model.to("cpu")
+    model.eval()
+    return tokenizer, model
+
+
+def generation_ppl(prompt: str, generation_ids: list[int], tokenizer: Any, model: Any) -> float:
+    import torch
+
+    prompt_ids = tokenizer(prompt, return_tensors="pt", truncation=True).input_ids[0].tolist()
+    input_ids = torch.tensor([prompt_ids + generation_ids], dtype=torch.long, device=model.device)
+    labels = input_ids.clone()
+    labels[:, : len(prompt_ids)] = -100
+    with torch.inference_mode():
+        loss = model(input_ids=input_ids, labels=labels).loss
+    return float(torch.exp(loss).detach().cpu().item())
+
+
+def evaluate_one(input_raw: str, params_raw: str | None, details_raw: str | None, compute_ppl: bool) -> dict[str, Any]:
+    input_path = Path(input_raw).expanduser().resolve()
+    params_path = Path(params_raw).expanduser().resolve() if params_raw else None
     jsonl_path, params_path = resolve_artifacts(input_path, params_path)
 
     file_params = load_json(params_path) if params_path else None
@@ -352,7 +387,10 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
             "params must be supplied via --params, generation_params.json, or row['params']"
         )
     params = parse_params(first_params)
-    tokenizer = load_tokenizer(params.tokenizer_name)
+    method_name = method_name_from_params(first_params)
+    needs_tokenizer = any("token_ids" not in row and "generation_token_ids" not in row for row in rows)
+    tokenizer = load_tokenizer(params.tokenizer_name) if needs_tokenizer else None
+    ppl_tokenizer, ppl_model = load_ppl_model(params.tokenizer_name) if compute_ppl else (None, None)
 
     details: list[dict[str, Any]] = []
     for index, row in enumerate(rows):
@@ -363,6 +401,8 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
         if len(tokens) < row_params.window_size + 1:
             continue
         result = decode_and_verify(tokens, bits, row_params)
+        if ppl_model is not None:
+            result["ppl"] = generation_ppl(row.get("prompt", ""), tokens, ppl_tokenizer, ppl_model)
         details.append(
             {
                 "index": index,
@@ -373,13 +413,26 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
             }
         )
 
-    return summarize(details, Path(args.details).resolve() if args.details else None)
+    return summarize(details, Path(details_raw).resolve() if details_raw else None, method_name)
+
+
+def evaluate(args: argparse.Namespace) -> dict[str, Any]:
+    combined: dict[str, Any] = {"experiments": {"clean_message_extraction": {"results": {}}}}
+    for idx, input_raw in enumerate(args.input):
+        details = None
+        if args.details:
+            details_path = Path(args.details)
+            details = str(details_path.with_name(f"{details_path.stem}_{idx}{details_path.suffix}"))
+        one = evaluate_one(input_raw, args.params, details, args.compute_ppl)
+        combined["experiments"]["clean_message_extraction"]["results"].update(one)
+    return combined
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Evaluate BiMark JSONL artifacts")
     parser.add_argument(
         "input",
+        nargs="+",
         help="Directory with generation_text.jsonl, or a generation JSONL file",
     )
     parser.add_argument("--params", help="Optional generation_params.json path")
@@ -393,6 +446,7 @@ def build_parser() -> argparse.ArgumentParser:
         default="scoring/bimark_eval_details.json",
         help="Optional per-record details output; pass an empty string to disable",
     )
+    parser.add_argument("--compute-ppl", action="store_true", help="Score generated-token perplexity with the artifact model")
     return parser
 
 

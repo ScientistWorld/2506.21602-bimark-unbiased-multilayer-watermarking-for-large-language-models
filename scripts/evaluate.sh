@@ -26,7 +26,4 @@ cd /home/user
 
 mkdir -p scoring
 
-ARTIFACT_PATH="${1:-output_dump}"
-shift || true
-
-python eval/bimark_evaluator.py "$ARTIFACT_PATH" "$@"
+python eval/bimark_evaluator.py "$@"

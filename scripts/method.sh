@@ -10,5 +10,20 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+OUT_DIR="${1:-outputs/bimark}"
+MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
+NUM_PROMPTS="${NUM_PROMPTS:-8}"
+MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-100}"
+
+rm -rf "$OUT_DIR"
+python method/run_generation.py \
+  --method bimark \
+  --model "$MODEL_PATH" \
+  --output-dir "$OUT_DIR" \
+  --num-prompts "$NUM_PROMPTS" \
+  --max-new-tokens "$MAX_NEW_TOKENS" \
+  --message 01011010 \
+  --delta 1.0 \
+  --partition-seeds 11,23,37,41,53,67,79,83,97,101 \
+  --top-k 50 \
+  --temperature 1.0

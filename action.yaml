@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: none
-notes: ""
+notes: "Smoke-test BiMark and MPAC generation on Qwen2.5-1.5B-Instruct, then evaluate clean 8-bit extraction and perplexity."

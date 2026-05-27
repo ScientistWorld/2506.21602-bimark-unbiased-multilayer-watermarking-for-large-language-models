@@ -16,4 +16,14 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  torch==2.4.1 \
+  transformers==4.46.3 \
+  accelerate==1.1.1 \
+  numpy==1.26.4 \
+  scipy==1.13.1 \
+  pandas==2.2.3 \
+  tqdm==4.67.1 \
+  huggingface_hub==0.26.5 \
+  safetensors==0.4.5 \
+  sentencepiece==0.2.0
