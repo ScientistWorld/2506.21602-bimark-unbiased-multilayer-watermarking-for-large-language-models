@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim_plus
-notes: "Completed a faithful scaled BiMark reproduction for the full clean extraction grid: 8-, 16-, and 32-bit messages at 50/100/200/300 tokens, with MPAC baselines and no-watermark controls. Remaining paper surfaces are damaged-text robustness and downstream task quality."
+action: pending
+gpus: 1
+test: false
+milestone: core_claim
+notes: ""

@@ -172,7 +172,7 @@ For clean multi-bit watermarking, evaluate generated text at 8-, 16-, and 32-bit
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
