@@ -20,10 +20,11 @@ cd /home/user
 
 LENGTHS="${LENGTHS:-${MAX_NEW_TOKENS:-100}}"
 INPUT_DIRS=()
+CONTROL_DIRS=()
 
 for LEN in $LENGTHS; do
   NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="$LEN" bash scripts/no_watermark.sh "outputs/no_watermark_len${LEN}"
-  INPUT_DIRS+=("outputs/no_watermark_len${LEN}")
+  CONTROL_DIRS+=("outputs/no_watermark_len${LEN}")
 
   NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="$LEN" bash scripts/baseline.sh "outputs/mpac_1_len${LEN}" 1.0
   INPUT_DIRS+=("outputs/mpac_1_len${LEN}")
@@ -35,4 +36,5 @@ for LEN in $LENGTHS; do
   INPUT_DIRS+=("outputs/bimark_len${LEN}")
 done
 
+python eval/bimark_evaluator.py "${CONTROL_DIRS[@]}" --compute-ppl --output scoring/control_scores.json --details scoring/control_eval_details.json
 bash scripts/evaluate.sh "${INPUT_DIRS[@]}" --compute-ppl

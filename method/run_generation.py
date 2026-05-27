@@ -63,10 +63,13 @@ def main() -> None:
     parser.add_argument("--max-new-tokens", type=int, default=100)
     parser.add_argument("--message", default="01011010")
     parser.add_argument("--random-message", action="store_true")
-    parser.add_argument("--partition-seeds", default="11,23,37,41,53,67,79,83,97,101")
+    parser.add_argument(
+        "--partition-seeds",
+        default="11,23,37,41,53,67,79,83,97,101,103,107,109,113,127,131,137,139,149,151",
+    )
     parser.add_argument("--c-key", type=int, default=8214793)
     parser.add_argument("--bit-idx-key", type=int, default=283519)
-    parser.add_argument("--delta", type=float, default=1.0)
+    parser.add_argument("--delta", type=float, default=0.2)
     parser.add_argument("--mpac-logit-delta", type=float, default=1.0)
     parser.add_argument("--window-size", type=int, default=2)
     parser.add_argument("--top-k", type=int, default=50)

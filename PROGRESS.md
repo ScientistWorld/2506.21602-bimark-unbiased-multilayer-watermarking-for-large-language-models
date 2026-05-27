@@ -38,16 +38,23 @@
   - 100 tokens: BiMark `97.9167` extraction / `8.8044` PPL; MPAC-1.5 `92.7083` extraction / `9.1342` PPL.
   - 200 tokens: BiMark `100.0000` extraction / `11.2454` PPL; MPAC-1.5 `94.7917` extraction / `6.8350` PPL.
 - BiMark's extraction advantage holds across all tested output lengths. The self-perplexity constraint is noisy and only favorable at 100 tokens, so the next job adds an unwatermarked control and 24 prompts before upgrading to `core_claim_plus`.
+- Job `594213d7-f32` completed successfully with 24 prompts and an unwatermarked control.
+- 24-prompt multi-length run:
+  - 50 tokens: no watermark `41.6667` extraction / `6.2259` PPL; MPAC-1.5 `83.3333` / `9.3142`; BiMark `98.9583` / `11.6720`.
+  - 100 tokens: no watermark `39.5833` extraction / `7.0130` PPL; MPAC-1.5 `93.7500` / `8.3345`; BiMark `98.9583` / `8.9310`.
+  - 200 tokens: no watermark `47.9167` extraction / `6.4289` PPL; MPAC-1.5 `100.0000` / `7.3128`; BiMark `100.0000` / `10.6789`.
+- This run validates high extraction but not the paper's quality-preservation claim. I traced the mismatch to hyperparameters: the released generation script uses `prob_delta=0.2` and 20 partitions, while the wrapper used `delta=1.0` and 10 partitions. The next run uses the paper-aligned setting.
 
 ## Remaining
 
-- Rerun the same fixed BiMark/MPAC comparison at 50, 100, and 200 generated tokens with 24 prompts and an unwatermarked control.
+- Rerun the fixed clean comparison at 50, 100, and 200 generated tokens with 24 prompts, an unwatermarked control, and paper-aligned BiMark hyperparameters.
 - Add damaged-text robustness and downstream task quality only after the clean multi-length benchmark is stable.
 
 ## Issues
 
 - The paper used Llama3-8B for generation and Gemma-9B as an oracle perplexity model. Those exact models are not present locally and may be gated/heavy, so this reproduction uses a cached open Qwen2.5-1.5B-Instruct model and generated-token self-perplexity for the quality constraint.
 - Only the clean extraction benchmark is currently active in `scores.json`; damaged-text robustness and downstream task quality remain documented as future extensions rather than active scoring targets.
+- The first multi-length BiMark sweeps used a stronger-than-paper BiMark perturbation (`delta=1.0`) and should be interpreted as stress tests rather than the final paper-aligned setting.
 
 ## Deviations from Paper
 
@@ -68,3 +75,4 @@
 - Generation model: paper used Llama3-8B; this workspace uses Qwen2.5-1.5B-Instruct for the initial compute run because it is already available locally and avoids gated model access. The watermarking algorithm is unchanged.
 - Prompt data: paper used C4-RealNewsLike; this workspace starts with a small tracked news-style prompt set for a quick smoke run. Larger C4-style prompting can be added after the method is verified.
 - Quality oracle: paper used Gemma-9B perplexity; the current evaluator can compute generated-token perplexity with the artifact model to keep the first job lightweight and offline.
+- Early hyperparameters: jobs through `594213d7-f32` used BiMark `delta=1.0` and 10 partitions. After checking the released script, the implementation now defaults to `delta=0.2` and 20 partitions to match the paper's generation setting.

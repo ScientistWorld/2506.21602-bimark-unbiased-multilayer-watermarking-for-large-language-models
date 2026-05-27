@@ -47,5 +47,11 @@
 - The self-perplexity constraint was favorable against MPAC-1.5 at 100 tokens but not at 50 or 200 tokens on this 12-prompt sweep, so the milestone remains `core_claim`.
 - Added an unwatermarked control and increased the next sweep to 24 prompts to reduce quality-metric noise before claiming `core_claim_plus`.
 
+### [2026-05-27 20:42] - core_claim
+- Job `594213d7-f32` completed successfully with 24 prompts and an unwatermarked control.
+- BiMark still had the strongest extraction at 50 and 100 tokens and tied MPAC-1.5 at 200 tokens, but self-perplexity was worse than MPAC-1.5 at all three lengths.
+- Rechecked the released generation script and found the experiment default uses BiMark `prob_delta=0.2` with 20 partitions, while the wrapper had been using `delta=1.0` with 10 partitions.
+- Updated the method defaults to match the released hyperparameter regime and will rerun before deciding whether the multi-length setting supports `core_claim_plus`.
+
 ## Stop Justification
-- Not stopped; rerunning the multi-length clean-message comparison with an unwatermarked control and more prompts.
+- Not stopped; rerunning the multi-length clean-message comparison with paper-aligned BiMark hyperparameters.

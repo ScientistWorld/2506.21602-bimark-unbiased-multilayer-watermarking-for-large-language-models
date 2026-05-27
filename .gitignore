@@ -184,6 +184,8 @@ catboost_info/
 .aim/
 .neptune/
 scoring/bimark_eval_details*.json
+scoring/control_scores*.json
+scoring/control_eval_details*.json
 
 # Python tool caches
 .pytest_cache/

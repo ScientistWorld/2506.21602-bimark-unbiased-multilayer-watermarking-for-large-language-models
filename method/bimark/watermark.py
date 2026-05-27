@@ -17,10 +17,10 @@ def prf_token_seed(tokens: list[int] | tuple[int, ...], secret_key: int) -> int:
 @dataclass(frozen=True)
 class BiMarkConfig:
     vocab_size: int
-    partition_seeds: tuple[int, ...] = tuple(range(10))
+    partition_seeds: tuple[int, ...] = tuple(range(20))
     c_key: int = 8214793
     bit_idx_key: int = 283519
-    delta: float = 1.0
+    delta: float = 0.2
     window_size: int = 2
     bits: str = "01010101"
     top_k: int = 50

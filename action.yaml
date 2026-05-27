@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Rerun 50/100/200-token clean extraction with 24 prompts and an unwatermarked control to check the quality constraint."
+notes: "Rerun 50/100/200-token clean extraction with 24 prompts, unwatermarked control, and paper-aligned BiMark delta=0.2/20-layer defaults."
