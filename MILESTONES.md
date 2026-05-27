@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -14,3 +14,8 @@
 ### [2026-05-27 23:26] - core_claim_plus
 - Extended the clean extraction benchmark to the full active grid: 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens.
 - Validated `scoring/scores.json` against `scoring/reference.json` with `python validate.py --compare`.
+
+### [2026-05-27 23:34] - core_claim
+- Continuing-agent audit found that `core_claim_plus` should not be restored until the full grid is rerun after fixes.
+- Confirmed the BiMark implementation is the actual paper algorithm, then fixed MPAC baseline repeated-context handling and the evaluator's future-method artifact contract.
+- Configured the next job to regenerate the active clean extraction grid from scratch with paper-stated BiMark settings (`delta=1.0`, `d=10`).

@@ -264,16 +264,11 @@ def decode_mpac(tokens: list[int], bits: str, params: BimarkParams) -> dict[str,
     """Decode MPAC by direct voting over context-keyed V0/V1 partitions."""
     bits_len = len(bits)
     counts = [[0.0, 0.0] for _ in range(bits_len)]
-    seen_prefixes: set[tuple[int, ...]] = set()
     partition_key = int(params.partition_seeds[0])
     num_v0 = int(params.vocab_size * GAMMA)
 
     for t in range(params.window_size, len(tokens)):
         prefix = tuple(tokens[t - params.window_size : t])
-        if prefix in seen_prefixes:
-            continue
-        seen_prefixes.add(prefix)
-
         token_idx = tokens[t]
         if token_idx < 0 or token_idx >= params.vocab_size:
             continue
@@ -314,9 +309,54 @@ def decode_mpac(tokens: list[int], bits: str, params: BimarkParams) -> dict[str,
         "verify_z_score": z_score,
         "verify_p_value": normal_sf(z_score),
         "valid_count": decode_valid,
-        "unique_prefix_count": len(seen_prefixes),
+        "unique_prefix_count": decode_valid,
         "counts": counts,
         "bit_z_scores": [compute_z_score(max(pair), sum(pair)) for pair in counts],
+    }
+
+
+def score_decoded_bits(decoded_bits: Any, bits: str) -> dict[str, Any]:
+    """Score a future method's artifact-level predictions without method code."""
+    if isinstance(decoded_bits, list):
+        decoded_bits = "".join(str(bit) for bit in decoded_bits)
+    if not isinstance(decoded_bits, str):
+        raise ValueError("decoded_bits/predicted_bits must be a bit string or bit list")
+    decoded_bits = decoded_bits.strip()
+    if len(decoded_bits) != len(bits):
+        raise ValueError(
+            f"decoded_bits length {len(decoded_bits)} does not match ground-truth length {len(bits)}"
+        )
+    if any(char not in "01xX?" for char in decoded_bits):
+        raise ValueError("decoded_bits may contain only 0, 1, x, X, or ?")
+
+    hit = 0
+    resolved = 0
+    normalized: list[str] = []
+    for expected, predicted in zip(bits, decoded_bits):
+        predicted = predicted.lower()
+        if predicted == "?":
+            predicted = "x"
+        normalized.append(predicted)
+        if predicted != "x":
+            resolved += 1
+        if predicted == expected:
+            hit += 1
+
+    bits_len = len(bits)
+    normalized_bits = "".join(normalized)
+    return {
+        "decoded_bits": normalized_bits,
+        "bit_accuracy": hit / bits_len,
+        "resolved_bit_accuracy": hit / resolved if resolved else 0.0,
+        "unresolved_bit_fraction": normalized_bits.count("x") / bits_len,
+        "decode_z_score": 0.0,
+        "decode_p_value": 1.0,
+        "verify_z_score": 0.0,
+        "verify_p_value": 1.0,
+        "valid_count": float(resolved),
+        "unique_prefix_count": 0.0,
+        "counts": [],
+        "bit_z_scores": [],
     }
 
 
@@ -369,6 +409,14 @@ def method_name_from_params(raw_params: dict[str, Any]) -> str:
     if raw_method == "bimark":
         return "bimark"
     return raw_method
+
+
+def known_decoder(method_name: str):
+    if method_name.startswith("mpac"):
+        return decode_mpac
+    if method_name == "bimark":
+        return decode_and_verify
+    return None
 
 
 def summarize(
@@ -466,7 +514,7 @@ def evaluate_one(input_raw: str, params_raw: str | None, details_raw: str | None
         )
     params = parse_params(first_params)
     method_name = method_name_from_params(first_params)
-    decoder = decode_mpac if method_name.startswith("mpac") else decode_and_verify
+    decoder = known_decoder(method_name)
     output_length = int(first_params.get("max_new_tokens", 100))
     needs_tokenizer = any("token_ids" not in row and "generation_token_ids" not in row for row in rows)
     tokenizer = load_tokenizer(params.tokenizer_name) if needs_tokenizer else None
@@ -482,7 +530,15 @@ def evaluate_one(input_raw: str, params_raw: str | None, details_raw: str | None
         tokens = token_ids_from_row(row, tokenizer)
         if len(tokens) < row_params.window_size + 1:
             continue
-        result = decoder(tokens, bits, row_params)
+        if "decoded_bits" in row or "predicted_bits" in row:
+            result = score_decoded_bits(row.get("decoded_bits", row.get("predicted_bits")), bits)
+        elif decoder is not None:
+            result = decoder(tokens, bits, row_params)
+        else:
+            raise ValueError(
+                f"method {method_name!r} is not a built-in detector; include decoded_bits "
+                "or predicted_bits in each generation artifact row"
+            )
         if ppl_model is not None:
             result["ppl"] = generation_ppl(row.get("prompt", ""), tokens, ppl_tokenizer, ppl_model)
         details.append(

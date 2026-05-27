@@ -17,10 +17,10 @@ def prf_token_seed(tokens: list[int] | tuple[int, ...], secret_key: int) -> int:
 @dataclass(frozen=True)
 class BiMarkConfig:
     vocab_size: int
-    partition_seeds: tuple[int, ...] = tuple(range(20))
+    partition_seeds: tuple[int, ...] = tuple(range(10))
     c_key: int = 8214793
     bit_idx_key: int = 283519
-    delta: float = 0.2
+    delta: float = 1.0
     window_size: int = 2
     bits: str = "01010101"
     top_k: int = 50
@@ -77,8 +77,9 @@ class BiMarkLogitsProcessor(LogitsProcessor):
             bit_rng = np.random.default_rng(prf_token_seed(prefix, cfg.bit_idx_key))
             masks = c_rng.integers(0, 2, size=len(self.partition_masks))
             bit = int(cfg.bits[int(bit_rng.integers(0, len(cfg.bits)))])
-            # op +1 means V0 is promoted, matching the paper's XOR scheme:
-            # e = message_bit xor pad_bit, with V0 green when e == 0.
+            # op +1 promotes V0. This matches the official code convention:
+            # e = 1 promotes V0, and e is the negated XOR between the selected
+            # message bit and the context one-time pad bit.
             ops[row] = torch.tensor([1.0 if int(mask_bit) != bit else -1.0 for mask_bit in masks], device=self.device)
 
         for layer_idx, partition_mask in enumerate(self.partition_masks):

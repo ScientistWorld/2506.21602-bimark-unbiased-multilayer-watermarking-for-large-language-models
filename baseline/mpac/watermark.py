@@ -32,7 +32,6 @@ class MPACLogitsProcessor(LogitsProcessor):
     def __init__(self, config: MPACConfig, device: torch.device | str):
         self.config = config
         self.device = torch.device(device)
-        self._seen_contexts: list[set[tuple[int, ...]]] | None = None
 
     def _v0_indices(self, prefix: tuple[int, ...]) -> torch.Tensor:
         """Build MPAC's context-keyed balanced V0 index set."""
@@ -45,15 +44,10 @@ class MPACLogitsProcessor(LogitsProcessor):
         if input_ids.shape[1] < cfg.window_size:
             return scores
         batch_size = input_ids.shape[0]
-        if self._seen_contexts is None or len(self._seen_contexts) != batch_size:
-            self._seen_contexts = [set() for _ in range(batch_size)]
 
         adjusted = scores.clone()
         for row in range(batch_size):
             prefix = tuple(int(x) for x in input_ids[row, -cfg.window_size:].detach().cpu().tolist())
-            if prefix in self._seen_contexts[row]:
-                continue
-            self._seen_contexts[row].add(prefix)
             bit_rng = np.random.default_rng(prf_token_seed(prefix, cfg.bit_idx_key))
             bit = int(cfg.bits[int(bit_rng.integers(0, len(cfg.bits)))])
             v0_indices = self._v0_indices(prefix)

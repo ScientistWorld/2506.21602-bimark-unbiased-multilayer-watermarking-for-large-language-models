@@ -9,6 +9,7 @@
 - Added an offline prompt set and scripts for method, baseline, evaluation, download, and end-to-end reproduction.
 - Continuing-agent audit confirmed the current implementation is not a surrogate: the paper's sampling-time computational steps are visible in the code, and the evaluator scores generated artifacts rather than copying paper values.
 - The reproduction scripts now accept configurable message bit strings and can run the clean extraction matrix for 8-, 16-, and 32-bit messages.
+- Continuing-agent audit also found two issues in the previous `core_claim_plus` package: MPAC had inherited BiMark's repeated-context skip rule, and the evaluator decoded unknown future methods as if they were BiMark-compatible. Both are now fixed before the next rerun.
 
 ## Results
 
@@ -74,6 +75,12 @@
   - 16-bit, 50/100/200/300 tokens: BiMark `80.2083` / `91.9271` / `97.9167` / `96.6146`; MPAC-1.5 `73.9583` / `82.8125` / `90.1042` / `92.9688`; no watermark `40.6250` / `45.0521` / `52.8646` / `46.6146`.
   - 32-bit, 50/100/200/300 tokens: BiMark `63.1510` / `78.6458` / `89.9740` / `93.7500`; MPAC-1.5 `54.8177` / `71.3542` / `79.9479` / `88.1510`; no watermark `32.9427` / `37.3698` / `46.6146` / `45.9635`.
 - This completes the scaled reproduction of the paper's clean extraction table. It does not move beyond `core_claim_plus` because damaged-text robustness and downstream task quality are still reference-only.
+- Continuation audit reset the live milestone to `core_claim` pending a corrected rerun. Fixes made after that audit:
+  - MPAC generation and extraction now score every eligible context, matching the baseline's direct position-allocation voting instead of BiMark's repeated-prefix skip rule.
+  - The evaluator now handles unknown methods only through artifact-level `decoded_bits`/`predicted_bits` fields, so future methods are not silently evaluated with BiMark's detector.
+  - `scripts/run.sh` now regenerates all scored output lengths by default instead of generating only 300-token artifacts while evaluating 50/100/200/300-token folders.
+  - BiMark script defaults now match the paper-stated main clean-extraction setting: base scaling factor `delta=1.0` and `d=10` vocabulary partitions.
+- The next submitted job reruns the full active clean extraction grid from scratch after these fixes.
 
 ## Remaining
 
@@ -84,7 +91,7 @@
 
 - The paper used Llama3-8B for generation and Gemma-9B as an oracle perplexity model. Those exact models are not present locally and may be gated/heavy, so this reproduction uses a cached open Qwen2.5-1.5B-Instruct model and generated-token self-perplexity for the quality constraint.
 - Only the clean extraction benchmark is currently active in `scores.json`; damaged-text robustness and downstream task quality remain documented as future extensions rather than active scoring targets.
-- The first multi-length BiMark sweeps used a stronger-than-paper BiMark perturbation (`delta=1.0`) and should be interpreted as stress tests rather than the final paper-aligned setting.
+- Previous active scores were generated before the MPAC no-skip baseline fix and should be treated as superseded once the corrected rerun completes.
 
 ## Deviations from Paper
 
@@ -105,4 +112,4 @@
 - Generation model: paper used Llama3-8B; this workspace uses Qwen2.5-1.5B-Instruct for the initial compute run because it is already available locally and avoids gated model access. The watermarking algorithm is unchanged.
 - Prompt data: paper used C4-RealNewsLike; this workspace starts with a small tracked news-style prompt set for a quick smoke run. Larger C4-style prompting can be added after the method is verified.
 - Quality oracle: paper used Gemma-9B perplexity; the current evaluator can compute generated-token perplexity with the artifact model to keep the first job lightweight and offline.
-- Early hyperparameters: jobs through `594213d7-f32` used BiMark `delta=1.0` and 10 partitions. After checking the released script, the implementation now defaults to `delta=0.2` and 20 partitions to match the paper's generation setting.
+- BiMark hyperparameters: the active rerun uses the paper-stated main setting, base scaling factor `delta=1.0` and `d=10` layers. Earlier exploratory runs using `delta=0.2` and 20 partitions followed the released generation script defaults and are no longer the active target.

@@ -65,11 +65,11 @@ def main() -> None:
     parser.add_argument("--random-message", action="store_true")
     parser.add_argument(
         "--partition-seeds",
-        default="11,23,37,41,53,67,79,83,97,101,103,107,109,113,127,131,137,139,149,151",
+        default="0,1,2,3,4,5,6,7,8,9",
     )
     parser.add_argument("--c-key", type=int, default=8214793)
     parser.add_argument("--bit-idx-key", type=int, default=283519)
-    parser.add_argument("--delta", type=float, default=0.2)
+    parser.add_argument("--delta", type=float, default=1.0)
     parser.add_argument("--mpac-logit-delta", type=float, default=1.0)
     parser.add_argument("--window-size", type=int, default=2)
     parser.add_argument("--top-k", type=int, default=50)
@@ -127,7 +127,7 @@ def main() -> None:
             if args.random_message:
                 processor = build_processor(args, int(model.config.vocab_size), model.device, bits=message)
                 logits_processor = LogitsProcessorList([processor]) if processor is not None else None
-            elif processor is not None:
+            elif processor is not None and hasattr(processor, "_seen_contexts"):
                 processor._seen_contexts = None
 
             inputs = tokenizer(record["prompt"], return_tensors="pt", truncation=True).to(model.device)

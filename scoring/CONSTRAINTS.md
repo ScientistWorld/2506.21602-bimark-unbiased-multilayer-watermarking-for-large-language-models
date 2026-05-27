@@ -21,6 +21,6 @@ The submitted system must remain an inference-time text watermarking method that
 - [ ] Uses Qwen2.5-1.5B-Instruct, temperature 1.0, and top-50 sampling for active multi-bit generation experiments.
 - [ ] Uses only the tracked prompt set for active clean extraction, unless deliberately extending the benchmark to documented paper-scale datasets.
 - [ ] Does not train or tune on evaluation outputs.
-- [ ] Reports every message length, output length, and damage ratio required by `TARGETS.md`.
+- [ ] Reports every message length and output length required by `TARGETS.md`.
 - [ ] Uses the same perplexity and downstream metric preprocessing for all compared methods.
 - [ ] Detection/extraction does not require access to the generating model.

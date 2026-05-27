@@ -24,7 +24,7 @@ python method/run_generation.py \
   --num-prompts "$NUM_PROMPTS" \
   --max-new-tokens "$MAX_NEW_TOKENS" \
   --message "$MESSAGE" \
-  --delta "${BIMARK_DELTA:-0.2}" \
-  --partition-seeds "${BIMARK_PARTITION_SEEDS:-11,23,37,41,53,67,79,83,97,101,103,107,109,113,127,131,137,139,149,151}" \
+  --delta "${BIMARK_DELTA:-1.0}" \
+  --partition-seeds "${BIMARK_PARTITION_SEEDS:-0,1,2,3,4,5,6,7,8,9}" \
   --top-k 50 \
   --temperature 1.0
