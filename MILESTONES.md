@@ -30,5 +30,10 @@
 - BiMark recovered 98.958% of 8-bit messages versus 39.583% for MPAC-1.0.
 - Self-perplexity remained higher for BiMark than MPAC-1.0, so the next run adds the paper's stronger MPAC-1.5 baseline before deciding whether the core extraction-quality trade-off is reproduced.
 
+### [2026-05-27 19:53] - method_runs
+- Job `7748cf2f-8b7` completed successfully with MPAC-1.0, MPAC-1.5, and BiMark.
+- MPAC-1.5 still scored near random extraction, revealing that the baseline was being decoded with BiMark's XOR extraction rule.
+- Updated MPAC to use its paper-described context-keyed partition and direct voting detector; resubmitting before claiming a higher milestone.
+
 ## Stop Justification
-- Not stopped; adding MPAC-1.5 and resubmitting the same 100-token setting for a stronger local baseline comparison.
+- Not stopped; rerunning after fixing the MPAC baseline/detector mismatch.

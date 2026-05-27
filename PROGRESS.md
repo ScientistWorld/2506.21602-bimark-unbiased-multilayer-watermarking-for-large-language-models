@@ -20,10 +20,16 @@
   - BiMark: `rate_8bit_100 = 98.9583`, `ppl_8bit_100 = 8.9310`
   - MPAC-1.0: `rate_8bit_100 = 39.5833`, `ppl_8bit_100 = 6.9249`
 - The extraction claim is robust on this scaled setting. The self-perplexity constraint is still unfavorable against weak MPAC-1.0, so MPAC-1.5 is being added as the stronger paper baseline for the next run.
+- Job `7748cf2f-8b7` completed successfully in about 240 seconds.
+- Three-way run, 12 prompts x 100 generated tokens:
+  - BiMark: `rate_8bit_100 = 98.9583`, `ppl_8bit_100 = 8.9310`
+  - MPAC-1.0: `rate_8bit_100 = 39.5833`, `ppl_8bit_100 = 6.9249`
+  - MPAC-1.5: `rate_8bit_100 = 40.6250`, `ppl_8bit_100 = 8.4215`
+- MPAC-1.5 did not improve extraction, which exposed a baseline/evaluator mismatch: MPAC was being decoded with BiMark's XOR extraction rule. The baseline now uses MPAC's context-keyed partition and direct voting rule from the paper.
 
 ## Remaining
 
-- Run the same 12-prompt, 100-token setting with MPAC-1.0, MPAC-1.5, and BiMark.
+- Rerun the same 12-prompt, 100-token setting after the MPAC fix.
 - If BiMark keeps a clear extraction advantage while matching or improving the stronger baseline's perplexity, update the milestone to `core_claim`.
 
 ## Issues

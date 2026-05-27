@@ -32,11 +32,13 @@ class MPACLogitsProcessor(LogitsProcessor):
     def __init__(self, config: MPACConfig, device: torch.device | str):
         self.config = config
         self.device = torch.device(device)
-        rng = np.random.default_rng(config.partition_seed)
-        mask = np.zeros(config.vocab_size, dtype=bool)
-        mask[rng.choice(config.vocab_size, config.vocab_size // 2, replace=False)] = True
-        self.partition_mask = torch.tensor(mask, dtype=torch.bool, device=self.device)
         self._seen_contexts: list[set[tuple[int, ...]]] | None = None
+
+    def _v0_indices(self, prefix: tuple[int, ...]) -> torch.Tensor:
+        """Build MPAC's context-keyed balanced V0 index set."""
+        rng = np.random.default_rng(prf_token_seed(prefix, self.config.partition_seed))
+        indices = rng.choice(self.config.vocab_size, self.config.vocab_size // 2, replace=False)
+        return torch.tensor(indices, dtype=torch.long, device=self.device)
 
     def __call__(self, input_ids: torch.LongTensor, scores: torch.FloatTensor) -> torch.FloatTensor:
         cfg = self.config
@@ -54,6 +56,10 @@ class MPACLogitsProcessor(LogitsProcessor):
             self._seen_contexts[row].add(prefix)
             bit_rng = np.random.default_rng(prf_token_seed(prefix, cfg.bit_idx_key))
             bit = int(cfg.bits[int(bit_rng.integers(0, len(cfg.bits)))])
-            green = self.partition_mask if bit == 0 else ~self.partition_mask
-            adjusted[row, green] += cfg.logit_delta
+            v0_indices = self._v0_indices(prefix)
+            if bit == 0:
+                adjusted[row, v0_indices] += cfg.logit_delta
+            else:
+                adjusted[row] += cfg.logit_delta
+                adjusted[row, v0_indices] -= cfg.logit_delta
         return adjusted

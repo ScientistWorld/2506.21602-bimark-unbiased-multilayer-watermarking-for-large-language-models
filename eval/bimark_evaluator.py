@@ -260,6 +260,66 @@ def decode_and_verify(tokens: list[int], bits: str, params: BimarkParams) -> dic
     }
 
 
+def decode_mpac(tokens: list[int], bits: str, params: BimarkParams) -> dict[str, Any]:
+    """Decode MPAC by direct voting over context-keyed V0/V1 partitions."""
+    bits_len = len(bits)
+    counts = [[0.0, 0.0] for _ in range(bits_len)]
+    seen_prefixes: set[tuple[int, ...]] = set()
+    partition_key = int(params.partition_seeds[0])
+    num_v0 = int(params.vocab_size * GAMMA)
+
+    for t in range(params.window_size, len(tokens)):
+        prefix = tuple(tokens[t - params.window_size : t])
+        if prefix in seen_prefixes:
+            continue
+        seen_prefixes.add(prefix)
+
+        token_idx = tokens[t]
+        if token_idx < 0 or token_idx >= params.vocab_size:
+            continue
+
+        v0_seed = prf(prefix, partition_key)
+        v0 = set(rng_choice_without_replacement(v0_seed, params.vocab_size, num_v0))
+        bit_idx = rng_integer(prf(prefix, params.bit_idx_key), bits_len)
+        counts[bit_idx][0 if token_idx in v0 else 1] += 1.0
+
+    decoded_chars: list[str] = []
+    hit = 0
+    resolved = 0
+    for bit, (zero_count, one_count) in zip(bits, counts):
+        if zero_count > one_count:
+            decoded = "0"
+        elif one_count > zero_count:
+            decoded = "1"
+        else:
+            decoded = "x"
+        decoded_chars.append(decoded)
+        if decoded != "x":
+            resolved += 1
+        if decoded == bit:
+            hit += 1
+
+    decode_green = float(sum(max(pair) for pair in counts))
+    decode_valid = float(sum(sum(pair) for pair in counts))
+    decoded_bits = "".join(decoded_chars)
+    z_score = compute_z_score(decode_green, decode_valid)
+
+    return {
+        "decoded_bits": decoded_bits,
+        "bit_accuracy": hit / bits_len,
+        "resolved_bit_accuracy": hit / resolved if resolved else 0.0,
+        "unresolved_bit_fraction": decoded_bits.count("x") / bits_len,
+        "decode_z_score": z_score,
+        "decode_p_value": normal_sf(z_score),
+        "verify_z_score": z_score,
+        "verify_p_value": normal_sf(z_score),
+        "valid_count": decode_valid,
+        "unique_prefix_count": len(seen_prefixes),
+        "counts": counts,
+        "bit_z_scores": [compute_z_score(max(pair), sum(pair)) for pair in counts],
+    }
+
+
 def load_tokenizer(tokenizer_name: str | None):
     if tokenizer_name is None:
         return None
@@ -391,6 +451,7 @@ def evaluate_one(input_raw: str, params_raw: str | None, details_raw: str | None
         )
     params = parse_params(first_params)
     method_name = method_name_from_params(first_params)
+    decoder = decode_mpac if method_name.startswith("mpac") else decode_and_verify
     needs_tokenizer = any("token_ids" not in row and "generation_token_ids" not in row for row in rows)
     tokenizer = load_tokenizer(params.tokenizer_name) if needs_tokenizer else None
     ppl_tokenizer, ppl_model = load_ppl_model(params.tokenizer_name) if compute_ppl else (None, None)
@@ -403,7 +464,7 @@ def evaluate_one(input_raw: str, params_raw: str | None, details_raw: str | None
         tokens = token_ids_from_row(row, tokenizer)
         if len(tokens) < row_params.window_size + 1:
             continue
-        result = decode_and_verify(tokens, bits, row_params)
+        result = decoder(tokens, bits, row_params)
         if ppl_model is not None:
             result["ppl"] = generation_ppl(row.get("prompt", ""), tokens, ppl_tokenizer, ppl_model)
         details.append(

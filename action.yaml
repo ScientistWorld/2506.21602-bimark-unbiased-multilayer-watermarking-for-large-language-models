@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run 12-prompt, 100-token BiMark against MPAC-1.0 and MPAC-1.5 to check extraction and quality trade-offs."
+notes: "Rerun 12-prompt, 100-token BiMark against fixed MPAC-1.0/1.5 detectors to check extraction and quality trade-offs."
