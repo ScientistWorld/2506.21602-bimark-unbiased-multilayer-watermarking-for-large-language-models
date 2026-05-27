@@ -70,4 +70,4 @@
 - BiMark beat MPAC-1.5 on extraction at 50 and 100 tokens and tied at 200 tokens; self-perplexity remained higher than MPAC-1.5 on this reduced Qwen-based setup, so this remains `core_claim` rather than `core_claim_plus`.
 
 ## Stop Justification
-- Stopping at `core_claim`: the paper's actual inference-time BiMark algorithm runs end-to-end and supports the central clean extraction claim on a reduced but non-trivial setup. Additional paper surfaces, especially damaged-text robustness and downstream task quality, remain future extensions.
+- Completed at milestone `core_claim`.
