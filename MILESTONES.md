@@ -53,5 +53,11 @@
 - Rechecked the released generation script and found the experiment default uses BiMark `prob_delta=0.2` with 20 partitions, while the wrapper had been using `delta=1.0` with 10 partitions.
 - Updated the method defaults to match the released hyperparameter regime and will rerun before deciding whether the multi-length setting supports `core_claim_plus`.
 
+### [2026-05-27 20:57] - core_claim
+- Job `d1557fc9-ea4` completed successfully with the paper-aligned BiMark defaults.
+- The run still used only 12 prompts because the tracked prompt file contained 12 records; BiMark extraction remained high at 96.875%, 98.958%, and 100.000% for 50, 100, and 200 tokens.
+- Paper-aligned `delta=0.2` reduced BiMark perplexity relative to the earlier stronger setting, but the quality constraint was still not consistently better than MPAC-1.5 on the 12-prompt sample.
+- Expanded the tracked prompt set to 24 records and will rerun the same sweep so the intended 24-prompt comparison is actually measured.
+
 ## Stop Justification
-- Not stopped; rerunning the multi-length clean-message comparison with paper-aligned BiMark hyperparameters.
+- Not stopped; rerunning the paper-aligned multi-length comparison after expanding the prompt set to 24 records.

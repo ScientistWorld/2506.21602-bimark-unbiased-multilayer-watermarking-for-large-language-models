@@ -44,10 +44,17 @@
   - 100 tokens: no watermark `39.5833` extraction / `7.0130` PPL; MPAC-1.5 `93.7500` / `8.3345`; BiMark `98.9583` / `8.9310`.
   - 200 tokens: no watermark `47.9167` extraction / `6.4289` PPL; MPAC-1.5 `100.0000` / `7.3128`; BiMark `100.0000` / `10.6789`.
 - This run validates high extraction but not the paper's quality-preservation claim. I traced the mismatch to hyperparameters: the released generation script uses `prob_delta=0.2` and 20 partitions, while the wrapper used `delta=1.0` and 10 partitions. The next run uses the paper-aligned setting.
+- Job `d1557fc9-ea4` completed successfully with paper-aligned BiMark defaults.
+- The run still used 12 prompts because the prompt file only contained 12 records despite `NUM_PROMPTS=24`.
+- Paper-aligned 12-prompt result:
+  - 50 tokens: no watermark `50.0000` extraction / `7.5461` PPL; MPAC-1.5 `80.2083` / `8.3878`; BiMark `96.8750` / `10.3955`.
+  - 100 tokens: no watermark `50.0000` extraction / `7.3599` PPL; MPAC-1.5 `92.7083` / `9.1342`; BiMark `98.9583` / `9.0611`.
+  - 200 tokens: no watermark `44.7917` extraction / `6.4550` PPL; MPAC-1.5 `94.7917` / `6.8350`; BiMark `100.0000` / `9.7062`.
+- The lower BiMark delta improved quality versus the earlier stronger perturbation but did not consistently beat MPAC-1.5 on self-perplexity. The prompt set has now been expanded to 24 records for the next run.
 
 ## Remaining
 
-- Rerun the fixed clean comparison at 50, 100, and 200 generated tokens with 24 prompts, an unwatermarked control, and paper-aligned BiMark hyperparameters.
+- Rerun the fixed clean comparison at 50, 100, and 200 generated tokens after expanding the prompt set to 24 records, with an unwatermarked control and paper-aligned BiMark hyperparameters.
 - Add damaged-text robustness and downstream task quality only after the clean multi-length benchmark is stable.
 
 ## Issues
