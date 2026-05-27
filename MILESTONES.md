@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -17,6 +17,11 @@
 - Continuing-agent audit found the implementation faithful enough to restore `core_claim`: the code implements sampling-time BiMark rather than a surrogate, and `eval/` reads generation artifacts without importing `method/`.
 - Parameterized the run scripts for 16- and 32-bit messages so the next job can expand clean extraction beyond the previous 8-bit-only surface.
 
+### [2026-05-27 00:00] - core_claim_plus
+- Job `384b58e0-753` completed the expanded clean extraction matrix for 8-, 16-, and 32-bit messages at 50, 100, and 200 generated tokens.
+- BiMark beat the MPAC-1.5 baseline on 16- and 32-bit extraction across all tested lengths and stayed well above the no-watermark control.
+- Updated the next job to add the 300-token setting while reusing existing 50/100/200-token artifacts during evaluation.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
-- Higher milestones would require completed 16-/32-bit clean extraction, damaged-text robustness, downstream task quality, and the full 300-token setting.
+- Completed at milestone `core_claim_plus`.
+- Higher milestones would require damaged-text robustness, downstream task quality, and broader replication of the full paper tables.

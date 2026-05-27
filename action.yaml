@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Run the expanded clean extraction matrix for 8-, 16-, and 32-bit messages at 50/100/200 tokens using the existing BiMark and MPAC implementations; expected outcome is core_claim_plus if extraction remains above baselines/control on additional message lengths."
+milestone: core_claim_plus
+notes: "Generate the missing 300-token clean extraction artifacts for 8-, 16-, and 32-bit messages, then evaluate all available 50/100/200/300-token artifacts together."

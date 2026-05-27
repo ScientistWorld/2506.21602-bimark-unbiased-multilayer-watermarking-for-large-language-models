@@ -61,12 +61,18 @@
   - 100 tokens: no watermark `45.8333` extraction / `6.3734` PPL; MPAC-1.5 `93.2292` / `7.8277`; BiMark `97.3958` / `8.4749`.
   - 200 tokens: no watermark `44.7917` extraction / `6.6122` PPL; MPAC-1.5 `100.0000` / `7.0612`; BiMark `100.0000` / `8.8455`.
 - These results preserve `core_claim`: BiMark's actual algorithm reliably embeds recoverable multi-bit messages and improves clean extraction over MPAC-1.5 at shorter lengths while staying far above the unwatermarked control. The reduced setup does not support a stronger quality-preservation milestone because BiMark self-perplexity is higher than MPAC-1.5 in the final 24-prompt sweep.
+- Job `384b58e0-753` completed successfully with the expanded clean extraction matrix for 8-, 16-, and 32-bit messages.
+- 24-prompt expanded clean extraction scores:
+  - 8-bit, 50/100/200 tokens: BiMark `92.7083` / `98.4375` / `98.9583`; MPAC-1.5 `81.7708` / `92.7083` / `96.3542`; no watermark `47.3958` / `46.3542` / `47.9167`.
+  - 16-bit, 50/100/200 tokens: BiMark `80.2083` / `91.9271` / `97.9167`; MPAC-1.5 `73.9583` / `82.8125` / `90.1042`; no watermark `40.6250` / `45.0521` / `52.8646`.
+  - 32-bit, 50/100/200 tokens: BiMark `63.1510` / `78.6458` / `89.9740`; MPAC-1.5 `54.8177` / `71.3542` / `79.9479`; no watermark `32.9427` / `37.3698` / `46.6146`.
+- These results support `core_claim_plus`: the actual BiMark algorithm remains ahead of the MPAC-1.5 baseline on longer payloads and stays far above no-watermark control. Quality remains a documented reduced-setup limitation because self-perplexity is model- and sample-dependent here.
+- The next job is configured to generate the missing 300-token clean extraction setting and evaluate all available 50/100/200/300-token artifacts together.
 
 ## Remaining
 
-- Complete the submitted 8/16/32-bit clean extraction matrix and update `scores.json`; if successful, this should support `core_claim_plus`.
+- Complete the 300-token clean extraction extension and update `scores.json` with the broader available matrix.
 - Add damaged-text robustness and downstream task quality if pursuing milestones above `core_claim_plus`.
-- Add the 300-token setting for broader coverage of Table 2.
 
 ## Issues
 
