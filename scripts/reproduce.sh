@@ -36,5 +36,7 @@ for LEN in $LENGTHS; do
   INPUT_DIRS+=("outputs/bimark_len${LEN}")
 done
 
-python eval/bimark_evaluator.py "${CONTROL_DIRS[@]}" --compute-ppl --output scoring/control_scores.json --details scoring/control_eval_details.json
+# Write the official benchmark score first. The no-watermark control is useful
+# diagnostics, but it is not part of scoring/reference.json.
 bash scripts/evaluate.sh "${INPUT_DIRS[@]}" --compute-ppl
+python eval/bimark_evaluator.py "${CONTROL_DIRS[@]}" --compute-ppl --output scoring/control_scores.json --details scoring/control_eval_details.json

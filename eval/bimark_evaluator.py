@@ -426,6 +426,17 @@ def load_ppl_model(model_name: str | None):
     return tokenizer, model
 
 
+_PPL_MODEL_CACHE: dict[str, tuple[Any, Any]] = {}
+
+
+def get_ppl_model(model_name: str | None):
+    if model_name is None:
+        return None, None
+    if model_name not in _PPL_MODEL_CACHE:
+        _PPL_MODEL_CACHE[model_name] = load_ppl_model(model_name)
+    return _PPL_MODEL_CACHE[model_name]
+
+
 def generation_ppl(prompt: str, generation_ids: list[int], tokenizer: Any, model: Any) -> float:
     import torch
 
@@ -459,7 +470,7 @@ def evaluate_one(input_raw: str, params_raw: str | None, details_raw: str | None
     output_length = int(first_params.get("max_new_tokens", 100))
     needs_tokenizer = any("token_ids" not in row and "generation_token_ids" not in row for row in rows)
     tokenizer = load_tokenizer(params.tokenizer_name) if needs_tokenizer else None
-    ppl_tokenizer, ppl_model = load_ppl_model(params.tokenizer_name) if compute_ppl else (None, None)
+    ppl_tokenizer, ppl_model = get_ppl_model(params.tokenizer_name) if compute_ppl else (None, None)
 
     details: list[dict[str, Any]] = []
     bits_len = 0

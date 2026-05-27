@@ -59,5 +59,10 @@
 - Paper-aligned `delta=0.2` reduced BiMark perplexity relative to the earlier stronger setting, but the quality constraint was still not consistently better than MPAC-1.5 on the 12-prompt sample.
 - Expanded the tracked prompt set to 24 records and will rerun the same sweep so the intended 24-prompt comparison is actually measured.
 
+### [2026-05-27 21:42] - core_claim
+- Job `198cc84d-5e7` generated all 24-prompt artifacts for 50, 100, and 200 token settings, but the GPU test run was preempted once and then killed with exit code `-9` while scoring.
+- The failure occurred after writing only the auxiliary no-watermark control; official `scoring/scores.json` still contained the previous 12-prompt scores.
+- Reordered `scripts/reproduce.sh` so official benchmark scores are written before control diagnostics, cached the perplexity model inside the evaluator, and prepared an evaluation-only job over the existing 24-prompt artifacts.
+
 ## Stop Justification
-- Not stopped; rerunning the paper-aligned multi-length comparison after expanding the prompt set to 24 records.
+- Not stopped; evaluating the existing 24-prompt artifacts after the prior test job was killed during scoring.

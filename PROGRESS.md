@@ -51,10 +51,12 @@
   - 100 tokens: no watermark `50.0000` extraction / `7.3599` PPL; MPAC-1.5 `92.7083` / `9.1342`; BiMark `98.9583` / `9.0611`.
   - 200 tokens: no watermark `44.7917` extraction / `6.4550` PPL; MPAC-1.5 `94.7917` / `6.8350`; BiMark `100.0000` / `9.7062`.
 - The lower BiMark delta improved quality versus the earlier stronger perturbation but did not consistently beat MPAC-1.5 on self-perplexity. The prompt set has now been expanded to 24 records for the next run.
+- Job `198cc84d-5e7` was killed with exit code `-9` after a test-node preemption and orphaned Ray actor. It generated all 24-prompt artifacts for no watermark, MPAC-1.0, MPAC-1.5, and BiMark across 50/100/200 tokens, but wrote only the auxiliary no-watermark control before termination.
+- To make the scoring stage robust, official method evaluation now runs before the no-watermark diagnostic control, and the evaluator caches the loaded perplexity model across input directories.
 
 ## Remaining
 
-- Rerun the fixed clean comparison at 50, 100, and 200 generated tokens after expanding the prompt set to 24 records, with an unwatermarked control and paper-aligned BiMark hyperparameters.
+- Evaluate the existing fixed clean comparison at 50, 100, and 200 generated tokens after expanding the prompt set to 24 records, with an unwatermarked control and paper-aligned BiMark hyperparameters.
 - Add damaged-text robustness and downstream task quality only after the clean multi-length benchmark is stable.
 
 ## Issues

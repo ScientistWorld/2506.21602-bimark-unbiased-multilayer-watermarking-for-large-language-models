@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Rerun paper-aligned 50/100/200-token clean extraction after expanding the tracked prompt set to 24 records."
+notes: "Evaluate existing 24-prompt paper-aligned artifacts, writing official scores before auxiliary controls."

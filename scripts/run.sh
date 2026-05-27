@@ -14,7 +14,19 @@ set -e
 cd /home/user
 
 export TOKENIZERS_PARALLELISM=false
-export NUM_PROMPTS=24
-export LENGTHS="50 100 200"
 
-bash scripts/reproduce.sh
+# The previous test job generated all 24-prompt artifacts but was killed while
+# scoring. Reuse those artifacts here and write official scores before controls.
+bash scripts/evaluate.sh \
+  outputs/mpac_1_len50 outputs/mpac_1_5_len50 outputs/bimark_len50 \
+  outputs/mpac_1_len100 outputs/mpac_1_5_len100 outputs/bimark_len100 \
+  outputs/mpac_1_len200 outputs/mpac_1_5_len200 outputs/bimark_len200 \
+  --compute-ppl
+
+python eval/bimark_evaluator.py \
+  outputs/no_watermark_len50 outputs/no_watermark_len100 outputs/no_watermark_len200 \
+  --compute-ppl \
+  --output scoring/control_scores.json \
+  --details scoring/control_eval_details.json
+
+python validate.py --compare
