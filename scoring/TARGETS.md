@@ -1,50 +1,23 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: clean_message_extraction
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+Tests whether a system can recover multi-bit messages from clean generated text across short and medium output lengths.
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+- **Metric:** message extraction rate for each bit-length and output-length condition; higher is better.
+- **Constraint metric:** perplexity for the same generated text; lower is better.
+- **How to run:** generate watermarked text for 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 tokens, then evaluate bit recovery and oracle perplexity.
 
-Three kinds of targets:
+## Primary: damaged_8bit_extraction
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+Tests whether 8-bit messages remain recoverable when generated text is lightly edited by synonym substitution.
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
+- **Metric:** damaged-text message extraction rate for each substitution ratio and output length; higher is better.
+- **How to run:** apply the paper's synonym-substitution damage levels to generated text and evaluate extraction rate at lengths 25, 50, 100, 150, 200, 250, and 300.
 
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
+## Constraint: downstream_quality
 
-Example for a steganography paper:
+Tests whether watermarking preserves the usefulness of generated text on downstream language tasks.
 
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
-
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
-
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
-
-Delete this comment block and fill in your actual targets below.
--->
-
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
-
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+- **Metric:** summarization BERTScore-F1, summarization ROUGE-1, translation BERTScore-F1, and translation BLEU; higher is better.
+- **How to run:** evaluate watermarked outputs on the paper's summarization and translation benchmarks using the same metric implementations and preprocessing for all methods.
