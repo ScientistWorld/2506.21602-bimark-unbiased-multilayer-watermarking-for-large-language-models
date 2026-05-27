@@ -10,18 +10,6 @@ Tests whether a system can recover multi-bit messages from clean generated text 
 - **Full paper surface:** 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens.
 - **How to run:** generate watermarked text for the selected bit-length and output-length conditions, then evaluate bit recovery and perplexity.
 
-## Future Extension: damaged_8bit_extraction
+## Reference-Only Extensions
 
-Tests whether 8-bit messages remain recoverable when generated text is lightly edited by synonym substitution.
-
-- **Metric:** damaged-text message extraction rate for each substitution ratio and output length; higher is better.
-- **Status:** not active in `scores.json`; add only after implementing a reusable text-damage stage in `eval/`.
-- **How to run:** apply the paper's synonym-substitution damage levels to generated text and evaluate extraction rate at lengths 25, 50, 100, 150, 200, 250, and 300.
-
-## Future Extension: downstream_quality
-
-Tests whether watermarking preserves the usefulness of generated text on downstream language tasks.
-
-- **Metric:** summarization BERTScore-F1, summarization ROUGE-1, translation BERTScore-F1, and translation BLEU; higher is better.
-- **Status:** not active in `scores.json`; add only after adding the required task datasets and metric dependencies to the reproducible environment.
-- **How to run:** evaluate watermarked outputs on the paper's summarization and translation benchmarks using the same metric implementations and preprocessing for all methods.
+The paper also reports damaged-text extraction and downstream task quality. They remain in `scoring/reference.json` and `scoring/EXPERIMENTS.md` as reference-only context, but they are not active optimization targets for this packaged reproduction because this workspace does not write corresponding entries to `scoring/scores.json`.

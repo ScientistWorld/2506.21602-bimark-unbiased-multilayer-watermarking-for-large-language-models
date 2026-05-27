@@ -78,6 +78,7 @@
 ## Remaining
 
 - Add damaged-text robustness and downstream task quality if pursuing milestones above `core_claim_plus`.
+- `scoring/TARGETS.md` now lists only the active clean extraction target. Damaged-text robustness and downstream task quality remain reference-only until corresponding reusable evaluators are implemented.
 
 ## Issues
 
