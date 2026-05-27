@@ -26,5 +26,7 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+ARTIFACT_PATH="${1:-output_dump}"
+shift || true
+
+python eval/bimark_evaluator.py "$ARTIFACT_PATH" "$@"

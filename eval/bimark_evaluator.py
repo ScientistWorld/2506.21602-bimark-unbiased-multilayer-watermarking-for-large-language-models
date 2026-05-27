@@ -1,0 +1,413 @@
+#!/usr/bin/env python3
+"""Standalone BiMark evaluator.
+
+This module intentionally does not import from method/. It reads generation
+artifacts and recomputes the BiMark extraction statistics from the public
+artifact fields: prompt, generation_text, bits, and params.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import random
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Iterable
+
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover - exercised in minimal environments.
+    np = None
+
+
+START_TOKENS = 25
+STRIDE_TOKENS = 25
+GAMMA = 0.5
+
+
+@dataclass(frozen=True)
+class BimarkParams:
+    partition_seeds: list[int]
+    c_key: int
+    bit_idx_key: int
+    vocab_size: int
+    window_size: int
+    tokenizer_name: str | None
+    weights: list[float]
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    with path.open("r", encoding="utf-8-sig") as handle:
+        return json.load(handle)
+
+
+def iter_jsonl(path: Path) -> Iterable[dict[str, Any]]:
+    with path.open("r", encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, start=1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{path}:{line_number}: invalid JSONL row") from exc
+            if not isinstance(row, dict):
+                raise ValueError(f"{path}:{line_number}: JSONL row must be an object")
+            yield row
+
+
+def resolve_artifacts(input_path: Path, params_path: Path | None) -> tuple[Path, Path | None]:
+    if input_path.is_dir():
+        jsonl_path = input_path / "generation_text.jsonl"
+        if params_path is None:
+            params_path = input_path / "generation_params.json"
+    else:
+        jsonl_path = input_path
+        if params_path is None:
+            candidate = input_path.with_name("generation_params.json")
+            if candidate.exists():
+                params_path = candidate
+
+    if not jsonl_path.exists():
+        raise FileNotFoundError(f"generation JSONL not found: {jsonl_path}")
+    if params_path is not None and not params_path.exists():
+        raise FileNotFoundError(f"params JSON not found: {params_path}")
+    return jsonl_path, params_path
+
+
+def normalize_bits(bits: Any) -> str:
+    if isinstance(bits, int):
+        bits = str(bits)
+    if isinstance(bits, list):
+        bits = "".join(str(bit) for bit in bits)
+    if not isinstance(bits, str) or not bits:
+        raise ValueError("bits must be a non-empty bit string")
+    bits = bits.strip()
+    if any(char not in "01" for char in bits):
+        raise ValueError(f"bits must contain only 0/1, got {bits!r}")
+    return bits
+
+
+def first_value(mapping: dict[str, Any], keys: tuple[str, ...], default: Any = None) -> Any:
+    for key in keys:
+        if key in mapping:
+            return mapping[key]
+    return default
+
+
+def parse_params(raw_params: dict[str, Any]) -> BimarkParams:
+    partition_seeds = first_value(raw_params, ("partition_seeds", "partition_key"))
+    if partition_seeds is None:
+        raise ValueError("params must include partition_seeds")
+    if not isinstance(partition_seeds, list):
+        partition_seeds = [partition_seeds]
+    partition_seeds = [int(seed) for seed in partition_seeds]
+
+    c_key = int(first_value(raw_params, ("c_key",), 530773))
+    bit_idx_key = int(first_value(raw_params, ("bit_idx_key",), 283519))
+    vocab_size = int(first_value(raw_params, ("vocab_size",), 0))
+    if vocab_size <= 0:
+        raise ValueError("params must include a positive vocab_size")
+    window_size = int(first_value(raw_params, ("window_size",), 2))
+    if window_size <= 0:
+        raise ValueError("params window_size must be positive")
+
+    tokenizer_name = first_value(raw_params, ("tokenizer_name", "model_name", "model_path"))
+    raw_weights = first_value(raw_params, ("weight", "weights"), None)
+    if raw_weights is None or raw_weights == 0:
+        weights = [1.0] * len(partition_seeds)
+    elif isinstance(raw_weights, list):
+        weights = [float(weight) for weight in raw_weights]
+    else:
+        weights = [float(raw_weights)] * len(partition_seeds)
+    if len(weights) != len(partition_seeds):
+        raise ValueError("params weights length must match partition_seeds length")
+
+    return BimarkParams(
+        partition_seeds=partition_seeds,
+        c_key=c_key,
+        bit_idx_key=bit_idx_key,
+        vocab_size=vocab_size,
+        window_size=window_size,
+        tokenizer_name=str(tokenizer_name) if tokenizer_name else None,
+        weights=weights,
+    )
+
+
+def prf(prefix: tuple[int, ...], secret_key: int) -> int:
+    seed_str = "".join(map(str, prefix)) + str(secret_key)
+    return int(hashlib.sha256(seed_str.encode("utf-8")).hexdigest(), 16) % (2**32)
+
+
+def rng_choice_without_replacement(seed: int, high: int, count: int) -> list[int]:
+    if np is not None:
+        return [int(item) for item in np.random.default_rng(seed).choice(high, count, replace=False)]
+    return random.Random(seed).sample(range(high), count)
+
+
+def rng_bits(seed: int, count: int) -> list[int]:
+    if np is not None:
+        return [int(item) for item in np.random.default_rng(seed).integers(0, 2, size=count)]
+    rng = random.Random(seed)
+    return [rng.randrange(2) for _ in range(count)]
+
+
+def rng_integer(seed: int, high: int) -> int:
+    if np is not None:
+        return int(np.random.default_rng(seed).integers(0, high))
+    return random.Random(seed).randrange(high)
+
+
+def build_partition_masks(params: BimarkParams) -> list[set[int]]:
+    masks: list[set[int]] = []
+    num_v0 = int(params.vocab_size * GAMMA)
+    for seed in params.partition_seeds:
+        masks.append(set(rng_choice_without_replacement(seed, params.vocab_size, num_v0)))
+    return masks
+
+
+def compute_z_score(green_count: float, total_count: float, proportion: float = GAMMA) -> float:
+    if total_count <= 0:
+        return 0.0
+    denom = math.sqrt(total_count * proportion * (1.0 - proportion))
+    if denom == 0:
+        return 0.0
+    return (green_count - proportion * total_count) / denom
+
+
+def normal_sf(z_score: float) -> float:
+    return 0.5 * math.erfc(z_score / math.sqrt(2.0))
+
+
+def decode_and_verify(tokens: list[int], bits: str, params: BimarkParams) -> dict[str, Any]:
+    bits_len = len(bits)
+    counts = [[0.0, 0.0] for _ in range(bits_len)]
+    verify_green = 0.0
+    verify_valid = 0.0
+    bit_green = [0.0] * bits_len
+    bit_valid = [0.0] * bits_len
+
+    masks = build_partition_masks(params)
+    seen_prefixes: set[tuple[int, ...]] = set()
+
+    for t in range(params.window_size, len(tokens)):
+        prefix = tuple(tokens[t - params.window_size : t])
+        if prefix in seen_prefixes:
+            continue
+        seen_prefixes.add(prefix)
+
+        token_idx = tokens[t]
+        if token_idx < 0 or token_idx >= params.vocab_size:
+            continue
+
+        c_seed = prf(prefix, params.c_key)
+        bit_idx_seed = prf(prefix, params.bit_idx_key)
+        c_list = rng_bits(c_seed, len(masks))
+        bit_idx = rng_integer(bit_idx_seed, bits_len)
+        bit = int(bits[bit_idx])
+
+        for mask, c_value, weight in zip(masks, c_list, params.weights):
+            in_v0 = token_idx in mask
+
+            if (c_value == 1 and not in_v0) or (c_value == 0 and in_v0):
+                counts[bit_idx][1] += weight
+            else:
+                counts[bit_idx][0] += weight
+
+            expected_v0 = (c_value == 1 and bit == 0) or (c_value == 0 and bit == 1)
+            if in_v0 == expected_v0:
+                verify_green += weight
+                bit_green[bit_idx] += weight
+            verify_valid += weight
+            bit_valid[bit_idx] += weight
+
+    decoded_chars: list[str] = []
+    hit = 0
+    resolved = 0
+    for bit, (zero_count, one_count) in zip(bits, counts):
+        if zero_count > one_count:
+            decoded = "0"
+        elif one_count > zero_count:
+            decoded = "1"
+        else:
+            decoded = "x"
+        decoded_chars.append(decoded)
+        if decoded != "x":
+            resolved += 1
+        if decoded == bit:
+            hit += 1
+
+    decode_green = float(sum(max(pair) for pair in counts))
+    decode_valid = float(sum(sum(pair) for pair in counts))
+    decoded_bits = "".join(decoded_chars)
+
+    return {
+        "decoded_bits": decoded_bits,
+        "bit_accuracy": hit / bits_len,
+        "resolved_bit_accuracy": hit / resolved if resolved else 0.0,
+        "unresolved_bit_fraction": decoded_bits.count("x") / bits_len,
+        "decode_z_score": compute_z_score(decode_green, decode_valid),
+        "decode_p_value": normal_sf(compute_z_score(decode_green, decode_valid)),
+        "verify_z_score": compute_z_score(verify_green, verify_valid),
+        "verify_p_value": normal_sf(compute_z_score(verify_green, verify_valid)),
+        "valid_count": verify_valid,
+        "unique_prefix_count": len(seen_prefixes),
+        "counts": counts,
+        "bit_z_scores": [compute_z_score(g, v) for g, v in zip(bit_green, bit_valid)],
+    }
+
+
+def load_tokenizer(tokenizer_name: str | None):
+    if tokenizer_name is None:
+        return None
+    try:
+        from transformers import AutoTokenizer
+    except ImportError as exc:
+        raise RuntimeError(
+            "transformers is required when artifacts do not include token_ids"
+        ) from exc
+    return AutoTokenizer.from_pretrained(tokenizer_name, local_files_only=True)
+
+
+def token_ids_from_row(row: dict[str, Any], tokenizer: Any) -> list[int]:
+    if "token_ids" in row:
+        raw_ids = row["token_ids"]
+    elif "generation_token_ids" in row:
+        raw_ids = row["generation_token_ids"]
+    else:
+        generation_text = row.get("generation_text")
+        if generation_text is None:
+            raise ValueError("row missing generation_text")
+        if tokenizer is None:
+            raise ValueError(
+                "row has no token_ids and params has no tokenizer_name/model_name"
+            )
+        raw_ids = tokenizer.encode(
+            generation_text,
+            truncation=False,
+            add_special_tokens=False,
+        )
+    if not isinstance(raw_ids, list):
+        raise ValueError("token_ids must be a list when provided")
+    return [int(token_id) for token_id in raw_ids]
+
+
+def mean(values: list[float]) -> float:
+    return float(sum(values) / len(values)) if values else 0.0
+
+
+def summarize(records: list[dict[str, Any]], details_path: Path | None) -> dict[str, Any]:
+    if not records:
+        raise ValueError("no evaluable records found")
+
+    bit_acc = [float(record["bit_accuracy"]) for record in records]
+    resolved_acc = [float(record["resolved_bit_accuracy"]) for record in records]
+    unresolved = [float(record["unresolved_bit_fraction"]) for record in records]
+    decode_z = [float(record["decode_z_score"]) for record in records]
+    verify_z = [float(record["verify_z_score"]) for record in records]
+    valid_counts = [float(record["valid_count"]) for record in records]
+
+    scores = {
+        "experiments": {
+            "bimark_extraction": {
+                "results": {
+                    "submitted_method": {
+                        "bit_accuracy": mean(bit_acc),
+                        "resolved_bit_accuracy": mean(resolved_acc),
+                        "mean_decode_z_score": mean(decode_z),
+                        "mean_verify_z_score": mean(verify_z),
+                        "mean_unresolved_bit_fraction": mean(unresolved),
+                        "mean_valid_count": mean(valid_counts),
+                        "num_generations": len(records),
+                    }
+                }
+            }
+        }
+    }
+
+    if details_path is not None:
+        details_path.parent.mkdir(parents=True, exist_ok=True)
+        with details_path.open("w", encoding="utf-8") as handle:
+            json.dump({"records": records}, handle, indent=2)
+
+    return scores
+
+
+def evaluate(args: argparse.Namespace) -> dict[str, Any]:
+    input_path = Path(args.input).expanduser().resolve()
+    params_path = Path(args.params).expanduser().resolve() if args.params else None
+    jsonl_path, params_path = resolve_artifacts(input_path, params_path)
+
+    file_params = load_json(params_path) if params_path else None
+    rows = list(iter_jsonl(jsonl_path))
+    if not rows:
+        raise ValueError(f"no rows in {jsonl_path}")
+
+    first_params = file_params or rows[0].get("params")
+    if not isinstance(first_params, dict):
+        raise ValueError(
+            "params must be supplied via --params, generation_params.json, or row['params']"
+        )
+    params = parse_params(first_params)
+    tokenizer = load_tokenizer(params.tokenizer_name)
+
+    details: list[dict[str, Any]] = []
+    for index, row in enumerate(rows):
+        raw_params = row.get("params")
+        row_params = parse_params(raw_params) if isinstance(raw_params, dict) else params
+        bits = normalize_bits(row.get("bits", first_params.get("bits") if file_params else None))
+        tokens = token_ids_from_row(row, tokenizer)
+        if len(tokens) < row_params.window_size + 1:
+            continue
+        result = decode_and_verify(tokens, bits, row_params)
+        details.append(
+            {
+                "index": index,
+                "prompt": row.get("prompt", ""),
+                "bits": bits,
+                "num_tokens": len(tokens),
+                **result,
+            }
+        )
+
+    return summarize(details, Path(args.details).resolve() if args.details else None)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Evaluate BiMark JSONL artifacts")
+    parser.add_argument(
+        "input",
+        help="Directory with generation_text.jsonl, or a generation JSONL file",
+    )
+    parser.add_argument("--params", help="Optional generation_params.json path")
+    parser.add_argument(
+        "--output",
+        default="scoring/scores.json",
+        help="Where to write scores JSON",
+    )
+    parser.add_argument(
+        "--details",
+        default="scoring/bimark_eval_details.json",
+        help="Optional per-record details output; pass an empty string to disable",
+    )
+    return parser
+
+
+def main() -> None:
+    parser = build_parser()
+    args = parser.parse_args()
+    scores = evaluate(args)
+
+    output_path = Path(args.output).resolve()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8") as handle:
+        json.dump(scores, handle, indent=2)
+        handle.write("\n")
+    print(f"Wrote {output_path}")
+
+
+if __name__ == "__main__":
+    main()
