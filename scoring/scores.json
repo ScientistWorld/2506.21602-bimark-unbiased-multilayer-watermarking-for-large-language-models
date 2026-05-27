@@ -1,0 +1,16 @@
+{
+  "experiments": {
+    "clean_message_extraction": {
+      "results": {
+        "mpac_1": {
+          "rate_8bit_100": 53.125,
+          "ppl_8bit_100": 6.783220648765564
+        },
+        "bimark": {
+          "rate_8bit_100": 100.0,
+          "ppl_8bit_100": 10.221689701080322
+        }
+      }
+    }
+  }
+}
