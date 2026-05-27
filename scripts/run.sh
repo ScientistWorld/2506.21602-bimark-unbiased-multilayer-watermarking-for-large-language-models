@@ -15,6 +15,6 @@ cd /home/user
 
 export TOKENIZERS_PARALLELISM=false
 export NUM_PROMPTS=12
-export MAX_NEW_TOKENS=100
+export LENGTHS="50 100 200"
 
 bash scripts/reproduce.sh

@@ -26,15 +26,22 @@
   - MPAC-1.0: `rate_8bit_100 = 39.5833`, `ppl_8bit_100 = 6.9249`
   - MPAC-1.5: `rate_8bit_100 = 40.6250`, `ppl_8bit_100 = 8.4215`
 - MPAC-1.5 did not improve extraction, which exposed a baseline/evaluator mismatch: MPAC was being decoded with BiMark's XOR extraction rule. The baseline now uses MPAC's context-keyed partition and direct voting rule from the paper.
+- Job `26a96af8-4fe` completed successfully after the MPAC fix.
+- Fixed three-way run, 12 prompts x 100 generated tokens:
+  - BiMark: `rate_8bit_100 = 97.9167`, `ppl_8bit_100 = 8.8044`
+  - MPAC-1.0: `rate_8bit_100 = 87.5000`, `ppl_8bit_100 = 7.5840`
+  - MPAC-1.5: `rate_8bit_100 = 92.7083`, `ppl_8bit_100 = 9.1342`
+- This reaches `core_claim`: BiMark recovers messages more accurately than the stronger MPAC-1.5 baseline while also avoiding that baseline's quality degradation under the self-perplexity constraint.
 
 ## Remaining
 
-- Rerun the same 12-prompt, 100-token setting after the MPAC fix.
-- If BiMark keeps a clear extraction advantage while matching or improving the stronger baseline's perplexity, update the milestone to `core_claim`.
+- Run the same fixed BiMark/MPAC comparison at 50, 100, and 200 generated tokens to test whether the core claim holds across output lengths.
+- Add damaged-text robustness and downstream task quality only after the clean multi-length benchmark is stable.
 
 ## Issues
 
-- The paper used Llama3-8B for generation and Gemma-9B as an oracle perplexity model. Those exact models are not present locally and may be gated/heavy, so the first reproduction uses a cached open Qwen2.5-1.5B-Instruct model and self-perplexity for the quality constraint.
+- The paper used Llama3-8B for generation and Gemma-9B as an oracle perplexity model. Those exact models are not present locally and may be gated/heavy, so this reproduction uses a cached open Qwen2.5-1.5B-Instruct model and generated-token self-perplexity for the quality constraint.
+- Only the clean extraction benchmark is currently active in `scores.json`; damaged-text robustness and downstream task quality remain documented as future extensions rather than active scoring targets.
 
 ## Deviations from Paper
 

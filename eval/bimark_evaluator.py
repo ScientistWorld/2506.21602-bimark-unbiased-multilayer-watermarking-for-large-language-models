@@ -371,7 +371,13 @@ def method_name_from_params(raw_params: dict[str, Any]) -> str:
     return raw_method
 
 
-def summarize(records: list[dict[str, Any]], details_path: Path | None, method_name: str) -> dict[str, Any]:
+def summarize(
+    records: list[dict[str, Any]],
+    details_path: Path | None,
+    method_name: str,
+    bits_len: int,
+    output_length: int,
+) -> dict[str, Any]:
     if not records:
         raise ValueError("no evaluable records found")
 
@@ -383,13 +389,11 @@ def summarize(records: list[dict[str, Any]], details_path: Path | None, method_n
     valid_counts = [float(record["valid_count"]) for record in records]
     ppls = [float(record["ppl"]) for record in records if "ppl" in record]
 
-    method_scores = {
-        method_name: {
-            "rate_8bit_100": 100.0 * mean(bit_acc),
-        }
-    }
+    rate_key = f"rate_{bits_len}bit_{output_length}"
+    ppl_key = f"ppl_{bits_len}bit_{output_length}"
+    method_scores = {method_name: {rate_key: 100.0 * mean(bit_acc)}}
     if ppls:
-        method_scores[method_name]["ppl_8bit_100"] = mean(ppls)
+        method_scores[method_name][ppl_key] = mean(ppls)
 
     if details_path is not None:
         details_path.parent.mkdir(parents=True, exist_ok=True)
@@ -452,15 +456,18 @@ def evaluate_one(input_raw: str, params_raw: str | None, details_raw: str | None
     params = parse_params(first_params)
     method_name = method_name_from_params(first_params)
     decoder = decode_mpac if method_name.startswith("mpac") else decode_and_verify
+    output_length = int(first_params.get("max_new_tokens", 100))
     needs_tokenizer = any("token_ids" not in row and "generation_token_ids" not in row for row in rows)
     tokenizer = load_tokenizer(params.tokenizer_name) if needs_tokenizer else None
     ppl_tokenizer, ppl_model = load_ppl_model(params.tokenizer_name) if compute_ppl else (None, None)
 
     details: list[dict[str, Any]] = []
+    bits_len = 0
     for index, row in enumerate(rows):
         raw_params = row.get("params")
         row_params = parse_params(raw_params) if isinstance(raw_params, dict) else params
         bits = normalize_bits(row.get("bits", first_params.get("bits") if file_params else None))
+        bits_len = len(bits)
         tokens = token_ids_from_row(row, tokenizer)
         if len(tokens) < row_params.window_size + 1:
             continue
@@ -477,7 +484,13 @@ def evaluate_one(input_raw: str, params_raw: str | None, details_raw: str | None
             }
         )
 
-    return summarize(details, Path(details_raw).resolve() if details_raw else None, method_name)
+    return summarize(
+        details,
+        Path(details_raw).resolve() if details_raw else None,
+        method_name,
+        bits_len or len(normalize_bits(first_params.get("bits", "0"))),
+        output_length,
+    )
 
 
 def evaluate(args: argparse.Namespace) -> dict[str, Any]:
@@ -488,7 +501,9 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
             details_path = Path(args.details)
             details = str(details_path.with_name(f"{details_path.stem}_{idx}{details_path.suffix}"))
         one = evaluate_one(input_raw, args.params, details, args.compute_ppl)
-        combined["experiments"]["clean_message_extraction"]["results"].update(one)
+        results = combined["experiments"]["clean_message_extraction"]["results"]
+        for method_name, metrics in one.items():
+            results.setdefault(method_name, {}).update(metrics)
     return combined
 
 

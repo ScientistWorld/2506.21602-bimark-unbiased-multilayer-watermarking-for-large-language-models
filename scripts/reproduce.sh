@@ -18,7 +18,18 @@ set -e
 
 cd /home/user
 
-NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-100}" bash scripts/baseline.sh outputs/mpac_1 1.0
-NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-100}" bash scripts/baseline.sh outputs/mpac_1_5 1.5
-NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-100}" bash scripts/method.sh outputs/bimark
-bash scripts/evaluate.sh outputs/mpac_1 outputs/mpac_1_5 outputs/bimark --compute-ppl
+LENGTHS="${LENGTHS:-${MAX_NEW_TOKENS:-100}}"
+INPUT_DIRS=()
+
+for LEN in $LENGTHS; do
+  NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="$LEN" bash scripts/baseline.sh "outputs/mpac_1_len${LEN}" 1.0
+  INPUT_DIRS+=("outputs/mpac_1_len${LEN}")
+
+  NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="$LEN" bash scripts/baseline.sh "outputs/mpac_1_5_len${LEN}" 1.5
+  INPUT_DIRS+=("outputs/mpac_1_5_len${LEN}")
+
+  NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="$LEN" bash scripts/method.sh "outputs/bimark_len${LEN}"
+  INPUT_DIRS+=("outputs/bimark_len${LEN}")
+done
+
+bash scripts/evaluate.sh "${INPUT_DIRS[@]}" --compute-ppl

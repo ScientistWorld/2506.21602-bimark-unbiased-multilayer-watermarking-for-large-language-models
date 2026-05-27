@@ -6,8 +6,8 @@ Tests the central benchmark condition: whether a generated passage can carry a m
 
 ## damaged_8bit_extraction
 
-Tests robustness when generated text has been lightly modified. The purpose is to measure whether the embedded message remains recoverable after synonym-substitution damage, rather than only under exact, untouched generation.
+Reference-only paper result at the moment. It tests robustness when generated text has been lightly modified. This workspace does not yet write this experiment to `scores.json`.
 
 ## downstream_quality
 
-Tests whether watermarked text remains useful for ordinary language tasks. This experiment measures summarization and translation quality so that a method cannot score well by embedding messages in a way that harms the generated text's task performance.
+Reference-only paper result at the moment. It tests whether watermarked text remains useful for ordinary language tasks. This workspace does not yet write this experiment to `scores.json`.

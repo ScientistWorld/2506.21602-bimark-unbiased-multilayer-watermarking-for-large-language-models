@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -35,5 +35,11 @@
 - MPAC-1.5 still scored near random extraction, revealing that the baseline was being decoded with BiMark's XOR extraction rule.
 - Updated MPAC to use its paper-described context-keyed partition and direct voting detector; resubmitting before claiming a higher milestone.
 
+### [2026-05-27 20:03] - core_claim
+- Job `26a96af8-4fe` completed successfully after fixing MPAC generation and detection.
+- On 12 prompts with 8-bit messages and 100 generated tokens, BiMark recovered 97.917% of bits versus 92.708% for MPAC-1.5.
+- BiMark also preserved the quality constraint against the stronger-bias baseline: self-perplexity was 8.804 for BiMark versus 9.134 for MPAC-1.5.
+- Updated the reproduction script and evaluator to merge multiple output-length settings in one `scores.json`; the next job expands this clean extraction result to 50, 100, and 200 generated tokens.
+
 ## Stop Justification
-- Not stopped; rerunning after fixing the MPAC baseline/detector mismatch.
+- Not stopped; expanding the fixed clean-message comparison across multiple generation lengths toward `core_claim_plus`.
