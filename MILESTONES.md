@@ -29,4 +29,3 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
-- Higher milestones would require damaged-text robustness and downstream task quality from the remaining paper tables.
