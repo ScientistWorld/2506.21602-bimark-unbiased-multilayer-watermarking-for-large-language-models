@@ -22,6 +22,11 @@
 - BiMark beat the MPAC-1.5 baseline on 16- and 32-bit extraction across all tested lengths and stayed well above the no-watermark control.
 - Updated the next job to add the 300-token setting while reusing existing 50/100/200-token artifacts during evaluation.
 
+### [2026-05-27 00:00] - core_claim_plus
+- Job `051ed082-ad0` completed the 300-token extension and validated the full clean extraction grid for 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens.
+- BiMark remained ahead of MPAC-1.5 on the harder 16- and 32-bit payloads at 300 tokens and remained far above the no-watermark control.
+- The remaining unreproduced paper surfaces are damaged-text robustness and downstream task quality, so the milestone remains `core_claim_plus`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
-- Higher milestones would require damaged-text robustness, downstream task quality, and broader replication of the full paper tables.
+- Higher milestones would require damaged-text robustness and downstream task quality from the remaining paper tables.

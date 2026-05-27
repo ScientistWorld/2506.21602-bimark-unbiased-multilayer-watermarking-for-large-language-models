@@ -68,10 +68,15 @@
   - 32-bit, 50/100/200 tokens: BiMark `63.1510` / `78.6458` / `89.9740`; MPAC-1.5 `54.8177` / `71.3542` / `79.9479`; no watermark `32.9427` / `37.3698` / `46.6146`.
 - These results support `core_claim_plus`: the actual BiMark algorithm remains ahead of the MPAC-1.5 baseline on longer payloads and stays far above no-watermark control. Quality remains a documented reduced-setup limitation because self-perplexity is model- and sample-dependent here.
 - The next job is configured to generate the missing 300-token clean extraction setting and evaluate all available 50/100/200/300-token artifacts together.
+- Job `051ed082-ad0` completed successfully and validated the combined 50/100/200/300-token score file.
+- Final active clean extraction grid:
+  - 8-bit, 50/100/200/300 tokens: BiMark `92.7083` / `98.4375` / `98.9583` / `100.0000`; MPAC-1.5 `81.7708` / `92.7083` / `96.3542` / `97.9167`; no watermark `47.3958` / `46.3542` / `47.9167` / `51.5625`.
+  - 16-bit, 50/100/200/300 tokens: BiMark `80.2083` / `91.9271` / `97.9167` / `96.6146`; MPAC-1.5 `73.9583` / `82.8125` / `90.1042` / `92.9688`; no watermark `40.6250` / `45.0521` / `52.8646` / `46.6146`.
+  - 32-bit, 50/100/200/300 tokens: BiMark `63.1510` / `78.6458` / `89.9740` / `93.7500`; MPAC-1.5 `54.8177` / `71.3542` / `79.9479` / `88.1510`; no watermark `32.9427` / `37.3698` / `46.6146` / `45.9635`.
+- This completes the scaled reproduction of the paper's clean extraction table. It does not move beyond `core_claim_plus` because damaged-text robustness and downstream task quality are still reference-only.
 
 ## Remaining
 
-- Complete the 300-token clean extraction extension and update `scores.json` with the broader available matrix.
 - Add damaged-text robustness and downstream task quality if pursuing milestones above `core_claim_plus`.
 
 ## Issues

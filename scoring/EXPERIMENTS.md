@@ -4,6 +4,8 @@
 
 Tests the central benchmark condition: whether a generated passage can carry a multi-bit message that is recovered accurately across several message sizes and output lengths. This experiment also checks whether better recovery is obtained without degrading generation quality, using perplexity as the quality constraint.
 
+The active score file covers the full clean extraction grid reported in the paper: 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens. The reproduced setup uses a smaller local open model and a lightweight prompt set, so the values should be interpreted as a scaled reproduction of the benchmark surface rather than a claim of exact numeric parity.
+
 ## damaged_8bit_extraction
 
 Reference-only paper result at the moment. It tests robustness when generated text has been lightly modified. This workspace does not yet write this experiment to `scores.json`.
