@@ -6,7 +6,7 @@ Tests whether a system can recover multi-bit messages from clean generated text 
 
 - **Metric:** message extraction rate for each bit-length and output-length condition; higher is better.
 - **Constraint metric:** perplexity for the same generated text; lower is better.
-- **Current run surface:** 8-bit messages at 50, 100, and 200 generated tokens.
+- **Current run surface:** 8-bit messages at 50, 100, and 200 generated tokens for unwatermarked text, MPAC-1.0, MPAC-1.5, and BiMark.
 - **Full paper surface:** 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens.
 - **How to run:** generate watermarked text for the selected bit-length and output-length conditions, then evaluate bit recovery and perplexity.
 

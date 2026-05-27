@@ -32,10 +32,16 @@
   - MPAC-1.0: `rate_8bit_100 = 87.5000`, `ppl_8bit_100 = 7.5840`
   - MPAC-1.5: `rate_8bit_100 = 92.7083`, `ppl_8bit_100 = 9.1342`
 - This reaches `core_claim`: BiMark recovers messages more accurately than the stronger MPAC-1.5 baseline while also avoiding that baseline's quality degradation under the self-perplexity constraint.
+- Job `cde8bcc4-56c` completed successfully in about 11 minutes.
+- Multi-length run, 12 prompts with 8-bit messages:
+  - 50 tokens: BiMark `96.8750` extraction / `12.4563` PPL; MPAC-1.5 `80.2083` extraction / `8.3878` PPL.
+  - 100 tokens: BiMark `97.9167` extraction / `8.8044` PPL; MPAC-1.5 `92.7083` extraction / `9.1342` PPL.
+  - 200 tokens: BiMark `100.0000` extraction / `11.2454` PPL; MPAC-1.5 `94.7917` extraction / `6.8350` PPL.
+- BiMark's extraction advantage holds across all tested output lengths. The self-perplexity constraint is noisy and only favorable at 100 tokens, so the next job adds an unwatermarked control and 24 prompts before upgrading to `core_claim_plus`.
 
 ## Remaining
 
-- Run the same fixed BiMark/MPAC comparison at 50, 100, and 200 generated tokens to test whether the core claim holds across output lengths.
+- Rerun the same fixed BiMark/MPAC comparison at 50, 100, and 200 generated tokens with 24 prompts and an unwatermarked control.
 - Add damaged-text robustness and downstream task quality only after the clean multi-length benchmark is stable.
 
 ## Issues

@@ -14,7 +14,7 @@ set -e
 cd /home/user
 
 export TOKENIZERS_PARALLELISM=false
-export NUM_PROMPTS=12
+export NUM_PROMPTS=24
 export LENGTHS="50 100 200"
 
 bash scripts/reproduce.sh

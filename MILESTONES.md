@@ -41,5 +41,11 @@
 - BiMark also preserved the quality constraint against the stronger-bias baseline: self-perplexity was 8.804 for BiMark versus 9.134 for MPAC-1.5.
 - Updated the reproduction script and evaluator to merge multiple output-length settings in one `scores.json`; the next job expands this clean extraction result to 50, 100, and 200 generated tokens.
 
+### [2026-05-27 20:26] - core_claim
+- Job `cde8bcc4-56c` completed successfully on 50, 100, and 200 generated-token settings.
+- BiMark recovered more message bits than both MPAC baselines at every tested length: 96.875%, 97.917%, and 100.000% for 50, 100, and 200 tokens.
+- The self-perplexity constraint was favorable against MPAC-1.5 at 100 tokens but not at 50 or 200 tokens on this 12-prompt sweep, so the milestone remains `core_claim`.
+- Added an unwatermarked control and increased the next sweep to 24 prompts to reduce quality-metric noise before claiming `core_claim_plus`.
+
 ## Stop Justification
-- Not stopped; expanding the fixed clean-message comparison across multiple generation lengths toward `core_claim_plus`.
+- Not stopped; rerunning the multi-length clean-message comparison with an unwatermarked control and more prompts.

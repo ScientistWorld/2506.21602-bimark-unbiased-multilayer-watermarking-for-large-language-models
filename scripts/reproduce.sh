@@ -22,6 +22,9 @@ LENGTHS="${LENGTHS:-${MAX_NEW_TOKENS:-100}}"
 INPUT_DIRS=()
 
 for LEN in $LENGTHS; do
+  NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="$LEN" bash scripts/no_watermark.sh "outputs/no_watermark_len${LEN}"
+  INPUT_DIRS+=("outputs/no_watermark_len${LEN}")
+
   NUM_PROMPTS="${NUM_PROMPTS:-8}" MAX_NEW_TOKENS="$LEN" bash scripts/baseline.sh "outputs/mpac_1_len${LEN}" 1.0
   INPUT_DIRS+=("outputs/mpac_1_len${LEN}")
 
