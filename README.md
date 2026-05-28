@@ -167,12 +167,39 @@ For clean multi-bit watermarking, evaluate generated text at 8-, 16-, and 32-bit
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: error
+- **Working time**: 59m | **GPU**: 1.9h
+- **Jobs**: 13 total (10 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-27 19:25] - none
+- Started from the provided BiMark paper and reproduction scaffold.
+
+### [2026-05-27 21:49] - core_claim
+- Implemented and ran the paper's actual BiMark algorithm: XOR-enhanced position allocation, multilayer bit-flip unbiased reweighting, and model-agnostic voting extraction.
+- Demonstrated clean multi-bit message recovery against MPAC baselines on a scaled local setup.
+
+### [2026-05-27 23:26] - core_claim_plus
+- Extended the clean extraction benchmark to the full active grid: 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens.
+- Validated `scoring/scores.json` against `scoring/reference.json` with `python validate.py --compare`.
+
+### [2026-05-27 23:34] - core_claim
+- Continuing-agent audit found that `core_claim_plus` should not be restored until the full grid is rerun after fixes.
+- Confirmed the BiMark implementation is the actual paper algorithm, then fixed MPAC baseline repeated-context handling and the evaluator's future-method artifact contract.
+- Configured the next job to regenerate the active clean extraction grid from scratch with paper-stated BiMark settings (`delta=1.0`, `d=10`).
+
+### [2026-05-28 00:38] - core_claim
+- Job `926a6776-b19` timed out after generating all 8-bit artifacts, almost all 16-bit artifacts, and no corrected 32-bit artifacts.
+- Added explicit resume commands for the missing 16-bit BiMark 300-token artifact and all corrected 32-bit artifacts, followed by full-grid evaluation.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
 **Current: core_claim**
-
-## Stop Justification
-- Completed at milestone `core_claim`.
