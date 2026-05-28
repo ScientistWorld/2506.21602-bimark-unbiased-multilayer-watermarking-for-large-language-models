@@ -82,27 +82,34 @@ def params_method_name(params_path: Path) -> str | None:
         return None
 
 
-def train_score_methods() -> set[str] | None:
-    scores_path = PROJECT_ROOT / "scoring" / "scores_train.json"
-    if not scores_path.exists():
+def artifact_signature(path: Path) -> tuple[str, int, int] | None:
+    try:
+        params = core.load_json(path / "generation_params.json")
+        rows = read_jsonl(path / "generation_text.jsonl")
+        if not rows:
+            return None
+        method_name = core.method_name_from_params(params)
+        bits = core.normalize_bits(rows[0].get("bits", params.get("bits")))
+        output_length = int(params.get("max_new_tokens", 100))
+        return method_name, len(bits), output_length
+    except Exception:
         return None
-    payload = json.loads(scores_path.read_text(encoding="utf-8"))
-    experiments = payload.get("experiments", {})
-    methods: set[str] = set()
-    for experiment in experiments.values():
-        if isinstance(experiment, dict):
-            results = experiment.get("results", {})
-            if isinstance(results, dict):
-                methods.update(str(name) for name in results)
-    return methods
 
 
-def discover_inputs(method_filter: set[str] | None = None) -> list[str]:
+def canonical_preference(path: Path, signature: tuple[str, int, int] | None) -> tuple[int, str]:
+    if signature is None:
+        return (0, path.name)
+    _, bits_len, output_length = signature
+    canonical = f"{bits_len}bit_len{output_length}" in path.name
+    return (1 if canonical else 0, path.name)
+
+
+def discover_inputs() -> list[str]:
     outputs_dir = PROJECT_ROOT / "outputs"
     if not outputs_dir.exists():
         return []
-    inputs: list[Path] = []
-    seen_methods: set[str] = set()
+    selected: dict[tuple[str, int, int], Path] = {}
+    fallback_inputs: list[Path] = []
     for path in sorted(outputs_dir.iterdir()):
         if not path.is_dir():
             continue
@@ -113,18 +120,14 @@ def discover_inputs(method_filter: set[str] | None = None) -> list[str]:
         method_name = params_method_name(params_path)
         if method_name == "no_watermark":
             continue
-        if method_filter is not None and method_name not in method_filter:
+        signature = artifact_signature(path)
+        if signature is None:
+            fallback_inputs.append(path)
             continue
-        if method_name is not None:
-            seen_methods.add(method_name)
-        inputs.append(path)
-    if method_filter is not None:
-        missing = sorted(method_filter - seen_methods)
-        if missing:
-            raise FileNotFoundError(
-                "scores_train.json contains methods with no matching outputs artifacts: "
-                + ", ".join(missing)
-            )
+        current = selected.get(signature)
+        if current is None or canonical_preference(path, signature) > canonical_preference(current, signature):
+            selected[signature] = path
+    inputs = sorted(selected.values(), key=lambda item: str(item)) + fallback_inputs
     return [str(path) for path in inputs]
 
 
@@ -165,19 +168,57 @@ def mark_detail_files(details_raw: str | None) -> None:
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
-def assert_train_methods_scored(scores: dict[str, Any], expected_methods: set[str] | None) -> None:
-    if expected_methods is None:
+def mean(values: list[float]) -> float:
+    return float(sum(values) / len(values)) if values else 0.0
+
+
+def lower_quartile_mean(values: list[float]) -> float:
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    count = max(1, (len(ordered) + 3) // 4)
+    return mean(ordered[:count])
+
+
+def details_file(details_raw: str, index: int) -> Path:
+    details_path = Path(details_raw)
+    return details_path.with_name(f"{details_path.stem}_{index}{details_path.suffix}").resolve()
+
+
+def artifact_condition(input_raw: str) -> tuple[str, int, int]:
+    input_path = Path(input_raw).resolve()
+    params = core.load_json(input_path / "generation_params.json")
+    method_name = core.method_name_from_params(params)
+    output_length = int(params.get("max_new_tokens", 100))
+    rows = read_jsonl(input_path / "generation_text.jsonl")
+    bits = core.normalize_bits(rows[0].get("bits", params.get("bits")))
+    return method_name, len(bits), output_length
+
+
+def add_anti_shortcut_metrics(scores: dict[str, Any], filtered_inputs: list[str], details_raw: str | None) -> None:
+    if not details_raw:
         return
-    experiments = scores.get("experiments", {})
-    scored_methods: set[str] = set()
-    for experiment in experiments.values():
-        if isinstance(experiment, dict):
-            results = experiment.get("results", {})
-            if isinstance(results, dict):
-                scored_methods.update(str(name) for name in results)
-    missing = sorted(expected_methods - scored_methods)
-    if missing:
-        raise RuntimeError("test slice did not score all train-slice methods: " + ", ".join(missing))
+    results = scores["experiments"]["clean_message_extraction"]["results"]
+    for index, input_raw in enumerate(filtered_inputs):
+        path = details_file(details_raw, index)
+        if not path.exists():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        records = payload.get("records", [])
+        if not records:
+            continue
+        method_name, bits_len, output_length = artifact_condition(input_raw)
+        condition = f"{bits_len}bit_{output_length}"
+        bit_acc = [float(record["bit_accuracy"]) for record in records]
+        resolved_acc = [float(record["resolved_bit_accuracy"]) for record in records]
+        unresolved = [float(record["unresolved_bit_fraction"]) for record in records]
+        results.setdefault(method_name, {}).update(
+            {
+                f"resolved_rate_{condition}": 100.0 * mean(resolved_acc),
+                f"unresolved_fraction_{condition}": 100.0 * mean(unresolved),
+                f"bottom_quartile_rate_{condition}": 100.0 * lower_quartile_mean(bit_acc),
+            }
+        )
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -207,8 +248,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.params and len(args.input) != 1:
         raise ValueError("--params is supported only with a single explicit input for split evaluation")
-    expected_methods = train_score_methods()
-    inputs = args.input or discover_inputs(expected_methods)
+    inputs = args.input or discover_inputs()
     if not inputs:
         raise FileNotFoundError("no generation artifacts found; pass input paths or create outputs/* artifacts")
 
@@ -225,8 +265,8 @@ def main() -> None:
             compute_ppl=args.compute_ppl,
         )
         scores = core.evaluate(eval_args)
+        add_anti_shortcut_metrics(scores, filtered_inputs, args.details)
 
-    assert_train_methods_scored(scores, expected_methods)
     output_path = Path(args.output).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8") as handle:

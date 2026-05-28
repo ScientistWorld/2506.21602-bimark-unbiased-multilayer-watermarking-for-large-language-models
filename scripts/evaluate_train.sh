@@ -1,7 +1,7 @@
 #!/bin/bash
 # Evaluate the visible train slice of pre-generated BiMark artifacts.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 

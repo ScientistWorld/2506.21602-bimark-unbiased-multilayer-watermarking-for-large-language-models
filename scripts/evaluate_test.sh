@@ -1,7 +1,7 @@
 #!/bin/bash
 # Evaluate the held-out test slice of pre-generated BiMark artifacts.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
