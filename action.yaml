@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Deterministic row-hash train/test split; 180 train metric values and 180 test metric values across 3 methods; BiMark mean clean extraction 93.38 train vs 92.56 test, with perplexity constraint 10.99 train vs 9.69 test. Caveat: easiest 8-bit long-output conditions saturate, but harder 16/32-bit and bottom-quartile/unresolved metrics remain discriminative."
+notes: "Made scripts/download.sh fetch the required Qwen model files robustly from public Hugging Face URLs without shared-cache assumptions."

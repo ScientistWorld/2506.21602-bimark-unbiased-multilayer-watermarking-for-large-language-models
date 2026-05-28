@@ -21,8 +21,33 @@ cd "$(dirname "$0")/.."
 
 mkdir -p data/downloads
 
-if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
-  huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
-    --local-dir data/downloads/Qwen2.5-1.5B-Instruct \
-    --local-dir-use-symlinks False
+HF_REPO="Qwen/Qwen2.5-1.5B-Instruct"
+MODEL_DIR="data/downloads/Qwen2.5-1.5B-Instruct"
+MODEL_FILES=(
+  LICENSE
+  README.md
+  config.json
+  generation_config.json
+  merges.txt
+  model.safetensors
+  tokenizer.json
+  tokenizer_config.json
+  vocab.json
+)
+
+mkdir -p "$MODEL_DIR"
+
+if command -v huggingface-cli >/dev/null 2>&1; then
+  huggingface-cli download "$HF_REPO" \
+    --local-dir "$MODEL_DIR" \
+    --local-dir-use-symlinks False \
+    --include "${MODEL_FILES[@]}"
+else
+  for file in "${MODEL_FILES[@]}"; do
+    if [ ! -f "$MODEL_DIR/$file" ]; then
+      curl -L --fail --retry 5 --continue-at - \
+        "https://huggingface.co/$HF_REPO/resolve/main/$file" \
+        -o "$MODEL_DIR/$file"
+    fi
+  done
 fi
