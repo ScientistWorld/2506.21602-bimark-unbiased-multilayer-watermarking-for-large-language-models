@@ -84,6 +84,13 @@
 - Job `926a6776-b19` was killed by the scheduler after the 3600-second timeout, with no Python traceback or data error. It completed all corrected 8-bit artifacts and all corrected 16-bit artifacts except the final BiMark 300-token output, then stopped before reaching the corrected 32-bit grid.
 - The next job is a resume run: regenerate `outputs/bimark_16bit_len300`, regenerate all 32-bit method/control artifacts to replace stale pre-fix folders, then evaluate the complete active grid.
 - Continuation audit found that the existing `*_32bit_len*` folders were stale and mislabeled: their artifact rows still contained 8-bit messages because the resume script set `MESSAGE` as an unexported shell variable before calling child scripts. `scripts/run.sh` now passes the 32-bit message explicitly to every 32-bit generation command before the next submission.
+- Job `2d21af2f-256` regenerated the missing 16-bit artifact and all 32-bit control, MPAC, and BiMark artifacts, verified message lengths, and wrote the corrected full-grid `scoring/scores.json`.
+- Corrected full-grid clean extraction scores:
+  - 8-bit, 50/100/200/300 tokens: BiMark `96.8750` / `98.4375` / `100.0000` / `100.0000`; MPAC-1.5 `81.7708` / `96.8750` / `98.9583` / `100.0000`.
+  - 16-bit, 50/100/200/300 tokens: BiMark `86.1979` / `96.3542` / `98.9583` / `99.7396`; MPAC-1.5 `73.1771` / `83.3333` / `89.0625` / `92.9688`.
+  - 32-bit, 50/100/200/300 tokens: BiMark `63.5417` / `81.9010` / `95.5729` / `98.0469`; MPAC-1.5 `56.7708` / `69.1406` / `82.1615` / `89.0625`.
+- The job exited with code 1 only after official scoring, when the no-watermark diagnostic control hit an evaluator allowlist for unknown methods. The evaluator now treats `no_watermark` as an explicit diagnostic control decoded by the same public extraction rule, while preserving the artifact-field requirement for truly unknown future methods.
+- The next submitted job is evaluation-only: it rechecks artifact message lengths, rewrites `scores.json`, writes `control_scores.json`, and validates against the reference file.
 
 ## Remaining
 

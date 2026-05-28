@@ -414,7 +414,7 @@ def method_name_from_params(raw_params: dict[str, Any]) -> str:
 def known_decoder(method_name: str):
     if method_name.startswith("mpac"):
         return decode_mpac
-    if method_name == "bimark":
+    if method_name in {"bimark", "no_watermark"}:
         return decode_and_verify
     return None
 

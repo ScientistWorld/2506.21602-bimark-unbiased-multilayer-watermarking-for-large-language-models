@@ -27,3 +27,7 @@
 ### [2026-05-28 19:35] - core_claim
 - Audited the resume state and found the stale `*_32bit_len*` folders contained 8-bit messages due to an unexported shell variable in `scripts/run.sh`.
 - Fixed the resume script to pass the 32-bit message explicitly while regenerating all 32-bit control, MPAC, and BiMark artifacts.
+
+### [2026-05-28 20:34] - core_claim
+- Job `2d21af2f-256` regenerated the missing corrected artifacts, verified all 8-, 16-, and 32-bit message lengths, and wrote the full-grid official `scoring/scores.json`.
+- The job failed only in the no-watermark diagnostic control because `no_watermark` was not yet an explicit evaluator decoder; fixed that evaluator path and configured an evaluation-only verification job.
