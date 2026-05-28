@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run split evaluation: scripts/evaluate_train.sh and scripts/evaluate_test.sh with perplexity, then check train/test score completeness."
+notes: "Deterministic row-hash train/test split; 180 train metric values and 180 test metric values across 3 methods; BiMark mean clean extraction 93.38 train vs 92.56 test, with perplexity constraint 10.99 train vs 9.69 test. Caveat: easiest 8-bit long-output conditions saturate, but harder 16/32-bit and bottom-quartile/unresolved metrics remain discriminative."
