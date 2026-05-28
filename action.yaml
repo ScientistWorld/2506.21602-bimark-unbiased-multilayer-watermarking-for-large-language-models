@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Rerun the full clean extraction grid after audit fixes: MPAC no repeated-context skip, evaluator supports artifact-level future predictions, run.sh regenerates all scored lengths, and BiMark defaults use paper-stated delta=1.0 with d=10."
+notes: "Resume after timeout: regenerate the interrupted 16-bit BiMark 300-token artifact, regenerate all corrected 32-bit artifacts, then evaluate the full active clean extraction grid."

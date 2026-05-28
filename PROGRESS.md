@@ -81,6 +81,8 @@
   - `scripts/run.sh` now regenerates all scored output lengths by default instead of generating only 300-token artifacts while evaluating 50/100/200/300-token folders.
   - BiMark script defaults now match the paper-stated main clean-extraction setting: base scaling factor `delta=1.0` and `d=10` vocabulary partitions.
 - The next submitted job reruns the full active clean extraction grid from scratch after these fixes.
+- Job `926a6776-b19` was killed by the scheduler after the 3600-second timeout, with no Python traceback or data error. It completed all corrected 8-bit artifacts and all corrected 16-bit artifacts except the final BiMark 300-token output, then stopped before reaching the corrected 32-bit grid.
+- The next job is a resume run: regenerate `outputs/bimark_16bit_len300`, regenerate all 32-bit method/control artifacts to replace stale pre-fix folders, then evaluate the complete active grid.
 
 ## Remaining
 
@@ -92,6 +94,7 @@
 - The paper used Llama3-8B for generation and Gemma-9B as an oracle perplexity model. Those exact models are not present locally and may be gated/heavy, so this reproduction uses a cached open Qwen2.5-1.5B-Instruct model and generated-token self-perplexity for the quality constraint.
 - Only the clean extraction benchmark is currently active in `scores.json`; damaged-text robustness and downstream task quality remain documented as future extensions rather than active scoring targets.
 - Previous active scores were generated before the MPAC no-skip baseline fix and should be treated as superseded once the corrected rerun completes.
+- The current rerun is split across jobs because the scheduler killed the full-grid job at its 1-hour limit. This is an infrastructure/runtime issue, not a method failure.
 
 ## Deviations from Paper
 

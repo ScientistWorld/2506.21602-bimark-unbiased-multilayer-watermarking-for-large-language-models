@@ -115,6 +115,8 @@ def main() -> None:
         "bit_idx_key": args.bit_idx_key,
         "partition_seeds": list(parse_seeds(args.partition_seeds)),
         "seed": args.seed,
+        "bimark_repeated_context_skip": args.method == "bimark",
+        "mpac_repeated_context_skip": False,
     }
     (output_dir / "generation_params.json").write_text(json.dumps(params, indent=2), encoding="utf-8")
 
