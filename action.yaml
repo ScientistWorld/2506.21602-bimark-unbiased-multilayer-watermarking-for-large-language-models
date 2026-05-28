@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "CPU evaluation job to score damaged 8-bit robustness from existing BiMark artifacts, merge it into scores.json, and validate the combined scoring file."
+notes: "Final verification passed at core_claim_plus; clean extraction gym is ready and damaged robustness is scored as a documented proxy surface."

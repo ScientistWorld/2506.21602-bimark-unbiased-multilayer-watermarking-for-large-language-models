@@ -16,10 +16,10 @@ Tests whether an 8-bit message can still be recovered after generated text is li
 
 - **Metric:** message extraction rate after 10%, 20%, and 30% token-level corruption at 25, 50, 100, 150, 200, 250, and 300 generated-token prefixes; higher is better.
 - **Constraint metric:** the corruption ratio and prefix length are fixed by the evaluator; methods should not change the damaged-input construction to improve this score.
-- **Active run surface:** the 8-bit method artifacts passed to `scripts/evaluate.sh` or, for the pending CPU job, the four canonical BiMark 8-bit folders under `outputs/`; the evaluator reuses the shortest clean generation that covers each damaged prefix length.
+- **Active run surface:** the 8-bit method artifacts passed to `scripts/evaluate.sh`; the evaluator reuses the shortest clean generation that covers each damaged prefix length.
 - **Original reported surface:** Table 3 uses 8-bit messages and BERT + WordNet synonym substitution at the same damage ratios and lengths.
 - **How to run:** `scripts/evaluate.sh` writes this experiment by default; `scripts/run.sh` can score and merge only this experiment from existing artifacts.
 
-## Reference-Only Extensions
+## Reference-Only Extension
 
-Downstream task quality remains in `scoring/reference.json` and `scoring/EXPERIMENTS.md` as reference-only context. It is not an active optimization target for this packaged reproduction because this workspace does not write a corresponding entry to `scoring/scores.json`.
+Downstream task quality remains in `scoring/reference.json` as reference-only context. It is not an active optimization target for this packaged reproduction because this workspace does not write a corresponding entry to `scoring/scores.json`.

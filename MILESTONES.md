@@ -51,3 +51,8 @@
 - Added a damaged-text robustness scorer for the 8-bit Table 3 benchmark surface while preserving the method/eval separation.
 - Configured a CPU evaluation job to merge damaged robustness scores into `scoring/scores.json` and validate the combined scoring file.
 - Kept the milestone at `core_claim_plus` until the new robustness job finishes successfully.
+
+### [2026-05-28 21:46] - core_claim_plus
+- Final verification populated `damaged_8bit_extraction` in `scoring/scores.json` and revalidated the workspace.
+- Fixed score/documentation alignment so `scoring/EXPERIMENTS.md` matches the active score experiments and train/test split evaluators remain clean-extraction only.
+- Kept the milestone at `core_claim_plus`: the clean extraction claim is reproduced across additional settings, while damaged robustness remains a scored but not successfully reproduced secondary surface.

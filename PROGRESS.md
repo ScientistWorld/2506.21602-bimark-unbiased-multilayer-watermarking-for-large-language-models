@@ -108,11 +108,16 @@
   - `eval/bimark_evaluator.py` can now write `damaged_8bit_extraction` from existing method artifacts without importing `method/`.
   - The evaluator reuses 8-bit clean generations at 50/100/200/300 tokens to score damaged prefixes at 25/50/100/150/200/250/300 tokens and 10%/20%/30% damage ratios.
   - `scripts/run.sh` is configured as a CPU evaluation job that writes `scoring/damaged_scores.json`, merges it into `scoring/scores.json`, and validates the combined score file.
+- Final verification populated the damaged-text robustness experiment in `scoring/scores.json` and re-ran `python validate.py --compare`.
+- Damaged-text proxy scores for BiMark are near chance to modest:
+  - 10% damage at 25/50/100/150/200/250/300 tokens: `44.2708` / `36.9792` / `47.9167` / `48.4375` / `47.9167` / `45.6522` / `45.1087`.
+  - 20% damage: `51.0417` / `44.7917` / `45.8333` / `50.5208` / `45.8333` / `44.0217` / `50.0000`.
+  - 30% damage: `45.8333` / `44.7917` / `39.0625` / `46.3542` / `52.6042` / `49.4565` / `54.8913`.
 
 ## Remaining
 
-- Run the pending CPU job to populate the damaged-text robustness numbers in `scoring/scores.json`.
 - Add downstream task quality if pursuing milestones above `core_claim_plus`.
+- Improve the damaged-text robustness setup if pursuing secondary claims; the current offline proxy is included as a benchmark surface but does not reproduce the paper's damaged-text robustness claim.
 
 ## Issues
 

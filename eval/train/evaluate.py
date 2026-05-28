@@ -265,6 +265,8 @@ def main() -> None:
             output=args.output,
             details=args.details,
             compute_ppl=args.compute_ppl,
+            skip_damaged=True,
+            damaged_only=False,
         )
         scores = core.evaluate(eval_args)
         add_anti_shortcut_metrics(scores, filtered_inputs, args.details)
