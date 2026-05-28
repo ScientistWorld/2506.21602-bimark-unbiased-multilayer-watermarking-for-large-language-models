@@ -83,6 +83,7 @@
 - The next submitted job reruns the full active clean extraction grid from scratch after these fixes.
 - Job `926a6776-b19` was killed by the scheduler after the 3600-second timeout, with no Python traceback or data error. It completed all corrected 8-bit artifacts and all corrected 16-bit artifacts except the final BiMark 300-token output, then stopped before reaching the corrected 32-bit grid.
 - The next job is a resume run: regenerate `outputs/bimark_16bit_len300`, regenerate all 32-bit method/control artifacts to replace stale pre-fix folders, then evaluate the complete active grid.
+- Continuation audit found that the existing `*_32bit_len*` folders were stale and mislabeled: their artifact rows still contained 8-bit messages because the resume script set `MESSAGE` as an unexported shell variable before calling child scripts. `scripts/run.sh` now passes the 32-bit message explicitly to every 32-bit generation command before the next submission.
 
 ## Remaining
 

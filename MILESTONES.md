@@ -23,3 +23,7 @@
 ### [2026-05-28 00:38] - core_claim
 - Job `926a6776-b19` timed out after generating all 8-bit artifacts, almost all 16-bit artifacts, and no corrected 32-bit artifacts.
 - Added explicit resume commands for the missing 16-bit BiMark 300-token artifact and all corrected 32-bit artifacts, followed by full-grid evaluation.
+
+### [2026-05-28 19:35] - core_claim
+- Audited the resume state and found the stale `*_32bit_len*` folders contained 8-bit messages due to an unexported shell variable in `scripts/run.sh`.
+- Fixed the resume script to pass the 32-bit message explicitly while regenerating all 32-bit control, MPAC, and BiMark artifacts.

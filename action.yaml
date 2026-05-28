@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Resume after timeout: regenerate the interrupted 16-bit BiMark 300-token artifact, regenerate all corrected 32-bit artifacts, then evaluate the full active clean extraction grid."
+notes: "Resume after timeout: regenerate the interrupted 16-bit BiMark 300-token artifact, replace stale mislabeled 32-bit artifacts with true 32-bit messages, verify artifact message lengths, then evaluate the full active clean extraction grid."
