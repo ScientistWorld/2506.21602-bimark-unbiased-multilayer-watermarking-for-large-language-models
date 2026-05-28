@@ -1,54 +1,68 @@
 #!/bin/bash
-# Verify and score the corrected clean-extraction artifacts.
+# Run the visible-train and held-out-test split evaluators.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
 export TOKENIZERS_PARALLELISM=false
-export MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 
-echo "[eval] Verifying artifact message lengths before scoring"
+rm -f scoring/scores_train.json scoring/scores_test.json
+rm -f scoring/train_eval_details*.json scoring/test_eval_details*.json
+
+echo "[eval-split] Evaluating visible train slice"
+bash scripts/evaluate_train.sh --compute-ppl
+
+echo "[eval-split] Evaluating held-out test slice"
+bash scripts/evaluate_test.sh --compute-ppl
+
+echo "[eval-split] Checking split score completeness"
 python - <<'PY'
 import json
 from pathlib import Path
 
-for bits in (8, 16, 32):
-    for length in (50, 100, 200, 300):
-        for prefix in ("mpac_1", "mpac_1_5", "bimark", "no_watermark"):
-            path = Path(f"outputs/{prefix}_{bits}bit_len{length}/generation_text.jsonl")
-            if not path.exists():
-                raise FileNotFoundError(path)
-            rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-            if not rows:
-                raise ValueError(f"{path} has no rows")
-            seen = {len(str(row["bits"])) for row in rows}
-            if seen != {bits}:
-                raise ValueError(f"{path} has message lengths {sorted(seen)}, expected {bits}")
-print("artifact message lengths OK")
+
+def load(path):
+    with Path(path).open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def walk_nulls(value, prefix=""):
+    if value is None:
+        yield prefix or "<root>"
+    elif isinstance(value, dict):
+        for key, child in value.items():
+            yield from walk_nulls(child, f"{prefix}.{key}" if prefix else str(key))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from walk_nulls(child, f"{prefix}[{index}]")
+
+
+train = load("scoring/scores_train.json")
+test = load("scoring/scores_test.json")
+
+train_exps = set(train.get("experiments", {}))
+test_exps = set(test.get("experiments", {}))
+if train_exps != test_exps:
+    raise SystemExit(f"train/test experiment mismatch: {sorted(train_exps)} vs {sorted(test_exps)}")
+
+for exp_name in sorted(train_exps):
+    train_results = train["experiments"][exp_name].get("results", {})
+    test_results = test["experiments"][exp_name].get("results", {})
+    if set(train_results) != set(test_results):
+        raise SystemExit(
+            f"{exp_name} method mismatch: {sorted(train_results)} vs {sorted(test_results)}"
+        )
+    for method_name in sorted(train_results):
+        if set(train_results[method_name]) != set(test_results[method_name]):
+            raise SystemExit(
+                f"{exp_name}/{method_name} metric mismatch: "
+                f"{sorted(train_results[method_name])} vs {sorted(test_results[method_name])}"
+            )
+
+nulls = list(walk_nulls(train, "train")) + list(walk_nulls(test, "test"))
+if nulls:
+    raise SystemExit("null score values found: " + ", ".join(nulls[:20]))
+
+print("split score completeness OK")
 PY
-
-echo "[eval] Evaluating corrected active clean-extraction grid"
-bash scripts/evaluate.sh \
-  outputs/mpac_1_8bit_len50 outputs/mpac_1_5_8bit_len50 outputs/bimark_8bit_len50 \
-  outputs/mpac_1_8bit_len100 outputs/mpac_1_5_8bit_len100 outputs/bimark_8bit_len100 \
-  outputs/mpac_1_8bit_len200 outputs/mpac_1_5_8bit_len200 outputs/bimark_8bit_len200 \
-  outputs/mpac_1_8bit_len300 outputs/mpac_1_5_8bit_len300 outputs/bimark_8bit_len300 \
-  outputs/mpac_1_16bit_len50 outputs/mpac_1_5_16bit_len50 outputs/bimark_16bit_len50 \
-  outputs/mpac_1_16bit_len100 outputs/mpac_1_5_16bit_len100 outputs/bimark_16bit_len100 \
-  outputs/mpac_1_16bit_len200 outputs/mpac_1_5_16bit_len200 outputs/bimark_16bit_len200 \
-  outputs/mpac_1_16bit_len300 outputs/mpac_1_5_16bit_len300 outputs/bimark_16bit_len300 \
-  outputs/mpac_1_32bit_len50 outputs/mpac_1_5_32bit_len50 outputs/bimark_32bit_len50 \
-  outputs/mpac_1_32bit_len100 outputs/mpac_1_5_32bit_len100 outputs/bimark_32bit_len100 \
-  outputs/mpac_1_32bit_len200 outputs/mpac_1_5_32bit_len200 outputs/bimark_32bit_len200 \
-  outputs/mpac_1_32bit_len300 outputs/mpac_1_5_32bit_len300 outputs/bimark_32bit_len300 \
-  --compute-ppl
-
-echo "[eval] Evaluating no-watermark diagnostic controls"
-python eval/bimark_evaluator.py \
-  outputs/no_watermark_8bit_len50 outputs/no_watermark_8bit_len100 outputs/no_watermark_8bit_len200 outputs/no_watermark_8bit_len300 \
-  outputs/no_watermark_16bit_len50 outputs/no_watermark_16bit_len100 outputs/no_watermark_16bit_len200 outputs/no_watermark_16bit_len300 \
-  outputs/no_watermark_32bit_len50 outputs/no_watermark_32bit_len100 outputs/no_watermark_32bit_len200 outputs/no_watermark_32bit_len300 \
-  --compute-ppl --output scoring/control_scores.json --details scoring/control_eval_details.json
-
-python validate.py --compare
