@@ -12,7 +12,6 @@ from detect_watermark_dump import WatermarkDetector
 from tqdm import tqdm
 from dipper import DipperParaphraser
 
-os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 print('cuda available:', torch.cuda.is_available())
 device = 'cuda' if torch.cuda.is_available() else ('mps' if hasattr(torch.backends, 'mps') and torch.backends.mps.is_available() else 'cpu')
 print('device', device)

@@ -16,9 +16,8 @@ import os
 import json
 
 
-os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 print('cuda available:', torch.cuda.is_available())
-device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
+device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 
 def save_human_written_as_json(prompt_idx, prompts, human_written, save_dir):

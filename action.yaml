@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Made scripts/download.sh fetch the required Qwen model files robustly from public Hugging Face URLs without shared-cache assumptions."
+notes: "Core BiMark reproduction is packaged and validated at core_claim_plus: actual algorithm implemented, clean extraction grid scored, split evaluators pass, and final packaging cleanup completed."

@@ -399,6 +399,14 @@ def mean(values: list[float]) -> float:
     return float(sum(values) / len(values)) if values else 0.0
 
 
+def lower_quartile_mean(values: list[float]) -> float:
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    count = max(1, (len(ordered) + 3) // 4)
+    return mean(ordered[:count])
+
+
 def method_name_from_params(raw_params: dict[str, Any]) -> str:
     raw_method = str(raw_params.get("method", "bimark")).lower()
     if raw_method == "mpac":
@@ -438,8 +446,18 @@ def summarize(
     ppls = [float(record["ppl"]) for record in records if "ppl" in record]
 
     rate_key = f"rate_{bits_len}bit_{output_length}"
+    resolved_key = f"resolved_rate_{bits_len}bit_{output_length}"
+    unresolved_key = f"unresolved_fraction_{bits_len}bit_{output_length}"
+    bottom_quartile_key = f"bottom_quartile_rate_{bits_len}bit_{output_length}"
     ppl_key = f"ppl_{bits_len}bit_{output_length}"
-    method_scores = {method_name: {rate_key: 100.0 * mean(bit_acc)}}
+    method_scores = {
+        method_name: {
+            rate_key: 100.0 * mean(bit_acc),
+            resolved_key: 100.0 * mean(resolved_acc),
+            unresolved_key: 100.0 * mean(unresolved),
+            bottom_quartile_key: 100.0 * lower_quartile_mean(bit_acc),
+        }
+    }
     if ppls:
         method_scores[method_name][ppl_key] = mean(ppls)
 

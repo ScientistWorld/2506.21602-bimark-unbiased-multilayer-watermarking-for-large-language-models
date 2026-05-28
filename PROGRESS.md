@@ -98,6 +98,12 @@
   - `scoring/control_scores.json` contains the unwatermarked diagnostic control, with extraction rates near chance: 8-bit `38.5417` / `50.5208` / `47.9167` / `42.1875`, 16-bit `43.7500` / `42.9688` / `44.2708` / `50.5208`, and 32-bit `32.4219` / `38.8021` / `41.6667` / `43.7500` at 50/100/200/300 tokens.
   - `python validate.py --compare` passed. The remaining validator warning is a static false positive: the evaluator recomputes the public detector from method output artifacts and does not import `method/`.
 - This restores `core_claim_plus` for the corrected package. The active table shows BiMark above MPAC-1.5 on clean extraction for every 16-bit and 32-bit setting and nearly saturated for 8-bit settings, while the no-watermark control stays near chance.
+- Packaging audit on 2026-05-28 found and fixed final cleanup issues:
+  - `scripts/run.sh` now creates a compact canonical reproduction set if no generated artifacts exist, then runs the visible-train and held-out-test evaluators.
+  - `scoring/scores.json` now includes the full active clean-extraction metric surface: extraction rate, resolved-bit rate, unresolved-bit fraction, bottom-quartile rate, and perplexity for every scored condition.
+  - Tracked scheduler `jobs/` artifacts were removed from git tracking; `jobs/` remains ignored.
+  - The archived official scripts no longer set `CUDA_VISIBLE_DEVICES`, and `method/official/README.md` marks them as reference-only.
+  - `bash -n`, `py_compile`, and `python validate.py --compare` all passed after these packaging fixes.
 
 ## Remaining
 

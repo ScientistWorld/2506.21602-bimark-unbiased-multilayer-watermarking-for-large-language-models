@@ -1,11 +1,26 @@
 #!/bin/bash
-# Run the visible-train and held-out-test split evaluators.
+# Run a compact self-contained BiMark reproduction, then score train/test splits.
 
 set -euo pipefail
 
 cd /home/user
 
 export TOKENIZERS_PARALLELISM=false
+
+if [ ! -d data/downloads/Qwen2.5-1.5B-Instruct ]; then
+  echo "[run] Missing model directory. Run scripts/download.sh on an internet-enabled node before submitting."
+  exit 2
+fi
+
+if ! find outputs -maxdepth 1 -type d -name 'bimark_*bit_len*' 2>/dev/null | grep -q .; then
+  echo "[run] No generated artifacts found; creating compact canonical reproduction artifacts"
+  NUM_PROMPTS="${NUM_PROMPTS:-8}" \
+  MESSAGE_SPECS="${MESSAGE_SPECS:-8:01011010 16:0101101010010110}" \
+  LENGTHS="${LENGTHS:-50 100}" \
+  bash scripts/reproduce.sh
+else
+  echo "[run] Reusing existing generated artifacts under outputs/"
+fi
 
 rm -f scoring/scores_train.json scoring/scores_test.json
 rm -f scoring/train_eval_details*.json scoring/test_eval_details*.json

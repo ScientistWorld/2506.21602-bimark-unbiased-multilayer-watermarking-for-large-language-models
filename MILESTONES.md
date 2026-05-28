@@ -36,3 +36,8 @@
 - Job `25535d11-578` completed the evaluation-only verification run with exit code 0.
 - Verified corrected clean-extraction artifacts, rewrote `scoring/scores.json`, wrote `scoring/control_scores.json` for the no-watermark diagnostic control, and passed `python validate.py --compare`.
 - Restored `core_claim_plus`: the active clean extraction grid covers 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens after the MPAC and 32-bit artifact fixes.
+
+### [2026-05-28 21:27] - core_claim_plus
+- Completed final packaging audit after subagent review.
+- Made `scripts/run.sh` self-contained for a fresh compact reproduction if ignored output artifacts are absent.
+- Expanded `scoring/scores.json` with anti-abstention metrics already used by the train/test evaluators, removed tracked scheduler job logs, marked official upstream scripts as archival, and revalidated the workspace.
