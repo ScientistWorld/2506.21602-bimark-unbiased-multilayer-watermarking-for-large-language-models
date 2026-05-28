@@ -1,0 +1,749 @@
+{
+  "records": [
+    {
+      "index": 0,
+      "prompt": "The city council voted late Tuesday to expand its public transit pilot after riders reported shorter commutes and fewer missed connections. Officials said the next phase will focus on late-night routes, bus priority lanes, and clearer signs at transfer stations.",
+      "bits": "01011010",
+      "num_tokens": 78,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 5.27656187902292,
+      "decode_p_value": 6.581503945719542e-08,
+      "verify_z_score": 5.27656187902292,
+      "verify_p_value": 6.581503945719542e-08,
+      "valid_count": 76.0,
+      "unique_prefix_count": 76.0,
+      "counts": [
+        [
+          10.0,
+          5.0
+        ],
+        [
+          1.0,
+          6.0
+        ],
+        [
+          6.0,
+          2.0
+        ],
+        [
+          2.0,
+          12.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          6.0,
+          1.0
+        ],
+        [
+          2.0,
+          8.0
+        ],
+        [
+          3.0,
+          1.0
+        ]
+      ],
+      "bit_z_scores": [
+        1.2909944487358056,
+        1.889822365046136,
+        1.414213562373095,
+        2.6726124191242437,
+        2.7136021011998728,
+        1.889822365046136,
+        1.8973665961010275,
+        1.0
+      ],
+      "ppl": 6.2973761558532715,
+      "slice": "train"
+    },
+    {
+      "index": 1,
+      "prompt": "Researchers studying coastal wetlands say restoration projects can protect communities from flooding while creating habitats for birds and fish. The challenge is coordinating landowners, engineers, and environmental agencies before the next storm season begins.",
+      "bits": "01011010",
+      "num_tokens": 200,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 5.6853524361496115,
+      "decode_p_value": 6.527158105744653e-09,
+      "verify_z_score": 5.6853524361496115,
+      "verify_p_value": 6.527158105744653e-09,
+      "valid_count": 198.0,
+      "unique_prefix_count": 198.0,
+      "counts": [
+        [
+          15.0,
+          8.0
+        ],
+        [
+          6.0,
+          16.0
+        ],
+        [
+          17.0,
+          9.0
+        ],
+        [
+          6.0,
+          21.0
+        ],
+        [
+          7.0,
+          12.0
+        ],
+        [
+          21.0,
+          8.0
+        ],
+        [
+          8.0,
+          19.0
+        ],
+        [
+          18.0,
+          7.0
+        ]
+      ],
+      "bit_z_scores": [
+        1.4596008983995234,
+        2.1320071635561044,
+        1.5689290811054724,
+        2.8867513459481287,
+        1.1470786693528088,
+        2.4140393963016744,
+        2.116950987028628,
+        2.2
+      ],
+      "ppl": 9.204706192016602,
+      "slice": "train"
+    },
+    {
+      "index": 2,
+      "prompt": "Public libraries are expanding far beyond books, offering seed exchanges, job-search clinics, language classes, and meeting rooms for neighborhood groups. Librarians say demand has grown because residents need trusted local spaces with reliable internet access.",
+      "bits": "01011010",
+      "num_tokens": 200,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 7.106690545187015,
+      "decode_p_value": 5.942926197823362e-13,
+      "verify_z_score": 7.106690545187015,
+      "verify_p_value": 5.942926197823362e-13,
+      "valid_count": 198.0,
+      "unique_prefix_count": 198.0,
+      "counts": [
+        [
+          22.0,
+          7.0
+        ],
+        [
+          9.0,
+          15.0
+        ],
+        [
+          19.0,
+          9.0
+        ],
+        [
+          5.0,
+          17.0
+        ],
+        [
+          7.0,
+          18.0
+        ],
+        [
+          21.0,
+          4.0
+        ],
+        [
+          4.0,
+          13.0
+        ],
+        [
+          24.0,
+          4.0
+        ]
+      ],
+      "bit_z_scores": [
+        2.785430072655778,
+        1.2247448713915892,
+        1.889822365046136,
+        2.5584085962673253,
+        2.2,
+        3.4,
+        2.182820625326997,
+        3.779644730092272
+      ],
+      "ppl": 9.47089672088623,
+      "slice": "train"
+    },
+    {
+      "index": 3,
+      "prompt": "After a dry winter, farmers are watching reservoir levels and soil moisture reports closely. Some growers have shifted acreage toward crops that require less irrigation, while others are investing in sensors to schedule watering more precisely.",
+      "bits": "01011010",
+      "num_tokens": 200,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 6.964556734283274,
+      "decode_p_value": 1.6471968028245601e-12,
+      "verify_z_score": 6.964556734283274,
+      "verify_p_value": 1.6471968028245601e-12,
+      "valid_count": 198.0,
+      "unique_prefix_count": 198.0,
+      "counts": [
+        [
+          22.0,
+          6.0
+        ],
+        [
+          7.0,
+          22.0
+        ],
+        [
+          17.0,
+          5.0
+        ],
+        [
+          8.0,
+          21.0
+        ],
+        [
+          5.0,
+          22.0
+        ],
+        [
+          14.0,
+          8.0
+        ],
+        [
+          4.0,
+          15.0
+        ],
+        [
+          15.0,
+          7.0
+        ]
+      ],
+      "bit_z_scores": [
+        3.0237157840738176,
+        2.785430072655778,
+        2.5584085962673253,
+        2.4140393963016744,
+        3.2716515254078793,
+        1.2792042981336627,
+        2.523573072576179,
+        1.7056057308448833
+      ],
+      "ppl": 10.677206039428711,
+      "slice": "train"
+    },
+    {
+      "index": 4,
+      "prompt": "The museum's new exhibit traces the history of radio from early emergency broadcasts to modern podcasts. Curators included recordings from local families, arguing that everyday voices explain technological change better than equipment alone.",
+      "bits": "01011010",
+      "num_tokens": 147,
+      "decoded_bits": "0x011010",
+      "bit_accuracy": 0.875,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.125,
+      "decode_z_score": 4.069228512833258,
+      "decode_p_value": 2.3584533639624636e-05,
+      "verify_z_score": 4.069228512833258,
+      "verify_p_value": 2.3584533639624636e-05,
+      "valid_count": 145.0,
+      "unique_prefix_count": 145.0,
+      "counts": [
+        [
+          8.0,
+          5.0
+        ],
+        [
+          7.0,
+          7.0
+        ],
+        [
+          18.0,
+          5.0
+        ],
+        [
+          7.0,
+          10.0
+        ],
+        [
+          1.0,
+          14.0
+        ],
+        [
+          17.0,
+          10.0
+        ],
+        [
+          10.0,
+          14.0
+        ],
+        [
+          9.0,
+          3.0
+        ]
+      ],
+      "bit_z_scores": [
+        0.8320502943378437,
+        0.0,
+        2.710687382741972,
+        0.7276068751089989,
+        3.3565855667130946,
+        1.3471506281091268,
+        0.8164965809277261,
+        1.7320508075688774
+      ],
+      "ppl": 12.16213321685791,
+      "slice": "train"
+    },
+    {
+      "index": 5,
+      "prompt": "The high school debate team prepared for the national tournament by studying court decisions, economic data, and international news. Their coach said the most important skill is not memorizing facts but learning how to listen and respond.",
+      "bits": "01011010",
+      "num_tokens": 200,
+      "decoded_bits": "01001010",
+      "bit_accuracy": 0.875,
+      "resolved_bit_accuracy": 0.875,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 4.121880516208469,
+      "decode_p_value": 1.878960550622094e-05,
+      "verify_z_score": 4.121880516208469,
+      "verify_p_value": 1.878960550622094e-05,
+      "valid_count": 198.0,
+      "unique_prefix_count": 198.0,
+      "counts": [
+        [
+          19.0,
+          10.0
+        ],
+        [
+          8.0,
+          10.0
+        ],
+        [
+          13.0,
+          4.0
+        ],
+        [
+          12.0,
+          11.0
+        ],
+        [
+          11.0,
+          15.0
+        ],
+        [
+          17.0,
+          12.0
+        ],
+        [
+          5.0,
+          22.0
+        ],
+        [
+          20.0,
+          9.0
+        ]
+      ],
+      "bit_z_scores": [
+        1.671258043593467,
+        0.47140452079103173,
+        2.182820625326997,
+        0.20851441405707477,
+        0.7844645405527362,
+        0.9284766908852594,
+        3.2716515254078793,
+        2.0426487199475707
+      ],
+      "ppl": 4.7329816818237305,
+      "slice": "train"
+    },
+    {
+      "index": 6,
+      "prompt": "County officials are reviewing plans for a new emergency operations center after last summer's wildfires strained radio systems and evacuation routes. The proposal includes backup power, shared mapping tools, and regular drills with neighboring towns.",
+      "bits": "01011010",
+      "num_tokens": 200,
+      "decoded_bits": "11011010",
+      "bit_accuracy": 0.875,
+      "resolved_bit_accuracy": 0.875,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 6.538155301572053,
+      "decode_p_value": 3.114111709372755e-11,
+      "verify_z_score": 6.538155301572053,
+      "verify_p_value": 3.114111709372755e-11,
+      "valid_count": 198.0,
+      "unique_prefix_count": 198.0,
+      "counts": [
+        [
+          8.0,
+          10.0
+        ],
+        [
+          8.0,
+          15.0
+        ],
+        [
+          19.0,
+          7.0
+        ],
+        [
+          5.0,
+          18.0
+        ],
+        [
+          6.0,
+          23.0
+        ],
+        [
+          16.0,
+          4.0
+        ],
+        [
+          9.0,
+          20.0
+        ],
+        [
+          24.0,
+          6.0
+        ]
+      ],
+      "bit_z_scores": [
+        0.47140452079103173,
+        1.4596008983995234,
+        2.3533936216582085,
+        2.710687382741972,
+        3.156820749009882,
+        2.6832815729997477,
+        2.0426487199475707,
+        3.2863353450309964
+      ],
+      "ppl": 11.468236923217773,
+      "slice": "train"
+    },
+    {
+      "index": 7,
+      "prompt": "Scientists at an agricultural extension office are testing cover crops that can reduce fertilizer runoff into nearby streams. Early results suggest that timing matters as much as plant choice, especially when heavy spring rains arrive before fields are fully rooted.",
+      "bits": "01011010",
+      "num_tokens": 200,
+      "decoded_bits": "01011011",
+      "bit_accuracy": 0.875,
+      "resolved_bit_accuracy": 0.875,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 5.258951003438391,
+      "decode_p_value": 7.243974116781028e-08,
+      "verify_z_score": 5.258951003438391,
+      "verify_p_value": 7.243974116781028e-08,
+      "valid_count": 198.0,
+      "unique_prefix_count": 198.0,
+      "counts": [
+        [
+          27.0,
+          10.0
+        ],
+        [
+          4.0,
+          21.0
+        ],
+        [
+          18.0,
+          8.0
+        ],
+        [
+          9.0,
+          12.0
+        ],
+        [
+          6.0,
+          12.0
+        ],
+        [
+          19.0,
+          7.0
+        ],
+        [
+          7.0,
+          13.0
+        ],
+        [
+          11.0,
+          14.0
+        ]
+      ],
+      "bit_z_scores": [
+        2.794782784191074,
+        3.4,
+        1.9611613513818404,
+        0.6546536707079772,
+        1.4142135623730951,
+        2.3533936216582085,
+        1.3416407864998738,
+        0.6
+      ],
+      "ppl": 4.301496982574463,
+      "slice": "train"
+    },
+    {
+      "index": 8,
+      "prompt": "The local orchestra is experimenting with shorter concerts and afternoon performances to attract families and older residents. Musicians say the format changes the pacing of rehearsals, but ticket sales indicate that audiences appreciate the flexibility.",
+      "bits": "01011010",
+      "num_tokens": 91,
+      "decoded_bits": "001x0010",
+      "bit_accuracy": 0.5,
+      "resolved_bit_accuracy": 0.5714285714285714,
+      "unresolved_bit_fraction": 0.125,
+      "decode_z_score": 2.861994276017172,
+      "decode_p_value": 0.002104922549289141,
+      "verify_z_score": 2.861994276017172,
+      "verify_p_value": 0.002104922549289141,
+      "valid_count": 89.0,
+      "unique_prefix_count": 89.0,
+      "counts": [
+        [
+          8.0,
+          3.0
+        ],
+        [
+          5.0,
+          4.0
+        ],
+        [
+          2.0,
+          5.0
+        ],
+        [
+          9.0,
+          9.0
+        ],
+        [
+          5.0,
+          2.0
+        ],
+        [
+          9.0,
+          4.0
+        ],
+        [
+          3.0,
+          5.0
+        ],
+        [
+          12.0,
+          4.0
+        ]
+      ],
+      "bit_z_scores": [
+        1.507556722888818,
+        0.3333333333333333,
+        1.1338934190276817,
+        0.0,
+        1.1338934190276817,
+        1.386750490563073,
+        0.7071067811865475,
+        2.0
+      ],
+      "ppl": 1.3923245668411255,
+      "slice": "train"
+    },
+    {
+      "index": 9,
+      "prompt": "At a regional hospital, nurses are piloting a new handoff checklist designed to reduce medication errors during shift changes. Administrators say the tool is simple, but it requires teams to protect a few uninterrupted minutes for each patient.",
+      "bits": "01011010",
+      "num_tokens": 200,
+      "decoded_bits": "01011000",
+      "bit_accuracy": 0.875,
+      "resolved_bit_accuracy": 0.875,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 5.969620057957092,
+      "decode_p_value": 1.189033584499305e-09,
+      "verify_z_score": 5.969620057957092,
+      "verify_p_value": 1.189033584499305e-09,
+      "valid_count": 198.0,
+      "unique_prefix_count": 198.0,
+      "counts": [
+        [
+          21.0,
+          8.0
+        ],
+        [
+          8.0,
+          21.0
+        ],
+        [
+          18.0,
+          10.0
+        ],
+        [
+          5.0,
+          16.0
+        ],
+        [
+          7.0,
+          19.0
+        ],
+        [
+          14.0,
+          4.0
+        ],
+        [
+          13.0,
+          12.0
+        ],
+        [
+          19.0,
+          3.0
+        ]
+      ],
+      "bit_z_scores": [
+        2.4140393963016744,
+        2.4140393963016744,
+        1.5118578920369088,
+        2.400396792595916,
+        2.3533936216582085,
+        2.3570226039551585,
+        0.2,
+        3.4112114616897666
+      ],
+      "ppl": 9.563450813293457,
+      "slice": "train"
+    },
+    {
+      "index": 10,
+      "prompt": "A state energy office announced grants for small towns replacing aging streetlights with efficient fixtures. Engineers expect lower electricity bills, but residents also asked for designs that limit glare and preserve dark skies.",
+      "bits": "01011010",
+      "num_tokens": 200,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 6.538155301572053,
+      "decode_p_value": 3.114111709372755e-11,
+      "verify_z_score": 6.538155301572053,
+      "verify_p_value": 3.114111709372755e-11,
+      "valid_count": 198.0,
+      "unique_prefix_count": 198.0,
+      "counts": [
+        [
+          16.0,
+          7.0
+        ],
+        [
+          3.0,
+          28.0
+        ],
+        [
+          16.0,
+          12.0
+        ],
+        [
+          5.0,
+          16.0
+        ],
+        [
+          5.0,
+          14.0
+        ],
+        [
+          14.0,
+          11.0
+        ],
+        [
+          2.0,
+          22.0
+        ],
+        [
+          19.0,
+          8.0
+        ]
+      ],
+      "bit_z_scores": [
+        1.876629726513673,
+        4.490132550669373,
+        0.7559289460184544,
+        2.400396792595916,
+        2.0647416048350555,
+        0.6,
+        4.08248290463863,
+        2.116950987028628
+      ],
+      "ppl": 5.199484348297119,
+      "slice": "train"
+    },
+    {
+      "index": 11,
+      "prompt": "A newsroom partnership is sharing election coverage among several rural newspapers that cannot each staff every county meeting. Editors say the collaboration preserves local reporting while allowing each paper to keep its own endorsements and priorities.",
+      "bits": "01011010",
+      "num_tokens": 130,
+      "decoded_bits": "110x0010",
+      "bit_accuracy": 0.625,
+      "resolved_bit_accuracy": 0.7142857142857143,
+      "unresolved_bit_fraction": 0.125,
+      "decode_z_score": 2.651650429449553,
+      "decode_p_value": 0.004004971164940022,
+      "verify_z_score": 2.651650429449553,
+      "verify_p_value": 0.004004971164940022,
+      "valid_count": 128.0,
+      "unique_prefix_count": 128.0,
+      "counts": [
+        [
+          7.0,
+          9.0
+        ],
+        [
+          3.0,
+          9.0
+        ],
+        [
+          13.0,
+          2.0
+        ],
+        [
+          5.0,
+          5.0
+        ],
+        [
+          11.0,
+          10.0
+        ],
+        [
+          10.0,
+          7.0
+        ],
+        [
+          7.0,
+          11.0
+        ],
+        [
+          11.0,
+          8.0
+        ]
+      ],
+      "bit_z_scores": [
+        0.5,
+        1.7320508075688774,
+        2.840187787218772,
+        0.0,
+        0.2182178902359924,
+        0.7276068751089989,
+        0.9428090415820635,
+        0.6882472016116852
+      ],
+      "ppl": 5.763660907745361,
+      "slice": "train"
+    }
+  ],
+  "slice": "train"
+}

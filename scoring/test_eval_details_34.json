@@ -1,0 +1,749 @@
+{
+  "records": [
+    {
+      "index": 0,
+      "prompt": "A food processor opens up a world of possibilities, such as hot soups or icy cold desserts. It may be bulky, but processors can be used to make raw desserts, banana ice cream, and pie crusts. For more savory options, processors are useful for quickly ricing and shredding vegetables.",
+      "bits": "01011010",
+      "num_tokens": 300,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 6.024558242180319,
+      "decode_p_value": 8.478606729243757e-10,
+      "verify_z_score": 6.024558242180319,
+      "verify_p_value": 8.478606729243757e-10,
+      "valid_count": 298.0,
+      "unique_prefix_count": 298.0,
+      "counts": [
+        [
+          31.0,
+          10.0
+        ],
+        [
+          11.0,
+          24.0
+        ],
+        [
+          22.0,
+          10.0
+        ],
+        [
+          12.0,
+          31.0
+        ],
+        [
+          18.0,
+          29.0
+        ],
+        [
+          25.0,
+          13.0
+        ],
+        [
+          11.0,
+          21.0
+        ],
+        [
+          18.0,
+          12.0
+        ]
+      ],
+      "bit_z_scores": [
+        3.2796489996607274,
+        2.197401062294143,
+        2.1213203435596424,
+        2.897472836319489,
+        1.6045149064768403,
+        1.9466570535691505,
+        1.7677669529663687,
+        1.0954451150103321
+      ],
+      "ppl": 7.431461334228516,
+      "slice": "test"
+    },
+    {
+      "index": 1,
+      "prompt": "Before SAP Labs designed its new offices in Palo Alto, company executives asked employees how to make it a welcoming place to work. The answer was windows, lots of windows letting in light. As companies embrace greener building design, daylight has become a premium.",
+      "bits": "01011010",
+      "num_tokens": 300,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 7.298984024180003,
+      "decode_p_value": 1.4497437063908264e-13,
+      "verify_z_score": 7.298984024180003,
+      "verify_p_value": 1.4497437063908264e-13,
+      "valid_count": 298.0,
+      "unique_prefix_count": 298.0,
+      "counts": [
+        [
+          34.0,
+          8.0
+        ],
+        [
+          12.0,
+          19.0
+        ],
+        [
+          24.0,
+          7.0
+        ],
+        [
+          5.0,
+          27.0
+        ],
+        [
+          12.0,
+          25.0
+        ],
+        [
+          25.0,
+          14.0
+        ],
+        [
+          14.0,
+          29.0
+        ],
+        [
+          29.0,
+          14.0
+        ]
+      ],
+      "bit_z_scores": [
+        4.011887099014389,
+        1.2572371141874243,
+        3.0532901344551737,
+        3.8890872965260113,
+        2.137186834969645,
+        1.7614096918559585,
+        2.28747855498907,
+        2.28747855498907
+      ],
+      "ppl": 9.071243286132812,
+      "slice": "test"
+    },
+    {
+      "index": 2,
+      "prompt": "A small manufacturer in Ohio is retraining workers to operate robotic inspection tools on the factory floor. Managers say the technology has reduced defects, but employees emphasize that human judgment is still needed when products fail in unusual ways.",
+      "bits": "01011010",
+      "num_tokens": 300,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 7.646554691998098,
+      "decode_p_value": 1.032178407055887e-14,
+      "verify_z_score": 7.646554691998098,
+      "verify_p_value": 1.032178407055887e-14,
+      "valid_count": 298.0,
+      "unique_prefix_count": 298.0,
+      "counts": [
+        [
+          26.0,
+          8.0
+        ],
+        [
+          14.0,
+          19.0
+        ],
+        [
+          25.0,
+          10.0
+        ],
+        [
+          11.0,
+          25.0
+        ],
+        [
+          11.0,
+          31.0
+        ],
+        [
+          30.0,
+          8.0
+        ],
+        [
+          10.0,
+          38.0
+        ],
+        [
+          21.0,
+          11.0
+        ]
+      ],
+      "bit_z_scores": [
+        3.0869745325651587,
+        0.8703882797784892,
+        2.53546276418555,
+        2.3333333333333335,
+        3.086066999241838,
+        3.568871264876776,
+        4.041451884327381,
+        1.7677669529663687
+      ],
+      "ppl": 11.296463966369629,
+      "slice": "test"
+    },
+    {
+      "index": 3,
+      "prompt": "Health officials launched a campaign encouraging residents to get routine screenings that were delayed during the pandemic. Clinics are adding weekend appointments and mobile units to reach patients who cannot easily take time off work.",
+      "bits": "01011010",
+      "num_tokens": 296,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 5.365548960382199,
+      "decode_p_value": 4.035169212358561e-08,
+      "verify_z_score": 5.365548960382199,
+      "verify_p_value": 4.035169212358561e-08,
+      "valid_count": 294.0,
+      "unique_prefix_count": 294.0,
+      "counts": [
+        [
+          26.0,
+          12.0
+        ],
+        [
+          12.0,
+          23.0
+        ],
+        [
+          25.0,
+          14.0
+        ],
+        [
+          15.0,
+          29.0
+        ],
+        [
+          8.0,
+          20.0
+        ],
+        [
+          27.0,
+          13.0
+        ],
+        [
+          12.0,
+          22.0
+        ],
+        [
+          21.0,
+          15.0
+        ]
+      ],
+      "bit_z_scores": [
+        2.271099895830676,
+        1.8593393604027364,
+        1.7614096918559585,
+        2.1105794120443453,
+        2.2677868380553634,
+        2.2135943621178655,
+        1.7149858514250882,
+        1.0
+      ],
+      "ppl": 4.343387603759766,
+      "slice": "test"
+    },
+    {
+      "index": 4,
+      "prompt": "A regional airline is testing lighter cabin materials and revised flight paths to reduce fuel consumption. Analysts caution that efficiency gains can be modest, but the company says small changes add up across thousands of flights.",
+      "bits": "01011010",
+      "num_tokens": 300,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 3.4757066781809534,
+      "decode_p_value": 0.000254754612631326,
+      "verify_z_score": 3.4757066781809534,
+      "verify_p_value": 0.000254754612631326,
+      "valid_count": 298.0,
+      "unique_prefix_count": 298.0,
+      "counts": [
+        [
+          19.0,
+          13.0
+        ],
+        [
+          16.0,
+          25.0
+        ],
+        [
+          19.0,
+          16.0
+        ],
+        [
+          14.0,
+          30.0
+        ],
+        [
+          15.0,
+          26.0
+        ],
+        [
+          25.0,
+          18.0
+        ],
+        [
+          10.0,
+          16.0
+        ],
+        [
+          19.0,
+          17.0
+        ]
+      ],
+      "bit_z_scores": [
+        1.0606601717798212,
+        1.4055638569974547,
+        0.50709255283711,
+        2.412090756622109,
+        1.7179113807746667,
+        1.0674899923282326,
+        1.1766968108291043,
+        0.3333333333333333
+      ],
+      "ppl": 2.949093818664551,
+      "slice": "test"
+    },
+    {
+      "index": 5,
+      "prompt": "At the university engineering lab, students built a low-cost water filter from locally available materials. The project began as a class assignment, but community partners are now testing whether the design can be maintained in rural schools.",
+      "bits": "01011010",
+      "num_tokens": 300,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 6.835556467089209,
+      "decode_p_value": 4.084365703048299e-12,
+      "verify_z_score": 6.835556467089209,
+      "verify_p_value": 4.084365703048299e-12,
+      "valid_count": 298.0,
+      "unique_prefix_count": 298.0,
+      "counts": [
+        [
+          33.0,
+          10.0
+        ],
+        [
+          9.0,
+          25.0
+        ],
+        [
+          22.0,
+          7.0
+        ],
+        [
+          17.0,
+          30.0
+        ],
+        [
+          14.0,
+          25.0
+        ],
+        [
+          26.0,
+          11.0
+        ],
+        [
+          15.0,
+          24.0
+        ],
+        [
+          23.0,
+          7.0
+        ]
+      ],
+      "bit_z_scores": [
+        3.5074671176499073,
+        2.743977362280141,
+        2.785430072655778,
+        1.8962448894726294,
+        1.7614096918559585,
+        2.4659848095803594,
+        1.4411533842457842,
+        2.9211869733608857
+      ],
+      "ppl": 8.257621765136719,
+      "slice": "test"
+    },
+    {
+      "index": 6,
+      "prompt": "A nonprofit housing group purchased several vacant lots near the commuter rail station and plans to build apartments for teachers, nurses, and service workers. Supporters say the project could shorten commutes, while critics want more parking and traffic studies.",
+      "bits": "01011010",
+      "num_tokens": 200,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 5.827486247053352,
+      "decode_p_value": 2.8134242707645467e-09,
+      "verify_z_score": 5.827486247053352,
+      "verify_p_value": 2.8134242707645467e-09,
+      "valid_count": 198.0,
+      "unique_prefix_count": 198.0,
+      "counts": [
+        [
+          9.0,
+          7.0
+        ],
+        [
+          7.0,
+          15.0
+        ],
+        [
+          18.0,
+          6.0
+        ],
+        [
+          11.0,
+          24.0
+        ],
+        [
+          9.0,
+          18.0
+        ],
+        [
+          19.0,
+          7.0
+        ],
+        [
+          4.0,
+          11.0
+        ],
+        [
+          26.0,
+          7.0
+        ]
+      ],
+      "bit_z_scores": [
+        0.5,
+        1.7056057308448833,
+        2.4494897427831783,
+        2.197401062294143,
+        1.7320508075688772,
+        2.3533936216582085,
+        1.8073922282301278,
+        3.307475463158259
+      ],
+      "ppl": 5.4384660720825195,
+      "slice": "test"
+    },
+    {
+      "index": 7,
+      "prompt": "A city technology department released a public dashboard showing permit wait times, inspection backlogs, and service requests by neighborhood. Advocates welcomed the transparency but urged officials to explain how the numbers will guide staffing decisions.",
+      "bits": "01011010",
+      "num_tokens": 300,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 7.183127134907304,
+      "decode_p_value": 3.406734306525525e-13,
+      "verify_z_score": 7.183127134907304,
+      "verify_p_value": 3.406734306525525e-13,
+      "valid_count": 298.0,
+      "unique_prefix_count": 298.0,
+      "counts": [
+        [
+          19.0,
+          10.0
+        ],
+        [
+          12.0,
+          27.0
+        ],
+        [
+          30.0,
+          15.0
+        ],
+        [
+          8.0,
+          29.0
+        ],
+        [
+          7.0,
+          20.0
+        ],
+        [
+          33.0,
+          13.0
+        ],
+        [
+          10.0,
+          26.0
+        ],
+        [
+          27.0,
+          12.0
+        ]
+      ],
+      "bit_z_scores": [
+        1.671258043593467,
+        2.401922307076307,
+        2.23606797749979,
+        3.452378733412503,
+        2.5018511664883785,
+        2.9488391230979425,
+        2.6666666666666665,
+        2.401922307076307
+      ],
+      "ppl": 10.172840118408203,
+      "slice": "test"
+    },
+    {
+      "index": 8,
+      "prompt": "An independent bookstore moved into a renovated warehouse district and now hosts author talks, writing workshops, and school visits. The owner says online sales remain important, but in-person events have helped rebuild a regular customer base.",
+      "bits": "01011010",
+      "num_tokens": 300,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 6.487985799271113,
+      "decode_p_value": 4.349573855496771e-11,
+      "verify_z_score": 6.487985799271113,
+      "verify_p_value": 4.349573855496771e-11,
+      "valid_count": 298.0,
+      "unique_prefix_count": 298.0,
+      "counts": [
+        [
+          23.0,
+          13.0
+        ],
+        [
+          9.0,
+          20.0
+        ],
+        [
+          26.0,
+          13.0
+        ],
+        [
+          10.0,
+          30.0
+        ],
+        [
+          13.0,
+          27.0
+        ],
+        [
+          28.0,
+          12.0
+        ],
+        [
+          11.0,
+          29.0
+        ],
+        [
+          22.0,
+          12.0
+        ]
+      ],
+      "bit_z_scores": [
+        1.6666666666666667,
+        2.0426487199475707,
+        2.0816659994661326,
+        3.162277660168379,
+        2.2135943621178655,
+        2.5298221281347035,
+        2.846049894151541,
+        1.7149858514250882
+      ],
+      "ppl": 10.028470039367676,
+      "slice": "test"
+    },
+    {
+      "index": 9,
+      "prompt": "Transportation planners are studying whether protected bike lanes near three elementary schools could reduce morning congestion. Parents support safer routes, though some businesses worry that construction will temporarily limit access to storefronts.",
+      "bits": "01011010",
+      "num_tokens": 300,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 5.445273795816827,
+      "decode_p_value": 2.586287968186356e-08,
+      "verify_z_score": 5.445273795816827,
+      "verify_p_value": 2.586287968186356e-08,
+      "valid_count": 298.0,
+      "unique_prefix_count": 298.0,
+      "counts": [
+        [
+          18.0,
+          12.0
+        ],
+        [
+          21.0,
+          29.0
+        ],
+        [
+          22.0,
+          9.0
+        ],
+        [
+          12.0,
+          35.0
+        ],
+        [
+          11.0,
+          16.0
+        ],
+        [
+          24.0,
+          10.0
+        ],
+        [
+          15.0,
+          21.0
+        ],
+        [
+          31.0,
+          12.0
+        ]
+      ],
+      "bit_z_scores": [
+        1.0954451150103321,
+        1.131370849898476,
+        2.334868926348074,
+        3.354894804451575,
+        0.9622504486493763,
+        2.4009801919951235,
+        1.0,
+        2.897472836319489
+      ],
+      "ppl": 3.650918960571289,
+      "slice": "test"
+    },
+    {
+      "index": 10,
+      "prompt": "Community college instructors are revising computer science courses after local employers requested more experience with databases, testing, and documentation. Students will still learn theory, but assignments now resemble the maintenance work common in entry-level jobs.",
+      "bits": "01011010",
+      "num_tokens": 300,
+      "decoded_bits": "01011010",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 5.329416906544129,
+      "decode_p_value": 4.92642931006196e-08,
+      "verify_z_score": 5.329416906544129,
+      "verify_p_value": 4.92642931006196e-08,
+      "valid_count": 298.0,
+      "unique_prefix_count": 298.0,
+      "counts": [
+        [
+          20.0,
+          8.0
+        ],
+        [
+          17.0,
+          20.0
+        ],
+        [
+          33.0,
+          10.0
+        ],
+        [
+          12.0,
+          24.0
+        ],
+        [
+          20.0,
+          23.0
+        ],
+        [
+          24.0,
+          14.0
+        ],
+        [
+          6.0,
+          27.0
+        ],
+        [
+          24.0,
+          16.0
+        ]
+      ],
+      "bit_z_scores": [
+        2.2677868380553634,
+        0.4931969619160719,
+        3.5074671176499073,
+        2.0,
+        0.457495710997814,
+        1.6222142113076254,
+        3.6556307750696546,
+        1.2649110640673518
+      ],
+      "ppl": 10.731317520141602,
+      "slice": "test"
+    },
+    {
+      "index": 11,
+      "prompt": "The parks department reopened a riverside trail after volunteers removed invasive plants and repaired a washed-out bridge. Ecologists cautioned that continued maintenance will be needed because floods can quickly undo restoration work.",
+      "bits": "01011010",
+      "num_tokens": 300,
+      "decoded_bits": "0x011010",
+      "bit_accuracy": 0.875,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.125,
+      "decode_z_score": 5.097703127998732,
+      "decode_p_value": 1.7189971013483378e-07,
+      "verify_z_score": 5.097703127998732,
+      "verify_p_value": 1.7189971013483378e-07,
+      "valid_count": 298.0,
+      "unique_prefix_count": 298.0,
+      "counts": [
+        [
+          24.0,
+          16.0
+        ],
+        [
+          20.0,
+          20.0
+        ],
+        [
+          26.0,
+          13.0
+        ],
+        [
+          14.0,
+          35.0
+        ],
+        [
+          18.0,
+          19.0
+        ],
+        [
+          28.0,
+          9.0
+        ],
+        [
+          10.0,
+          26.0
+        ],
+        [
+          15.0,
+          5.0
+        ]
+      ],
+      "bit_z_scores": [
+        1.2649110640673518,
+        0.0,
+        2.0816659994661326,
+        3.0,
+        0.1643989873053573,
+        3.1235807588017885,
+        2.6666666666666665,
+        2.23606797749979
+      ],
+      "ppl": 3.0437991619110107,
+      "slice": "test"
+    }
+  ],
+  "slice": "test"
+}

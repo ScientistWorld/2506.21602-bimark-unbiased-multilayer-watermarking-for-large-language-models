@@ -1,0 +1,1229 @@
+{
+  "records": [
+    {
+      "index": 0,
+      "prompt": "The city council voted late Tuesday to expand its public transit pilot after riders reported shorter commutes and fewer missed connections. Officials said the next phase will focus on late-night routes, bus priority lanes, and clearer signs at transfer stations.",
+      "bits": "0101101010010110",
+      "num_tokens": 100,
+      "decoded_bits": "0101101010010x10",
+      "bit_accuracy": 0.9375,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0625,
+      "decode_z_score": 6.755006108574715,
+      "decode_p_value": 7.141461922669961e-12,
+      "verify_z_score": 6.755006108574715,
+      "verify_p_value": 7.141461922669961e-12,
+      "valid_count": 930.0,
+      "unique_prefix_count": 93,
+      "counts": [
+        [
+          34.0,
+          26.0
+        ],
+        [
+          13.0,
+          17.0
+        ],
+        [
+          39.0,
+          31.0
+        ],
+        [
+          14.0,
+          26.0
+        ],
+        [
+          40.0,
+          50.0
+        ],
+        [
+          52.0,
+          18.0
+        ],
+        [
+          28.0,
+          62.0
+        ],
+        [
+          13.0,
+          7.0
+        ],
+        [
+          15.0,
+          35.0
+        ],
+        [
+          21.0,
+          19.0
+        ],
+        [
+          42.0,
+          28.0
+        ],
+        [
+          27.0,
+          43.0
+        ],
+        [
+          37.0,
+          23.0
+        ],
+        [
+          35.0,
+          35.0
+        ],
+        [
+          8.0,
+          22.0
+        ],
+        [
+          40.0,
+          30.0
+        ]
+      ],
+      "bit_z_scores": [
+        1.0327955589886444,
+        0.7302967433402214,
+        0.9561828874675149,
+        1.8973665961010275,
+        1.0540925533894598,
+        4.063777271736939,
+        3.5839146815241634,
+        1.3416407864998738,
+        2.82842712474619,
+        0.31622776601683794,
+        1.6733200530681511,
+        1.9123657749350298,
+        1.8073922282301278,
+        0.0,
+        2.556038601690775,
+        1.1952286093343936
+      ],
+      "ppl": 5.747096538543701,
+      "slice": "train"
+    },
+    {
+      "index": 1,
+      "prompt": "Researchers studying coastal wetlands say restoration projects can protect communities from flooding while creating habitats for birds and fish. The challenge is coordinating landowners, engineers, and environmental agencies before the next storm season begins.",
+      "bits": "0101101010010110",
+      "num_tokens": 100,
+      "decoded_bits": "x101101010010110",
+      "bit_accuracy": 0.9375,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0625,
+      "decode_z_score": 10.222025039999037,
+      "decode_p_value": 7.900251998086303e-25,
+      "verify_z_score": 10.222025039999037,
+      "verify_p_value": 7.900251998086303e-25,
+      "valid_count": 980.0,
+      "unique_prefix_count": 98,
+      "counts": [
+        [
+          15.0,
+          15.0
+        ],
+        [
+          24.0,
+          56.0
+        ],
+        [
+          66.0,
+          24.0
+        ],
+        [
+          15.0,
+          45.0
+        ],
+        [
+          31.0,
+          59.0
+        ],
+        [
+          32.0,
+          28.0
+        ],
+        [
+          13.0,
+          47.0
+        ],
+        [
+          17.0,
+          3.0
+        ],
+        [
+          19.0,
+          41.0
+        ],
+        [
+          23.0,
+          17.0
+        ],
+        [
+          47.0,
+          23.0
+        ],
+        [
+          19.0,
+          41.0
+        ],
+        [
+          40.0,
+          20.0
+        ],
+        [
+          33.0,
+          37.0
+        ],
+        [
+          10.0,
+          40.0
+        ],
+        [
+          44.0,
+          36.0
+        ]
+      ],
+      "bit_z_scores": [
+        0.0,
+        3.5777087639996634,
+        4.427188724235731,
+        3.8729833462074166,
+        2.9514591494904874,
+        0.5163977794943222,
+        4.389381125701739,
+        3.1304951684997055,
+        2.840187787218772,
+        0.9486832980505138,
+        2.8685486624025445,
+        2.840187787218772,
+        2.581988897471611,
+        0.47809144373375745,
+        4.242640687119285,
+        0.8944271909999159
+      ],
+      "ppl": 9.684065818786621,
+      "slice": "train"
+    },
+    {
+      "index": 2,
+      "prompt": "Public libraries are expanding far beyond books, offering seed exchanges, job-search clinics, language classes, and meeting rooms for neighborhood groups. Librarians say demand has grown because residents need trusted local spaces with reliable internet access.",
+      "bits": "0101101010010110",
+      "num_tokens": 100,
+      "decoded_bits": "0101101011010110",
+      "bit_accuracy": 0.9375,
+      "resolved_bit_accuracy": 0.9375,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 12.202542391498852,
+      "decode_p_value": 1.5063405944199616e-34,
+      "verify_z_score": 11.946991765498876,
+      "verify_p_value": 3.365903315920198e-33,
+      "valid_count": 980.0,
+      "unique_prefix_count": 98,
+      "counts": [
+        [
+          43.0,
+          27.0
+        ],
+        [
+          28.0,
+          52.0
+        ],
+        [
+          32.0,
+          8.0
+        ],
+        [
+          27.0,
+          53.0
+        ],
+        [
+          20.0,
+          60.0
+        ],
+        [
+          28.0,
+          12.0
+        ],
+        [
+          12.0,
+          38.0
+        ],
+        [
+          42.0,
+          18.0
+        ],
+        [
+          15.0,
+          25.0
+        ],
+        [
+          23.0,
+          27.0
+        ],
+        [
+          77.0,
+          23.0
+        ],
+        [
+          8.0,
+          22.0
+        ],
+        [
+          34.0,
+          16.0
+        ],
+        [
+          22.0,
+          48.0
+        ],
+        [
+          14.0,
+          36.0
+        ],
+        [
+          64.0,
+          26.0
+        ]
+      ],
+      "bit_z_scores": [
+        1.9123657749350298,
+        2.6832815729997477,
+        3.794733192202055,
+        2.9068883707497264,
+        4.47213595499958,
+        2.5298221281347035,
+        3.676955262170047,
+        3.0983866769659336,
+        1.5811388300841895,
+        -0.565685424949238,
+        5.4,
+        2.556038601690775,
+        2.545584412271571,
+        3.1075943842694236,
+        3.111269837220809,
+        4.005551702879947
+      ],
+      "ppl": 12.736312866210938,
+      "slice": "train"
+    },
+    {
+      "index": 3,
+      "prompt": "After a dry winter, farmers are watching reservoir levels and soil moisture reports closely. Some growers have shifted acreage toward crops that require less irrigation, while others are investing in sensors to schedule watering more precisely.",
+      "bits": "0101101010010110",
+      "num_tokens": 100,
+      "decoded_bits": "0101101010010110",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 11.237822733688873,
+      "decode_p_value": 1.329292349048198e-29,
+      "verify_z_score": 11.237822733688873,
+      "verify_p_value": 1.329292349048198e-29,
+      "valid_count": 970.0,
+      "unique_prefix_count": 97,
+      "counts": [
+        [
+          27.0,
+          13.0
+        ],
+        [
+          13.0,
+          27.0
+        ],
+        [
+          63.0,
+          37.0
+        ],
+        [
+          12.0,
+          38.0
+        ],
+        [
+          21.0,
+          49.0
+        ],
+        [
+          15.0,
+          5.0
+        ],
+        [
+          28.0,
+          52.0
+        ],
+        [
+          57.0,
+          23.0
+        ],
+        [
+          22.0,
+          58.0
+        ],
+        [
+          43.0,
+          17.0
+        ],
+        [
+          40.0,
+          20.0
+        ],
+        [
+          19.0,
+          41.0
+        ],
+        [
+          36.0,
+          14.0
+        ],
+        [
+          24.0,
+          26.0
+        ],
+        [
+          28.0,
+          62.0
+        ],
+        [
+          26.0,
+          14.0
+        ]
+      ],
+      "bit_z_scores": [
+        2.2135943621178655,
+        2.2135943621178655,
+        2.6,
+        3.676955262170047,
+        3.3466401061363023,
+        2.23606797749979,
+        2.6832815729997477,
+        3.801315561749642,
+        4.024922359499621,
+        3.3565855667130946,
+        2.581988897471611,
+        2.840187787218772,
+        3.111269837220809,
+        0.282842712474619,
+        3.5839146815241634,
+        1.8973665961010275
+      ],
+      "ppl": 11.796786308288574,
+      "slice": "train"
+    },
+    {
+      "index": 4,
+      "prompt": "The museum's new exhibit traces the history of radio from early emergency broadcasts to modern podcasts. Curators included recordings from local families, arguing that everyday voices explain technological change better than equipment alone.",
+      "bits": "0101101010010110",
+      "num_tokens": 100,
+      "decoded_bits": "0101101010010110",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 12.713643643498804,
+      "decode_p_value": 2.483262001545119e-37,
+      "verify_z_score": 12.713643643498804,
+      "verify_p_value": 2.483262001545119e-37,
+      "valid_count": 980.0,
+      "unique_prefix_count": 98,
+      "counts": [
+        [
+          48.0,
+          22.0
+        ],
+        [
+          8.0,
+          32.0
+        ],
+        [
+          25.0,
+          5.0
+        ],
+        [
+          40.0,
+          90.0
+        ],
+        [
+          16.0,
+          34.0
+        ],
+        [
+          19.0,
+          11.0
+        ],
+        [
+          4.0,
+          6.0
+        ],
+        [
+          73.0,
+          27.0
+        ],
+        [
+          15.0,
+          45.0
+        ],
+        [
+          48.0,
+          32.0
+        ],
+        [
+          60.0,
+          20.0
+        ],
+        [
+          25.0,
+          65.0
+        ],
+        [
+          24.0,
+          6.0
+        ],
+        [
+          16.0,
+          34.0
+        ],
+        [
+          11.0,
+          29.0
+        ],
+        [
+          57.0,
+          33.0
+        ]
+      ],
+      "bit_z_scores": [
+        3.1075943842694236,
+        3.794733192202055,
+        3.6514837167011076,
+        4.3852900965351465,
+        2.545584412271571,
+        1.4605934866804429,
+        0.6324555320336759,
+        4.6,
+        3.8729833462074166,
+        1.7888543819998317,
+        4.47213595499958,
+        4.216370213557839,
+        3.2863353450309964,
+        2.545584412271571,
+        2.846049894151541,
+        2.5298221281347035
+      ],
+      "ppl": 19.840377807617188,
+      "slice": "train"
+    },
+    {
+      "index": 5,
+      "prompt": "The high school debate team prepared for the national tournament by studying court decisions, economic data, and international news. Their coach said the most important skill is not memorizing facts but learning how to listen and respond.",
+      "bits": "0101101010010110",
+      "num_tokens": 100,
+      "decoded_bits": "x10110001x010110",
+      "bit_accuracy": 0.8125,
+      "resolved_bit_accuracy": 0.9285714285714286,
+      "unresolved_bit_fraction": 0.125,
+      "decode_z_score": 5.0994280725064325,
+      "decode_p_value": 1.7034064804798918e-07,
+      "verify_z_score": 4.71212973788569,
+      "verify_p_value": 1.2257061065402356e-06,
+      "valid_count": 960.0,
+      "unique_prefix_count": 96,
+      "counts": [
+        [
+          25.0,
+          25.0
+        ],
+        [
+          17.0,
+          43.0
+        ],
+        [
+          33.0,
+          27.0
+        ],
+        [
+          43.0,
+          47.0
+        ],
+        [
+          23.0,
+          37.0
+        ],
+        [
+          28.0,
+          22.0
+        ],
+        [
+          38.0,
+          32.0
+        ],
+        [
+          32.0,
+          28.0
+        ],
+        [
+          8.0,
+          22.0
+        ],
+        [
+          10.0,
+          10.0
+        ],
+        [
+          54.0,
+          36.0
+        ],
+        [
+          27.0,
+          33.0
+        ],
+        [
+          45.0,
+          25.0
+        ],
+        [
+          42.0,
+          68.0
+        ],
+        [
+          23.0,
+          27.0
+        ],
+        [
+          17.0,
+          13.0
+        ]
+      ],
+      "bit_z_scores": [
+        0.0,
+        3.3565855667130946,
+        0.7745966692414834,
+        0.4216370213557839,
+        1.8073922282301278,
+        0.848528137423857,
+        -0.7171371656006361,
+        0.5163977794943222,
+        2.556038601690775,
+        0.0,
+        1.8973665961010275,
+        0.7745966692414834,
+        2.390457218668787,
+        2.47900273203854,
+        0.565685424949238,
+        0.7302967433402214
+      ],
+      "ppl": 3.490227222442627,
+      "slice": "train"
+    },
+    {
+      "index": 6,
+      "prompt": "County officials are reviewing plans for a new emergency operations center after last summer's wildfires strained radio systems and evacuation routes. The proposal includes backup power, shared mapping tools, and regular drills with neighboring towns.",
+      "bits": "0101101010010110",
+      "num_tokens": 100,
+      "decoded_bits": "0101101010010110",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 12.713643643498804,
+      "decode_p_value": 2.483262001545119e-37,
+      "verify_z_score": 12.713643643498804,
+      "verify_p_value": 2.483262001545119e-37,
+      "valid_count": 980.0,
+      "unique_prefix_count": 98,
+      "counts": [
+        [
+          48.0,
+          12.0
+        ],
+        [
+          23.0,
+          57.0
+        ],
+        [
+          50.0,
+          20.0
+        ],
+        [
+          16.0,
+          24.0
+        ],
+        [
+          11.0,
+          29.0
+        ],
+        [
+          43.0,
+          27.0
+        ],
+        [
+          1.0,
+          9.0
+        ],
+        [
+          82.0,
+          28.0
+        ],
+        [
+          16.0,
+          44.0
+        ],
+        [
+          30.0,
+          10.0
+        ],
+        [
+          52.0,
+          18.0
+        ],
+        [
+          17.0,
+          33.0
+        ],
+        [
+          49.0,
+          31.0
+        ],
+        [
+          15.0,
+          45.0
+        ],
+        [
+          14.0,
+          36.0
+        ],
+        [
+          58.0,
+          32.0
+        ]
+      ],
+      "bit_z_scores": [
+        4.6475800154489,
+        3.801315561749642,
+        3.585685828003181,
+        1.2649110640673518,
+        2.846049894151541,
+        1.9123657749350298,
+        2.5298221281347035,
+        5.148697981926198,
+        3.6147844564602556,
+        3.162277660168379,
+        4.063777271736939,
+        2.262741699796952,
+        2.0124611797498106,
+        3.8729833462074166,
+        3.111269837220809,
+        2.7406406388125952
+      ],
+      "ppl": 16.017419815063477,
+      "slice": "train"
+    },
+    {
+      "index": 7,
+      "prompt": "Scientists at an agricultural extension office are testing cover crops that can reduce fertilizer runoff into nearby streams. Early results suggest that timing matters as much as plant choice, especially when heavy spring rains arrive before fields are fully rooted.",
+      "bits": "0101101010010110",
+      "num_tokens": 100,
+      "decoded_bits": "0101101010010110",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 11.011653905709643,
+      "decode_p_value": 1.6789113167552985e-28,
+      "verify_z_score": 11.011653905709643,
+      "verify_p_value": 1.6789113167552985e-28,
+      "valid_count": 920.0,
+      "unique_prefix_count": 92,
+      "counts": [
+        [
+          28.0,
+          22.0
+        ],
+        [
+          30.0,
+          60.0
+        ],
+        [
+          39.0,
+          31.0
+        ],
+        [
+          10.0,
+          40.0
+        ],
+        [
+          13.0,
+          17.0
+        ],
+        [
+          23.0,
+          17.0
+        ],
+        [
+          25.0,
+          75.0
+        ],
+        [
+          45.0,
+          15.0
+        ],
+        [
+          15.0,
+          35.0
+        ],
+        [
+          50.0,
+          20.0
+        ],
+        [
+          34.0,
+          6.0
+        ],
+        [
+          22.0,
+          48.0
+        ],
+        [
+          49.0,
+          31.0
+        ],
+        [
+          5.0,
+          15.0
+        ],
+        [
+          22.0,
+          48.0
+        ],
+        [
+          21.0,
+          9.0
+        ]
+      ],
+      "bit_z_scores": [
+        0.848528137423857,
+        3.162277660168379,
+        0.9561828874675149,
+        4.242640687119285,
+        0.7302967433402214,
+        0.9486832980505138,
+        5.0,
+        3.8729833462074166,
+        2.82842712474619,
+        3.585685828003181,
+        4.427188724235731,
+        3.1075943842694236,
+        2.0124611797498106,
+        2.23606797749979,
+        3.1075943842694236,
+        2.1908902300206643
+      ],
+      "ppl": 10.588784217834473,
+      "slice": "train"
+    },
+    {
+      "index": 8,
+      "prompt": "The local orchestra is experimenting with shorter concerts and afternoon performances to attract families and older residents. Musicians say the format changes the pacing of rehearsals, but ticket sales indicate that audiences appreciate the flexibility.",
+      "bits": "0101101010010110",
+      "num_tokens": 100,
+      "decoded_bits": "0101101010010110",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 10.73312629199899,
+      "decode_p_value": 3.5573800226984205e-27,
+      "verify_z_score": 10.73312629199899,
+      "verify_p_value": 3.5573800226984205e-27,
+      "valid_count": 980.0,
+      "unique_prefix_count": 98,
+      "counts": [
+        [
+          38.0,
+          12.0
+        ],
+        [
+          41.0,
+          79.0
+        ],
+        [
+          26.0,
+          14.0
+        ],
+        [
+          25.0,
+          65.0
+        ],
+        [
+          20.0,
+          40.0
+        ],
+        [
+          25.0,
+          15.0
+        ],
+        [
+          22.0,
+          58.0
+        ],
+        [
+          28.0,
+          12.0
+        ],
+        [
+          8.0,
+          12.0
+        ],
+        [
+          42.0,
+          18.0
+        ],
+        [
+          20.0,
+          10.0
+        ],
+        [
+          15.0,
+          45.0
+        ],
+        [
+          66.0,
+          44.0
+        ],
+        [
+          7.0,
+          13.0
+        ],
+        [
+          34.0,
+          46.0
+        ],
+        [
+          55.0,
+          25.0
+        ]
+      ],
+      "bit_z_scores": [
+        3.676955262170047,
+        3.468909530866052,
+        1.8973665961010275,
+        4.216370213557839,
+        2.581988897471611,
+        1.5811388300841895,
+        4.024922359499621,
+        2.5298221281347035,
+        0.8944271909999159,
+        3.0983866769659336,
+        1.8257418583505538,
+        3.8729833462074166,
+        2.0976176963403033,
+        1.3416407864998738,
+        1.3416407864998738,
+        3.3541019662496843
+      ],
+      "ppl": 8.25707721710205,
+      "slice": "train"
+    },
+    {
+      "index": 9,
+      "prompt": "At a regional hospital, nurses are piloting a new handoff checklist designed to reduce medication errors during shift changes. Administrators say the tool is simple, but it requires teams to protect a few uninterrupted minutes for each patient.",
+      "bits": "0101101010010110",
+      "num_tokens": 100,
+      "decoded_bits": "0101101010010110",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 12.008416292570395,
+      "decode_p_value": 1.604660867901973e-33,
+      "verify_z_score": 12.008416292570395,
+      "verify_p_value": 1.604660867901973e-33,
+      "valid_count": 970.0,
+      "unique_prefix_count": 97,
+      "counts": [
+        [
+          79.0,
+          31.0
+        ],
+        [
+          9.0,
+          11.0
+        ],
+        [
+          39.0,
+          11.0
+        ],
+        [
+          17.0,
+          53.0
+        ],
+        [
+          27.0,
+          53.0
+        ],
+        [
+          40.0,
+          20.0
+        ],
+        [
+          20.0,
+          50.0
+        ],
+        [
+          41.0,
+          29.0
+        ],
+        [
+          7.0,
+          33.0
+        ],
+        [
+          51.0,
+          19.0
+        ],
+        [
+          38.0,
+          22.0
+        ],
+        [
+          18.0,
+          22.0
+        ],
+        [
+          65.0,
+          25.0
+        ],
+        [
+          8.0,
+          22.0
+        ],
+        [
+          12.0,
+          38.0
+        ],
+        [
+          37.0,
+          23.0
+        ]
+      ],
+      "bit_z_scores": [
+        4.576620428378843,
+        0.4472135954999579,
+        3.959797974644666,
+        4.302822993603817,
+        2.9068883707497264,
+        2.581988897471611,
+        3.585685828003181,
+        1.4342743312012722,
+        4.110960958218893,
+        3.8247315498700596,
+        2.065591117977289,
+        0.6324555320336759,
+        4.216370213557839,
+        2.556038601690775,
+        3.676955262170047,
+        1.8073922282301278
+      ],
+      "ppl": 19.820079803466797,
+      "slice": "train"
+    },
+    {
+      "index": 10,
+      "prompt": "A state energy office announced grants for small towns replacing aging streetlights with efficient fixtures. Engineers expect lower electricity bills, but residents also asked for designs that limit glare and preserve dark skies.",
+      "bits": "0101101010010110",
+      "num_tokens": 100,
+      "decoded_bits": "0101101010010110",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 11.558903383222841,
+      "decode_p_value": 3.327662846642433e-31,
+      "verify_z_score": 11.558903383222841,
+      "verify_p_value": 3.327662846642433e-31,
+      "valid_count": 970.0,
+      "unique_prefix_count": 97,
+      "counts": [
+        [
+          52.0,
+          18.0
+        ],
+        [
+          21.0,
+          39.0
+        ],
+        [
+          74.0,
+          36.0
+        ],
+        [
+          12.0,
+          28.0
+        ],
+        [
+          5.0,
+          25.0
+        ],
+        [
+          34.0,
+          16.0
+        ],
+        [
+          30.0,
+          50.0
+        ],
+        [
+          52.0,
+          18.0
+        ],
+        [
+          16.0,
+          34.0
+        ],
+        [
+          31.0,
+          9.0
+        ],
+        [
+          45.0,
+          25.0
+        ],
+        [
+          22.0,
+          48.0
+        ],
+        [
+          43.0,
+          27.0
+        ],
+        [
+          20.0,
+          40.0
+        ],
+        [
+          7.0,
+          13.0
+        ],
+        [
+          57.0,
+          23.0
+        ]
+      ],
+      "bit_z_scores": [
+        4.063777271736939,
+        2.32379000772445,
+        3.623157839133251,
+        2.5298221281347035,
+        3.6514837167011076,
+        2.545584412271571,
+        2.23606797749979,
+        4.063777271736939,
+        2.545584412271571,
+        3.478505426185217,
+        2.390457218668787,
+        3.1075943842694236,
+        1.9123657749350298,
+        2.581988897471611,
+        1.3416407864998738,
+        3.801315561749642
+      ],
+      "ppl": 13.280044555664062,
+      "slice": "train"
+    },
+    {
+      "index": 11,
+      "prompt": "A newsroom partnership is sharing election coverage among several rural newspapers that cannot each staff every county meeting. Editors say the collaboration preserves local reporting while allowing each paper to keep its own endorsements and priorities.",
+      "bits": "0101101010010110",
+      "num_tokens": 100,
+      "decoded_bits": "0101101010010110",
+      "bit_accuracy": 1.0,
+      "resolved_bit_accuracy": 1.0,
+      "unresolved_bit_fraction": 0.0,
+      "decode_z_score": 12.64975598699881,
+      "decode_p_value": 5.61114112558147e-37,
+      "verify_z_score": 12.64975598699881,
+      "verify_p_value": 5.61114112558147e-37,
+      "valid_count": 980.0,
+      "unique_prefix_count": 98,
+      "counts": [
+        [
+          48.0,
+          12.0
+        ],
+        [
+          18.0,
+          42.0
+        ],
+        [
+          29.0,
+          11.0
+        ],
+        [
+          20.0,
+          40.0
+        ],
+        [
+          12.0,
+          48.0
+        ],
+        [
+          37.0,
+          13.0
+        ],
+        [
+          28.0,
+          62.0
+        ],
+        [
+          65.0,
+          25.0
+        ],
+        [
+          16.0,
+          34.0
+        ],
+        [
+          43.0,
+          17.0
+        ],
+        [
+          42.0,
+          18.0
+        ],
+        [
+          14.0,
+          36.0
+        ],
+        [
+          41.0,
+          29.0
+        ],
+        [
+          25.0,
+          45.0
+        ],
+        [
+          17.0,
+          43.0
+        ],
+        [
+          33.0,
+          17.0
+        ]
+      ],
+      "bit_z_scores": [
+        4.6475800154489,
+        3.0983866769659336,
+        2.846049894151541,
+        2.581988897471611,
+        4.6475800154489,
+        3.394112549695428,
+        3.5839146815241634,
+        4.216370213557839,
+        2.545584412271571,
+        3.3565855667130946,
+        3.0983866769659336,
+        3.111269837220809,
+        1.4342743312012722,
+        2.390457218668787,
+        3.3565855667130946,
+        2.262741699796952
+      ],
+      "ppl": 12.072510719299316,
+      "slice": "train"
+    }
+  ],
+  "slice": "train"
+}
