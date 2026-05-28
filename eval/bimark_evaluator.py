@@ -26,6 +26,8 @@ except ImportError:  # pragma: no cover - exercised in minimal environments.
 START_TOKENS = 25
 STRIDE_TOKENS = 25
 GAMMA = 0.5
+DAMAGE_RATIOS = (0.1, 0.2, 0.3)
+DAMAGE_LENGTHS = (25, 50, 100, 150, 200, 250, 300)
 
 
 @dataclass(frozen=True)
@@ -161,11 +163,20 @@ def rng_integer(seed: int, high: int) -> int:
     return random.Random(seed).randrange(high)
 
 
+_PARTITION_MASK_CACHE: dict[tuple[int, tuple[int, ...]], list[set[int]]] = {}
+
+
 def build_partition_masks(params: BimarkParams) -> list[set[int]]:
+    cache_key = (params.vocab_size, tuple(params.partition_seeds))
+    cached = _PARTITION_MASK_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+
     masks: list[set[int]] = []
     num_v0 = int(params.vocab_size * GAMMA)
     for seed in params.partition_seeds:
         masks.append(set(rng_choice_without_replacement(seed, params.vocab_size, num_v0)))
+    _PARTITION_MASK_CACHE[cache_key] = masks
     return masks
 
 
@@ -518,6 +529,139 @@ def summarize(
     return method_scores
 
 
+def deterministic_token_damage(tokens: list[int], ratio: float, seed: str) -> list[int]:
+    """Apply a deterministic token-level corruption proxy for damaged-text scoring.
+
+    The paper uses BERT + WordNet synonym substitution. This packaged gym keeps
+    the evaluation offline and dependency-light by replacing the same fraction
+    of generated token ids with other token ids from the same passage. The
+    detector still sees only the damaged text artifact, and the metric remains
+    bit-recovery under light text modification.
+    """
+    if not tokens or ratio <= 0:
+        return list(tokens)
+    damaged = list(tokens)
+    count = max(1, int(round(len(tokens) * ratio)))
+    rng = random.Random(seed)
+    positions = rng.sample(range(len(tokens)), min(count, len(tokens)))
+    for position in positions:
+        if len(tokens) == 1:
+            continue
+        replacement_position = rng.randrange(len(tokens) - 1)
+        if replacement_position >= position:
+            replacement_position += 1
+        damaged[position] = tokens[replacement_position]
+    return damaged
+
+
+def condition_from_artifact(input_raw: str, params_raw: str | None = None) -> tuple[str, int, int]:
+    input_path = Path(input_raw).expanduser().resolve()
+    params_path = Path(params_raw).expanduser().resolve() if params_raw else None
+    jsonl_path, params_path = resolve_artifacts(input_path, params_path)
+    file_params = load_json(params_path) if params_path else None
+    rows = list(iter_jsonl(jsonl_path))
+    if not rows:
+        raise ValueError(f"no rows in {jsonl_path}")
+    first_params = file_params or rows[0].get("params")
+    if not isinstance(first_params, dict):
+        raise ValueError(f"{input_path}: missing params for condition discovery")
+    method_name = method_name_from_params(first_params)
+    bits = normalize_bits(rows[0].get("bits", first_params.get("bits")))
+    output_length = int(first_params.get("max_new_tokens", len(token_ids_from_row(rows[0], None))))
+    return method_name, len(bits), output_length
+
+
+def select_damage_sources(inputs: list[str], params_raw: str | None) -> dict[tuple[str, int], str]:
+    """Pick one 8-bit artifact per method and target damaged length.
+
+    The selected source is the shortest available clean artifact that is long
+    enough for the damaged-text target. This lets 50/100/200/300-token clean
+    outputs cover the paper's 25/50/100/150/200/250/300 damaged lengths without
+    regenerating duplicate text.
+    """
+    candidates: dict[str, list[tuple[int, str]]] = {}
+    for input_raw in inputs:
+        try:
+            method_name, bits_len, output_length = condition_from_artifact(input_raw, params_raw)
+        except Exception:
+            continue
+        if bits_len != 8 or method_name == "no_watermark":
+            continue
+        candidates.setdefault(method_name, []).append((output_length, input_raw))
+
+    selected: dict[tuple[str, int], str] = {}
+    for method_name, method_candidates in candidates.items():
+        method_candidates = sorted(method_candidates)
+        for target_len in DAMAGE_LENGTHS:
+            usable = [item for item in method_candidates if item[0] >= target_len]
+            if usable:
+                selected[(method_name, target_len)] = usable[0][1]
+    return selected
+
+
+def evaluate_damaged_one(
+    input_raw: str,
+    params_raw: str | None,
+    target_len: int,
+    ratios: tuple[float, ...],
+) -> tuple[str, dict[str, float]]:
+    input_path = Path(input_raw).expanduser().resolve()
+    params_path = Path(params_raw).expanduser().resolve() if params_raw else None
+    jsonl_path, params_path = resolve_artifacts(input_path, params_path)
+    file_params = load_json(params_path) if params_path else None
+    rows = list(iter_jsonl(jsonl_path))
+    if not rows:
+        raise ValueError(f"no rows in {jsonl_path}")
+
+    first_params = file_params or rows[0].get("params")
+    if not isinstance(first_params, dict):
+        raise ValueError(f"{input_path}: damaged evaluation requires params")
+    method_name = method_name_from_params(first_params)
+    decoder = known_decoder(method_name)
+    if decoder is None:
+        raise ValueError(f"{method_name!r} has no built-in damaged-text decoder")
+    params = parse_params(first_params)
+
+    scores: dict[str, list[float]] = {
+        f"rate_damage{str(ratio).replace('.', '_')}_len{target_len}": []
+        for ratio in ratios
+    }
+    for row_index, row in enumerate(rows):
+        raw_params = row.get("params")
+        row_params = parse_params(raw_params) if isinstance(raw_params, dict) else params
+        bits = normalize_bits(row.get("bits", first_params.get("bits") if file_params else None))
+        if len(bits) != 8:
+            continue
+        tokens = token_ids_from_row(row, None)[:target_len]
+        if len(tokens) < row_params.window_size + 1:
+            continue
+        for ratio in ratios:
+            key = f"rate_damage{str(ratio).replace('.', '_')}_len{target_len}"
+            seed = f"{input_path.name}|{row_index}|{target_len}|{ratio}"
+            damaged_tokens = deterministic_token_damage(tokens, ratio, seed)
+            result = decoder(damaged_tokens, bits, row_params)
+            scores[key].append(float(result["bit_accuracy"]))
+
+    return method_name, {key: 100.0 * mean(values) for key, values in scores.items() if values}
+
+
+def evaluate_damaged(args: argparse.Namespace) -> dict[str, Any]:
+    selected = select_damage_sources(args.input, args.params)
+    ratios = tuple(float(ratio) for ratio in getattr(args, "damage_ratios", DAMAGE_RATIOS))
+    results: dict[str, dict[str, float]] = {}
+    for (method_name, target_len), input_raw in sorted(selected.items()):
+        method_name, metrics = evaluate_damaged_one(
+            input_raw,
+            args.params,
+            target_len,
+            ratios,
+        )
+        results.setdefault(method_name, {}).update(metrics)
+    if not results:
+        return {}
+    return {"damaged_8bit_extraction": {"results": results}}
+
+
 def load_ppl_model(model_name: str | None):
     if model_name is None:
         return None, None
@@ -628,6 +772,9 @@ def evaluate_one(input_raw: str, params_raw: str | None, details_raw: str | None
 
 
 def evaluate(args: argparse.Namespace) -> dict[str, Any]:
+    if getattr(args, "damaged_only", False):
+        return {"experiments": evaluate_damaged(args)}
+
     combined: dict[str, Any] = {"experiments": {"clean_message_extraction": {"results": {}}}}
     for idx, input_raw in enumerate(args.input):
         details = None
@@ -638,6 +785,8 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
         results = combined["experiments"]["clean_message_extraction"]["results"]
         for method_name, metrics in one.items():
             results.setdefault(method_name, {}).update(metrics)
+    if not getattr(args, "skip_damaged", False):
+        combined["experiments"].update(evaluate_damaged(args))
     return combined
 
 
@@ -660,6 +809,23 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional per-record details output; pass an empty string to disable",
     )
     parser.add_argument("--compute-ppl", action="store_true", help="Score generated-token perplexity with the artifact model")
+    parser.add_argument(
+        "--damaged-only",
+        action="store_true",
+        help="Write only the damaged-text robustness experiment",
+    )
+    parser.add_argument(
+        "--skip-damaged",
+        action="store_true",
+        help="Only score clean extraction; by default 8-bit artifacts also get damaged-text robustness metrics",
+    )
+    parser.add_argument(
+        "--damage-ratios",
+        nargs="+",
+        type=float,
+        default=list(DAMAGE_RATIOS),
+        help="Fractions of generated tokens to corrupt for damaged-text robustness scoring",
+    )
     return parser
 
 

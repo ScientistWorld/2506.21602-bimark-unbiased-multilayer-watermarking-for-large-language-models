@@ -10,7 +10,7 @@ The active `scores.json` compares all generated artifacts that follow the benchm
 
 ## damaged_8bit_extraction
 
-Reference-only result at the moment. It tests robustness when generated text has been lightly modified. This workspace does not yet write this experiment to `scores.json`.
+Tests robustness when generated text has been lightly modified before extraction. The original paper uses semantic synonym substitution; this packaged evaluator uses a deterministic token-level corruption proxy so the benchmark remains offline, reproducible, and independent of extra model downloads. The metric names mirror the paper's damage ratios and text lengths.
 
 ## downstream_quality
 

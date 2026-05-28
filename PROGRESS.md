@@ -104,16 +104,21 @@
   - Tracked scheduler `jobs/` artifacts were removed from git tracking; `jobs/` remains ignored.
   - The archived official scripts no longer set `CUDA_VISIBLE_DEVICES`, and `method/official/README.md` marks them as reference-only.
   - `bash -n`, `py_compile`, and `python validate.py --compare` all passed after these packaging fixes.
+- Added a reusable damaged-text robustness evaluator for the 8-bit Table 3 surface:
+  - `eval/bimark_evaluator.py` can now write `damaged_8bit_extraction` from existing method artifacts without importing `method/`.
+  - The evaluator reuses 8-bit clean generations at 50/100/200/300 tokens to score damaged prefixes at 25/50/100/150/200/250/300 tokens and 10%/20%/30% damage ratios.
+  - `scripts/run.sh` is configured as a CPU evaluation job that writes `scoring/damaged_scores.json`, merges it into `scoring/scores.json`, and validates the combined score file.
 
 ## Remaining
 
-- Add damaged-text robustness and downstream task quality if pursuing milestones above `core_claim_plus`.
-- `scoring/TARGETS.md` now lists only the active clean extraction target. Damaged-text robustness and downstream task quality remain reference-only until corresponding reusable evaluators are implemented.
+- Run the pending CPU job to populate the damaged-text robustness numbers in `scoring/scores.json`.
+- Add downstream task quality if pursuing milestones above `core_claim_plus`.
 
 ## Issues
 
 - The paper used Llama3-8B for generation and Gemma-9B as an oracle perplexity model. Those exact models are not present locally and may be gated/heavy, so this reproduction uses a cached open Qwen2.5-1.5B-Instruct model and generated-token self-perplexity for the quality constraint.
-- Only the clean extraction benchmark is currently active in `scores.json`; damaged-text robustness and downstream task quality remain documented as future extensions rather than active scoring targets.
+- The damaged-text evaluator uses an offline token-substitution proxy rather than the paper's exact BERT + WordNet synonym substitution pipeline. This keeps the gym self-contained but should not be interpreted as exact numeric parity with the paper's Table 3.
+- Downstream task quality remains documented as a future extension rather than an active scoring target.
 - Earlier active scores generated before the MPAC no-skip baseline fix are superseded by the verified `25535d11-578` outputs.
 - The corrected full-grid run was split across jobs because the scheduler killed the first full-grid job at its 1-hour limit. The resumed artifacts were verified by message length before scoring.
 
@@ -124,4 +129,5 @@ This reproduction preserves the paper's watermarking algorithm but scales the re
 - Generation model: the paper used Llama3-8B; this workspace uses Qwen2.5-1.5B-Instruct because it is openly downloadable and fits the available budget. The watermarking algorithm is unchanged.
 - Prompt data: the paper used C4-RealNewsLike; this workspace uses a small tracked news-style prompt set for the active clean extraction grid. The prompt substitution is documented in the scoring files and keeps the task non-trivial because the no-watermark control remains near chance.
 - Quality oracle: the paper used Gemma-9B perplexity; this workspace computes generated-token perplexity with the artifact model to keep evaluation lightweight and offline.
+- Damaged-text attack: the paper used BERT + WordNet synonym substitution; this workspace uses deterministic token-level substitution at the same ratios and prefix lengths so the robustness target is offline, reproducible, and method-agnostic.
 - BiMark hyperparameters: the active rerun uses the paper-stated main clean-extraction setting, base scaling factor `delta=1.0` and `d=10` layers. Earlier exploratory runs using `delta=0.2` and 20 partitions followed the released generation script defaults and are no longer the active target.

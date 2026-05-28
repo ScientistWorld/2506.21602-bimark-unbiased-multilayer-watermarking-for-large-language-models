@@ -46,3 +46,8 @@
 - Completed final verification of folder structure, scoring, train/test split, download portability, and method-agnostic documentation.
 - Fixed documentation clarity around deviations and tightened the standalone evaluator interface.
 - Kept the milestone at `core_claim_plus`; no critical issues were found.
+
+### [2026-05-28 21:40] - core_claim_plus
+- Added a damaged-text robustness scorer for the 8-bit Table 3 benchmark surface while preserving the method/eval separation.
+- Configured a CPU evaluation job to merge damaged robustness scores into `scoring/scores.json` and validate the combined scoring file.
+- Kept the milestone at `core_claim_plus` until the new robustness job finishes successfully.

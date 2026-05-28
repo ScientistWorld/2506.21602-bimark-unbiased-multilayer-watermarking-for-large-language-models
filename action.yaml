@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed at core_claim_plus; documentation and standalone evaluation polish applied, with no critical gym issues found."
+notes: "CPU evaluation job to score damaged 8-bit robustness from existing BiMark artifacts, merge it into scores.json, and validate the combined scoring file."

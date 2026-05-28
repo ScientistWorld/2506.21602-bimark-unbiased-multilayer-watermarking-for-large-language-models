@@ -68,6 +68,7 @@ docker_*.tar.xz
 # Swarm/worker artifacts
 trajectory/
 .empty_*/
+jobs/
 outputs/
 logs/
 .venv/
@@ -186,6 +187,8 @@ catboost_info/
 scoring/bimark_eval_details*.json
 scoring/control_scores*.json
 scoring/control_eval_details*.json
+scoring/damaged_scores*.json
+scoring/damaged_eval_details*.json
 scoring/train_eval_details*.json
 scoring/test_eval_details*.json
 
