@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -31,3 +31,8 @@
 ### [2026-05-28 20:34] - core_claim
 - Job `2d21af2f-256` regenerated the missing corrected artifacts, verified all 8-, 16-, and 32-bit message lengths, and wrote the full-grid official `scoring/scores.json`.
 - The job failed only in the no-watermark diagnostic control because `no_watermark` was not yet an explicit evaluator decoder; fixed that evaluator path and configured an evaluation-only verification job.
+
+### [2026-05-28 20:49] - core_claim_plus
+- Job `25535d11-578` completed the evaluation-only verification run with exit code 0.
+- Verified corrected clean-extraction artifacts, rewrote `scoring/scores.json`, wrote `scoring/control_scores.json` for the no-watermark diagnostic control, and passed `python validate.py --compare`.
+- Restored `core_claim_plus`: the active clean extraction grid covers 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens after the MPAC and 32-bit artifact fixes.

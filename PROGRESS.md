@@ -91,6 +91,13 @@
   - 32-bit, 50/100/200/300 tokens: BiMark `63.5417` / `81.9010` / `95.5729` / `98.0469`; MPAC-1.5 `56.7708` / `69.1406` / `82.1615` / `89.0625`.
 - The job exited with code 1 only after official scoring, when the no-watermark diagnostic control hit an evaluator allowlist for unknown methods. The evaluator now treats `no_watermark` as an explicit diagnostic control decoded by the same public extraction rule, while preserving the artifact-field requirement for truly unknown future methods.
 - The next submitted job is evaluation-only: it rechecks artifact message lengths, rewrites `scores.json`, writes `control_scores.json`, and validates against the reference file.
+- Job `25535d11-578` completed that evaluation-only verification with exit code 0.
+- Final verified artifacts and scores after the continuation audit:
+  - `scripts/run.sh` checked every scored artifact for the expected 8-, 16-, or 32-bit message length.
+  - `scoring/scores.json` contains MPAC-1.0, MPAC-1.5, and BiMark for the full active clean-extraction grid.
+  - `scoring/control_scores.json` contains the unwatermarked diagnostic control, with extraction rates near chance: 8-bit `38.5417` / `50.5208` / `47.9167` / `42.1875`, 16-bit `43.7500` / `42.9688` / `44.2708` / `50.5208`, and 32-bit `32.4219` / `38.8021` / `41.6667` / `43.7500` at 50/100/200/300 tokens.
+  - `python validate.py --compare` passed. The remaining validator warning is a static false positive: the evaluator recomputes the public detector from method output artifacts and does not import `method/`.
+- This restores `core_claim_plus` for the corrected package. The active table shows BiMark above MPAC-1.5 on clean extraction for every 16-bit and 32-bit setting and nearly saturated for 8-bit settings, while the no-watermark control stays near chance.
 
 ## Remaining
 
@@ -101,8 +108,8 @@
 
 - The paper used Llama3-8B for generation and Gemma-9B as an oracle perplexity model. Those exact models are not present locally and may be gated/heavy, so this reproduction uses a cached open Qwen2.5-1.5B-Instruct model and generated-token self-perplexity for the quality constraint.
 - Only the clean extraction benchmark is currently active in `scores.json`; damaged-text robustness and downstream task quality remain documented as future extensions rather than active scoring targets.
-- Previous active scores were generated before the MPAC no-skip baseline fix and should be treated as superseded once the corrected rerun completes.
-- The current rerun is split across jobs because the scheduler killed the full-grid job at its 1-hour limit. This is an infrastructure/runtime issue, not a method failure.
+- Earlier active scores generated before the MPAC no-skip baseline fix are superseded by the verified `25535d11-578` outputs.
+- The corrected full-grid run was split across jobs because the scheduler killed the first full-grid job at its 1-hour limit. The resumed artifacts were verified by message length before scoring.
 
 ## Deviations from Paper
 
