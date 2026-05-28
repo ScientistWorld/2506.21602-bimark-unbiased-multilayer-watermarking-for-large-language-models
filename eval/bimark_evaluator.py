@@ -419,6 +419,55 @@ def method_name_from_params(raw_params: dict[str, Any]) -> str:
     return raw_method
 
 
+def artifact_signature(path: Path) -> tuple[str, int, int] | None:
+    try:
+        params = load_json(path / "generation_params.json")
+        rows = list(iter_jsonl(path / "generation_text.jsonl"))
+        if not rows:
+            return None
+        method_name = method_name_from_params(params)
+        bits = normalize_bits(rows[0].get("bits", params.get("bits")))
+        output_length = int(params.get("max_new_tokens", 100))
+        return method_name, len(bits), output_length
+    except Exception:
+        return None
+
+
+def canonical_preference(path: Path, signature: tuple[str, int, int] | None) -> tuple[int, str]:
+    if signature is None:
+        return (0, path.name)
+    _, bits_len, output_length = signature
+    canonical = f"{bits_len}bit_len{output_length}" in path.name
+    return (1 if canonical else 0, path.name)
+
+
+def discover_inputs() -> list[str]:
+    outputs_dir = Path("outputs")
+    if not outputs_dir.exists():
+        return []
+    selected: dict[tuple[str, int, int], Path] = {}
+    fallback_inputs: list[Path] = []
+    for path in sorted(outputs_dir.iterdir()):
+        if not path.is_dir():
+            continue
+        if not (path / "generation_text.jsonl").exists():
+            continue
+        if not (path / "generation_params.json").exists():
+            continue
+        signature = artifact_signature(path)
+        if signature is None:
+            fallback_inputs.append(path)
+            continue
+        method_name, _, _ = signature
+        if method_name == "no_watermark":
+            continue
+        current = selected.get(signature)
+        if current is None or canonical_preference(path, signature) > canonical_preference(current, signature):
+            selected[signature] = path
+    inputs = sorted(selected.values(), key=lambda item: str(item)) + fallback_inputs
+    return [str(path) for path in inputs]
+
+
 def known_decoder(method_name: str):
     if method_name.startswith("mpac"):
         return decode_mpac
@@ -596,8 +645,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Evaluate BiMark JSONL artifacts")
     parser.add_argument(
         "input",
-        nargs="+",
-        help="Directory with generation_text.jsonl, or a generation JSONL file",
+        nargs="*",
+        help="Directory with generation_text.jsonl, or a generation JSONL file; defaults to outputs/* artifacts",
     )
     parser.add_argument("--params", help="Optional generation_params.json path")
     parser.add_argument(
@@ -617,6 +666,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
+    if not args.input:
+        args.input = discover_inputs()
+    if not args.input:
+        raise FileNotFoundError("no generation artifacts found; pass input paths or create outputs/* artifacts")
     scores = evaluate(args)
 
     output_path = Path(args.output).resolve()

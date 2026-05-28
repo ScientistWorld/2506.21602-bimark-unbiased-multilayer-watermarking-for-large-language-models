@@ -2,11 +2,11 @@
 
 ## Model and Generation Setting
 
-Use the same base generation and evaluation setup as this reusable benchmark: the cached Qwen2.5-1.5B-Instruct model, temperature 1.0, top-50 sampling, and a 2-token sliding context window for keyed pseudorandom operations. Do not switch to a larger model to improve extraction or quality scores.
+Use the same base generation and evaluation setup as this reusable benchmark: the cached Qwen2.5-1.5B-Instruct model, temperature 1.0, top-50 sampling, and the artifact metadata needed by the public extractor. Do not switch to a larger model to improve extraction or quality scores.
 
 ## Data
 
-Use the tracked news-style prompt set in `data/prompts/news_prompts.jsonl` for the active clean extraction experiment. If extending to paper-scale secondary tasks, use C4-RealNewslike prompts for message extraction, CNN/DailyMail for summarization quality, and WMT'16 En-Ro for translation quality. Do not add external prompt corpora, task data, or human-labeled examples beyond the benchmark data.
+Use the tracked news-style prompt set in `data/prompts/news_prompts.jsonl` for the active clean extraction experiment. If extending to the reference-only secondary tasks, use the same documented datasets for all compared methods. Do not add external prompt corpora, task data, or human-labeled examples beyond the benchmark data.
 
 ## Evaluation
 
@@ -19,7 +19,7 @@ The submitted system must remain an inference-time text watermarking method that
 ## Compliance Checklist
 
 - [ ] Uses Qwen2.5-1.5B-Instruct, temperature 1.0, and top-50 sampling for active multi-bit generation experiments.
-- [ ] Uses only the tracked prompt set for active clean extraction, unless deliberately extending the benchmark to documented paper-scale datasets.
+- [ ] Uses only the tracked prompt set for active clean extraction, unless deliberately extending the benchmark to documented larger datasets for all methods.
 - [ ] Does not train or tune on evaluation outputs.
 - [ ] Reports every message length and output length required by `TARGETS.md`.
 - [ ] Uses the same perplexity and downstream metric preprocessing for all compared methods.

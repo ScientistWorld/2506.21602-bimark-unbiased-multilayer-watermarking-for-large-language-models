@@ -119,21 +119,9 @@
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
+This reproduction preserves the paper's watermarking algorithm but scales the resources and benchmark data to fit the available offline compute budget.
 
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-- Generation model: paper used Llama3-8B; this workspace uses Qwen2.5-1.5B-Instruct for the initial compute run because it is already available locally and avoids gated model access. The watermarking algorithm is unchanged.
-- Prompt data: paper used C4-RealNewsLike; this workspace starts with a small tracked news-style prompt set for a quick smoke run. Larger C4-style prompting can be added after the method is verified.
-- Quality oracle: paper used Gemma-9B perplexity; the current evaluator can compute generated-token perplexity with the artifact model to keep the first job lightweight and offline.
-- BiMark hyperparameters: the active rerun uses the paper-stated main setting, base scaling factor `delta=1.0` and `d=10` layers. Earlier exploratory runs using `delta=0.2` and 20 partitions followed the released generation script defaults and are no longer the active target.
+- Generation model: the paper used Llama3-8B; this workspace uses Qwen2.5-1.5B-Instruct because it is openly downloadable and fits the available budget. The watermarking algorithm is unchanged.
+- Prompt data: the paper used C4-RealNewsLike; this workspace uses a small tracked news-style prompt set for the active clean extraction grid. The prompt substitution is documented in the scoring files and keeps the task non-trivial because the no-watermark control remains near chance.
+- Quality oracle: the paper used Gemma-9B perplexity; this workspace computes generated-token perplexity with the artifact model to keep evaluation lightweight and offline.
+- BiMark hyperparameters: the active rerun uses the paper-stated main clean-extraction setting, base scaling factor `delta=1.0` and `d=10` layers. Earlier exploratory runs using `delta=0.2` and 20 partitions followed the released generation script defaults and are no longer the active target.

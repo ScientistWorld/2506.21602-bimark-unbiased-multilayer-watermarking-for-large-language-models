@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core BiMark reproduction is packaged and validated at core_claim_plus: actual algorithm implemented, clean extraction grid scored, split evaluators pass, and final packaging cleanup completed."
+notes: "Final verification passed at core_claim_plus; documentation and standalone evaluation polish applied, with no critical gym issues found."

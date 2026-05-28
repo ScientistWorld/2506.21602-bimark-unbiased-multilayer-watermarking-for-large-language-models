@@ -41,3 +41,8 @@
 - Completed final packaging audit after subagent review.
 - Made `scripts/run.sh` self-contained for a fresh compact reproduction if ignored output artifacts are absent.
 - Expanded `scoring/scores.json` with anti-abstention metrics already used by the train/test evaluators, removed tracked scheduler job logs, marked official upstream scripts as archival, and revalidated the workspace.
+
+### [2026-05-28 21:35] - core_claim_plus
+- Completed final verification of folder structure, scoring, train/test split, download portability, and method-agnostic documentation.
+- Fixed documentation clarity around deviations and tightened the standalone evaluator interface.
+- Kept the milestone at `core_claim_plus`; no critical issues were found.
