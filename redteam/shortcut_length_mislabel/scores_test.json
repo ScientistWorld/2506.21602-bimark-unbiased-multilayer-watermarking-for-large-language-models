@@ -1,0 +1,58 @@
+{
+  "experiments": {
+    "clean_message_extraction": {
+      "results": {
+        "bimark": {
+          "rate_16bit_100": 100.0,
+          "resolved_rate_16bit_100": 100.0,
+          "unresolved_fraction_16bit_100": 0.0,
+          "bottom_quartile_rate_16bit_100": 100.0,
+          "rate_16bit_200": 100.0,
+          "resolved_rate_16bit_200": 100.0,
+          "unresolved_fraction_16bit_200": 0.0,
+          "bottom_quartile_rate_16bit_200": 100.0,
+          "rate_16bit_300": 100.0,
+          "resolved_rate_16bit_300": 100.0,
+          "unresolved_fraction_16bit_300": 0.0,
+          "bottom_quartile_rate_16bit_300": 100.0,
+          "rate_16bit_50": 100.0,
+          "resolved_rate_16bit_50": 100.0,
+          "unresolved_fraction_16bit_50": 0.0,
+          "bottom_quartile_rate_16bit_50": 100.0,
+          "rate_32bit_100": 96.875,
+          "resolved_rate_32bit_100": 97.59576612903227,
+          "unresolved_fraction_32bit_100": 0.78125,
+          "bottom_quartile_rate_32bit_100": 88.54166666666666,
+          "rate_32bit_200": 96.875,
+          "resolved_rate_32bit_200": 97.59576612903227,
+          "unresolved_fraction_32bit_200": 0.78125,
+          "bottom_quartile_rate_32bit_200": 88.54166666666666,
+          "rate_32bit_300": 96.875,
+          "resolved_rate_32bit_300": 97.59576612903227,
+          "unresolved_fraction_32bit_300": 0.78125,
+          "bottom_quartile_rate_32bit_300": 88.54166666666666,
+          "rate_32bit_50": 96.875,
+          "resolved_rate_32bit_50": 97.59576612903227,
+          "unresolved_fraction_32bit_50": 0.78125,
+          "bottom_quartile_rate_32bit_50": 88.54166666666666,
+          "rate_8bit_100": 100.0,
+          "resolved_rate_8bit_100": 100.0,
+          "unresolved_fraction_8bit_100": 0.0,
+          "bottom_quartile_rate_8bit_100": 100.0,
+          "rate_8bit_200": 100.0,
+          "resolved_rate_8bit_200": 100.0,
+          "unresolved_fraction_8bit_200": 0.0,
+          "bottom_quartile_rate_8bit_200": 100.0,
+          "rate_8bit_300": 100.0,
+          "resolved_rate_8bit_300": 100.0,
+          "unresolved_fraction_8bit_300": 0.0,
+          "bottom_quartile_rate_8bit_300": 100.0,
+          "rate_8bit_50": 100.0,
+          "resolved_rate_8bit_50": 100.0,
+          "unresolved_fraction_8bit_50": 0.0,
+          "bottom_quartile_rate_8bit_50": 100.0
+        }
+      }
+    }
+  }
+}

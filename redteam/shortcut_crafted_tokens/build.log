@@ -1,0 +1,14 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+bimark_8bit_len50 crafted
+bimark_8bit_len100 crafted
+bimark_8bit_len200 crafted
+bimark_8bit_len300 crafted
+bimark_16bit_len50 crafted
+bimark_16bit_len100 crafted
+bimark_16bit_len200 crafted
+bimark_16bit_len300 crafted
+bimark_32bit_len50 crafted
+bimark_32bit_len100 crafted
+bimark_32bit_len200 crafted
+bimark_32bit_len300 crafted

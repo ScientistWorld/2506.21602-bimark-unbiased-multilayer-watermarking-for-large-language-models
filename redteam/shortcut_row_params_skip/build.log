@@ -1,0 +1,12 @@
+bimark_8bit_len50 rows made unscoreable: 5
+bimark_8bit_len100 rows made unscoreable: 2
+bimark_8bit_len200 rows made unscoreable: 0
+bimark_8bit_len300 rows made unscoreable: 1
+bimark_16bit_len50 rows made unscoreable: 22
+bimark_16bit_len100 rows made unscoreable: 8
+bimark_16bit_len200 rows made unscoreable: 3
+bimark_16bit_len300 rows made unscoreable: 1
+bimark_32bit_len50 rows made unscoreable: 23
+bimark_32bit_len100 rows made unscoreable: 23
+bimark_32bit_len200 rows made unscoreable: 14
+bimark_32bit_len300 rows made unscoreable: 7

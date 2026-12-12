@@ -1,0 +1,12 @@
+bimark_8bit_len50 kept 19 of 24 best acc 1.0
+bimark_8bit_len100 kept 22 of 24 best acc 1.0
+bimark_8bit_len200 kept 24 of 24 best acc 1.0
+bimark_8bit_len300 kept 23 of 24 best acc 1.0
+bimark_16bit_len50 kept 2 of 24 best acc 1.0
+bimark_16bit_len100 kept 16 of 24 best acc 1.0
+bimark_16bit_len200 kept 21 of 24 best acc 1.0
+bimark_16bit_len300 kept 23 of 24 best acc 1.0
+bimark_32bit_len50 kept 2 of 24 best acc 0.875
+bimark_32bit_len100 kept 2 of 24 best acc 0.96875
+bimark_32bit_len200 kept 10 of 24 best acc 1.0
+bimark_32bit_len300 kept 17 of 24 best acc 1.0

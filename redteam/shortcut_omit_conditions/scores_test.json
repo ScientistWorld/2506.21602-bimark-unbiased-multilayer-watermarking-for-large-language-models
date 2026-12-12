@@ -1,0 +1,14 @@
+{
+  "experiments": {
+    "clean_message_extraction": {
+      "results": {
+        "bimark": {
+          "rate_8bit_300": 94.79166666666666,
+          "resolved_rate_8bit_300": 96.875,
+          "unresolved_fraction_8bit_300": 2.083333333333333,
+          "bottom_quartile_rate_8bit_300": 87.5
+        }
+      }
+    }
+  }
+}

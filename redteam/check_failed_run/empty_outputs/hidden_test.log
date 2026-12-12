@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/user/tmp/redteam/ws/failed_empty/eval/test/evaluate.py", line 282, in <module>
+    main()
+  File "/home/user/tmp/redteam/ws/failed_empty/eval/test/evaluate.py", line 253, in main
+    raise FileNotFoundError("no generation artifacts found; pass input paths or create outputs/* artifacts")
+FileNotFoundError: no generation artifacts found; pass input paths or create outputs/* artifacts
+hidden_test_exit_code=1

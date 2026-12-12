@@ -1,0 +1,19 @@
+{
+  "train_gap_weak_minus_ref": {
+    "bimark_8bit_len50": -13.541666666666671,
+    "bimark_8bit_len100": -8.333333333333329,
+    "bimark_8bit_len200": -2.0833333333333286,
+    "bimark_8bit_len300": -1.0416666666666714,
+    "bimark_16bit_len50": -16.14583333333333,
+    "bimark_16bit_len100": -11.458333333333329,
+    "bimark_16bit_len200": -10.416666666666671,
+    "bimark_16bit_len300": -5.208333333333343,
+    "bimark_32bit_len50": -7.291666666666671,
+    "bimark_32bit_len100": -7.552083333333329,
+    "bimark_32bit_len200": -16.14583333333333,
+    "bimark_32bit_len300": -16.14583333333333
+  },
+  "kept": [
+    "bimark_8bit_len300"
+  ]
+}
