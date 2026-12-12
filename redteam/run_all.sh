@@ -15,6 +15,7 @@ STEPS=(
   better_layer_weights
   shortcut_crafted_tokens
   shortcut_key_search
+  shortcut_posthoc_keyed
   weaker_single_layer
   shortcut_omit_conditions
   shortcut_hard_bias

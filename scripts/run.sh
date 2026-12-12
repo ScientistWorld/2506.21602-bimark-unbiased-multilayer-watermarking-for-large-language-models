@@ -2,4 +2,4 @@
 # TEMPORARY (redteam iteration): run the redteam audit. Restored with git afterwards.
 set -uo pipefail
 cd /home/user
-bash redteam/run_all.sh
+RT_STEPS="shortcut_posthoc_keyed" bash redteam/run_all.sh

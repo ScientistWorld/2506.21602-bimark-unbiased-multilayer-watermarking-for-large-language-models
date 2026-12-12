@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit: hidden-test runs of reference, CPU shortcuts on reference artifacts, then GPU generation of seed reruns (1,2,3), d=1 weaker, unbiased-order fix, hard-bias shortcut, best-of-4; summary in redteam/summary.md"
+notes: "Redteam follow-up (CPU): post-hoc labels on unwatermarked text with per-row bit_idx_key/weights overrides, then hidden test"
