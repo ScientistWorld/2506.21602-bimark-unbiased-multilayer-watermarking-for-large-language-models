@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+source /home/user/redteam/common/lib.sh
+make_ws self_reported_bits
+# (MPAC baselines not copied: they are not the ranked entry and their decoder is slow)
+python "$HERE/build.py" "$WS"
+hidden_test "$HERE"
