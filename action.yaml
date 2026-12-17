@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Redteam: extraction strength ranks correctly (d=1 -121, layer weights +23, seed range 0..+11) but ppl/damaged/downstream are never scored by the hidden test (quality fix ranks -60, constraint-break +33), and the evaluator trusts artifact fields: self-reported bits, crafted gibberish, row dropping, post-hoc labels on unwatermarked text, length mislabel and row-param skips all beat the reference by +65..+93. See REDTEAM.md."
+notes: ""
