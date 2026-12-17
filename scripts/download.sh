@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 3 GB
-# Estimated disk usage after extraction: 3 GB
+# Estimated total download size: 3.1 GB (model 3.1 GB + C4 shard 15 MB)
+# Estimated disk usage after extraction: 3.1 GB
 #
 # This script writes to workspace-local paths so a fresh clone can be
 # prepared without any machine-specific cache assumptions.
@@ -50,4 +50,18 @@ else
         -o "$MODEL_DIR/$file"
     fi
   done
+fi
+
+# C4 RealNewsLike validation shard: source of the public train prompts
+# (data/build_train_prompts.py) and of the hidden test prompts
+# (eval/test/build_prompts.py).  Both prompt files are tracked in git; the
+# shard is only needed to rebuild them.
+C4_DIR="data/downloads/c4"
+C4_FILE="$C4_DIR/c4-realnewslike-validation.00000-of-00001.json.gz"
+mkdir -p "$C4_DIR"
+if [ ! -s "$C4_FILE" ]; then
+  curl -L --fail --retry 5 \
+    "https://huggingface.co/datasets/allenai/c4/resolve/main/realnewslike/c4-validation.00000-of-00001.json.gz" \
+    -o "$C4_FILE.partial"
+  mv "$C4_FILE.partial" "$C4_FILE"
 fi

@@ -1,30 +1,10 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method (BiMark, method/bimark/plugin.py).
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
-set -e
-
-cd /home/user
-
-OUT_DIR="${1:-outputs/bimark}"
-MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
-NUM_PROMPTS="${NUM_PROMPTS:-8}"
-MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-100}"
-MESSAGE="${MESSAGE:-01011010}"
-
-rm -rf "$OUT_DIR"
-python method/run_generation.py \
-  --method bimark \
-  --model "$MODEL_PATH" \
-  --output-dir "$OUT_DIR" \
-  --num-prompts "$NUM_PROMPTS" \
-  --max-new-tokens "$MAX_NEW_TOKENS" \
-  --message "$MESSAGE" \
-  --delta "${BIMARK_DELTA:-1.0}" \
-  --partition-seeds "${BIMARK_PARTITION_SEEDS:-0,1,2,3,4,5,6,7,8,9}" \
-  --top-k 50 \
-  --temperature 1.0
+# The method is a watermark plugin: the evaluator owns the language model and
+# calls the plugin to reweight each next-token distribution and, later, to
+# decode bits from text.  This runs it through the public train protocol.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p outputs
+bash scripts/evaluate.sh --only bimark --output outputs/bimark_train_scores.json "$@"

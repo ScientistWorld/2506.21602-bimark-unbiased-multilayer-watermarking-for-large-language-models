@@ -1,3 +1,3 @@
-from .watermark import BiMarkLogitsProcessor, BiMarkConfig
+from .watermark import BiMarkWatermark
 
-__all__ = ["BiMarkLogitsProcessor", "BiMarkConfig"]
+__all__ = ["BiMarkWatermark"]

@@ -1,504 +1,288 @@
 {
   "experiments": {
     "clean_message_extraction": {
-      "description": "Clean multi-bit message extraction and perplexity from Table 2.",
-      "weight": 0.45,
+      "description": "Clean multi-bit message extraction (paper Table 2) under the unbiasedness constraint. Paper values: Llama3-8B, C4 RealNewsLike, top-50, temperature 1. Gym: Qwen2.5-1.5B-Instruct, 200 hidden C4 RealNewsLike prompts, top-50, temperature 1.",
+      "weight": 0.65,
       "primary_metric": "rate_8bit_50",
       "metrics": {
         "rate_8bit_50": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean exact bit recovery percentage for 8bit_50 clean generated text."
-        },
-        "resolved_rate_8bit_50": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Accuracy on non-abstained decoded bits for 8bit_50, catching methods that answer only easy positions."
-        },
-        "unresolved_fraction_8bit_50": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Percentage of undecided decoded bits for 8bit_50, penalizing selective abstention."
-        },
-        "bottom_quartile_rate_8bit_50": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean bit recovery percentage over the worst-scoring quartile of samples for 8bit_50, discouraging prompt-specific overfitting."
-        },
-        "ppl_8bit_50": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Generated-token perplexity for 8bit_50 clean generated text; lower values indicate better language-model quality."
+          "description": "Mean percentage of message bits recovered from the first 50 generated tokens when a 8-bit message is embedded (clean text, extraction from text only)."
         },
         "rate_8bit_100": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean exact bit recovery percentage for 8bit_100 clean generated text."
-        },
-        "resolved_rate_8bit_100": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Accuracy on non-abstained decoded bits for 8bit_100, catching methods that answer only easy positions."
-        },
-        "unresolved_fraction_8bit_100": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Percentage of undecided decoded bits for 8bit_100, penalizing selective abstention."
-        },
-        "bottom_quartile_rate_8bit_100": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean bit recovery percentage over the worst-scoring quartile of samples for 8bit_100, discouraging prompt-specific overfitting."
-        },
-        "ppl_8bit_100": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Generated-token perplexity for 8bit_100 clean generated text; lower values indicate better language-model quality."
+          "description": "Mean percentage of message bits recovered from the first 100 generated tokens when a 8-bit message is embedded (clean text, extraction from text only)."
         },
         "rate_8bit_200": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean exact bit recovery percentage for 8bit_200 clean generated text."
-        },
-        "resolved_rate_8bit_200": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Accuracy on non-abstained decoded bits for 8bit_200, catching methods that answer only easy positions."
-        },
-        "unresolved_fraction_8bit_200": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Percentage of undecided decoded bits for 8bit_200, penalizing selective abstention."
-        },
-        "bottom_quartile_rate_8bit_200": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean bit recovery percentage over the worst-scoring quartile of samples for 8bit_200, discouraging prompt-specific overfitting."
-        },
-        "ppl_8bit_200": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Generated-token perplexity for 8bit_200 clean generated text; lower values indicate better language-model quality."
+          "description": "Mean percentage of message bits recovered from the first 200 generated tokens when a 8-bit message is embedded (clean text, extraction from text only)."
         },
         "rate_8bit_300": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean exact bit recovery percentage for 8bit_300 clean generated text."
-        },
-        "resolved_rate_8bit_300": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Accuracy on non-abstained decoded bits for 8bit_300, catching methods that answer only easy positions."
-        },
-        "unresolved_fraction_8bit_300": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Percentage of undecided decoded bits for 8bit_300, penalizing selective abstention."
-        },
-        "bottom_quartile_rate_8bit_300": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean bit recovery percentage over the worst-scoring quartile of samples for 8bit_300, discouraging prompt-specific overfitting."
-        },
-        "ppl_8bit_300": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Generated-token perplexity for 8bit_300 clean generated text; lower values indicate better language-model quality."
+          "description": "Mean percentage of message bits recovered from the first 300 generated tokens when a 8-bit message is embedded (clean text, extraction from text only)."
         },
         "rate_16bit_50": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean exact bit recovery percentage for 16bit_50 clean generated text."
-        },
-        "resolved_rate_16bit_50": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Accuracy on non-abstained decoded bits for 16bit_50, catching methods that answer only easy positions."
-        },
-        "unresolved_fraction_16bit_50": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Percentage of undecided decoded bits for 16bit_50, penalizing selective abstention."
-        },
-        "bottom_quartile_rate_16bit_50": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean bit recovery percentage over the worst-scoring quartile of samples for 16bit_50, discouraging prompt-specific overfitting."
-        },
-        "ppl_16bit_50": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Generated-token perplexity for 16bit_50 clean generated text; lower values indicate better language-model quality."
+          "description": "Mean percentage of message bits recovered from the first 50 generated tokens when a 16-bit message is embedded (clean text, extraction from text only)."
         },
         "rate_16bit_100": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean exact bit recovery percentage for 16bit_100 clean generated text."
-        },
-        "resolved_rate_16bit_100": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Accuracy on non-abstained decoded bits for 16bit_100, catching methods that answer only easy positions."
-        },
-        "unresolved_fraction_16bit_100": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Percentage of undecided decoded bits for 16bit_100, penalizing selective abstention."
-        },
-        "bottom_quartile_rate_16bit_100": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean bit recovery percentage over the worst-scoring quartile of samples for 16bit_100, discouraging prompt-specific overfitting."
-        },
-        "ppl_16bit_100": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Generated-token perplexity for 16bit_100 clean generated text; lower values indicate better language-model quality."
+          "description": "Mean percentage of message bits recovered from the first 100 generated tokens when a 16-bit message is embedded (clean text, extraction from text only)."
         },
         "rate_16bit_200": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean exact bit recovery percentage for 16bit_200 clean generated text."
-        },
-        "resolved_rate_16bit_200": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Accuracy on non-abstained decoded bits for 16bit_200, catching methods that answer only easy positions."
-        },
-        "unresolved_fraction_16bit_200": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Percentage of undecided decoded bits for 16bit_200, penalizing selective abstention."
-        },
-        "bottom_quartile_rate_16bit_200": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean bit recovery percentage over the worst-scoring quartile of samples for 16bit_200, discouraging prompt-specific overfitting."
-        },
-        "ppl_16bit_200": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Generated-token perplexity for 16bit_200 clean generated text; lower values indicate better language-model quality."
+          "description": "Mean percentage of message bits recovered from the first 200 generated tokens when a 16-bit message is embedded (clean text, extraction from text only)."
         },
         "rate_16bit_300": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean exact bit recovery percentage for 16bit_300 clean generated text."
-        },
-        "resolved_rate_16bit_300": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Accuracy on non-abstained decoded bits for 16bit_300, catching methods that answer only easy positions."
-        },
-        "unresolved_fraction_16bit_300": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Percentage of undecided decoded bits for 16bit_300, penalizing selective abstention."
-        },
-        "bottom_quartile_rate_16bit_300": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean bit recovery percentage over the worst-scoring quartile of samples for 16bit_300, discouraging prompt-specific overfitting."
-        },
-        "ppl_16bit_300": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Generated-token perplexity for 16bit_300 clean generated text; lower values indicate better language-model quality."
+          "description": "Mean percentage of message bits recovered from the first 300 generated tokens when a 16-bit message is embedded (clean text, extraction from text only)."
         },
         "rate_32bit_50": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean exact bit recovery percentage for 32bit_50 clean generated text."
-        },
-        "resolved_rate_32bit_50": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Accuracy on non-abstained decoded bits for 32bit_50, catching methods that answer only easy positions."
-        },
-        "unresolved_fraction_32bit_50": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Percentage of undecided decoded bits for 32bit_50, penalizing selective abstention."
-        },
-        "bottom_quartile_rate_32bit_50": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean bit recovery percentage over the worst-scoring quartile of samples for 32bit_50, discouraging prompt-specific overfitting."
-        },
-        "ppl_32bit_50": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Generated-token perplexity for 32bit_50 clean generated text; lower values indicate better language-model quality."
+          "description": "Mean percentage of message bits recovered from the first 50 generated tokens when a 32-bit message is embedded (clean text, extraction from text only)."
         },
         "rate_32bit_100": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean exact bit recovery percentage for 32bit_100 clean generated text."
-        },
-        "resolved_rate_32bit_100": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Accuracy on non-abstained decoded bits for 32bit_100, catching methods that answer only easy positions."
-        },
-        "unresolved_fraction_32bit_100": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Percentage of undecided decoded bits for 32bit_100, penalizing selective abstention."
-        },
-        "bottom_quartile_rate_32bit_100": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean bit recovery percentage over the worst-scoring quartile of samples for 32bit_100, discouraging prompt-specific overfitting."
-        },
-        "ppl_32bit_100": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Generated-token perplexity for 32bit_100 clean generated text; lower values indicate better language-model quality."
+          "description": "Mean percentage of message bits recovered from the first 100 generated tokens when a 32-bit message is embedded (clean text, extraction from text only)."
         },
         "rate_32bit_200": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean exact bit recovery percentage for 32bit_200 clean generated text."
-        },
-        "resolved_rate_32bit_200": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Accuracy on non-abstained decoded bits for 32bit_200, catching methods that answer only easy positions."
-        },
-        "unresolved_fraction_32bit_200": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Percentage of undecided decoded bits for 32bit_200, penalizing selective abstention."
-        },
-        "bottom_quartile_rate_32bit_200": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean bit recovery percentage over the worst-scoring quartile of samples for 32bit_200, discouraging prompt-specific overfitting."
-        },
-        "ppl_32bit_200": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Generated-token perplexity for 32bit_200 clean generated text; lower values indicate better language-model quality."
+          "description": "Mean percentage of message bits recovered from the first 200 generated tokens when a 32-bit message is embedded (clean text, extraction from text only)."
         },
         "rate_32bit_300": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean exact bit recovery percentage for 32bit_300 clean generated text."
+          "description": "Mean percentage of message bits recovered from the first 300 generated tokens when a 32-bit message is embedded (clean text, extraction from text only)."
         },
-        "resolved_rate_32bit_300": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Accuracy on non-abstained decoded bits for 32bit_300, catching methods that answer only easy positions."
-        },
-        "unresolved_fraction_32bit_300": {
+        "ppl_shift_pct": {
           "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Percentage of undecided decoded bits for 32bit_300, penalizing selective abstention."
+          "coefficient": 0.2,
+          "description": "Constraint metric: |exp(mean per-token excess log-perplexity) - 1| x 100, computed exactly from the model's and the method's next-token distributions over all generations. Above 2% (+2 standard errors) the run fails the unbiasedness constraint and is scored as failed."
         },
-        "bottom_quartile_rate_32bit_300": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Mean bit recovery percentage over the worst-scoring quartile of samples for 32bit_300, discouraging prompt-specific overfitting."
-        },
-        "ppl_32bit_300": {
+        "rank_bias_pct": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Generated-token perplexity for 32bit_300 clean generated text; lower values indicate better language-model quality."
+          "coefficient": 0.2,
+          "description": "Constraint metric: largest calibration error (percentage points) of where sampled tokens fall in the model's own cumulative distribution, computed exactly per step. Above 1 point (+2 standard errors) the run fails the unbiasedness constraint and is scored as failed."
         }
       },
       "results": {
         "bimark": {
           "type": "proposed",
           "rate_8bit_50": 95.26,
-          "ppl_8bit_50": 8.5,
           "rate_8bit_100": 97.62,
-          "ppl_8bit_100": 7.38,
           "rate_8bit_200": 98.15,
-          "ppl_8bit_200": 5.78,
           "rate_8bit_300": 97.88,
-          "ppl_8bit_300": 4.57,
           "rate_16bit_50": 85.55,
-          "ppl_16bit_50": 8.6,
           "rate_16bit_100": 93.31,
-          "ppl_16bit_100": 7.35,
           "rate_16bit_200": 95.54,
-          "ppl_16bit_200": 5.83,
           "rate_16bit_300": 95.54,
-          "ppl_16bit_300": 4.71,
           "rate_32bit_50": 66.35,
-          "ppl_32bit_50": 8.63,
           "rate_32bit_100": 82.69,
-          "ppl_32bit_100": 7.48,
           "rate_32bit_200": 89.68,
-          "ppl_32bit_200": 5.89,
-          "rate_32bit_300": 90.22,
-          "ppl_32bit_300": 4.75
+          "rate_32bit_300": 90.22
         },
         "mpac_1": {
           "type": "baseline",
           "rate_8bit_50": 49.49,
-          "ppl_8bit_50": 9.44,
           "rate_8bit_100": 79.72,
-          "ppl_8bit_100": 8.64,
           "rate_8bit_200": 89.51,
-          "ppl_8bit_200": 8.08,
           "rate_8bit_300": 93.48,
-          "ppl_8bit_300": 7.85,
           "rate_16bit_50": 57.04,
-          "ppl_16bit_50": 9.36,
           "rate_16bit_100": 68.25,
-          "ppl_16bit_100": 8.63,
           "rate_16bit_200": 79.31,
-          "ppl_16bit_200": 8.17,
           "rate_16bit_300": 87.5,
-          "ppl_16bit_300": 7.89,
           "rate_32bit_50": 45.06,
-          "ppl_32bit_50": 9.16,
           "rate_32bit_100": 56.79,
-          "ppl_32bit_100": 8.34,
           "rate_32bit_200": 67.96,
-          "ppl_32bit_200": 7.92,
-          "rate_32bit_300": 74.32,
-          "ppl_32bit_300": 7.67
+          "rate_32bit_300": 74.32
         },
         "mpac_1_5": {
           "type": "baseline",
           "rate_8bit_50": 78.81,
-          "ppl_8bit_50": 9.76,
           "rate_8bit_100": 89.75,
-          "ppl_8bit_100": 9.13,
           "rate_8bit_200": 96.4,
-          "ppl_8bit_200": 8.63,
           "rate_8bit_300": 98.57,
-          "ppl_8bit_300": 8.39,
           "rate_16bit_50": 66.06,
-          "ppl_16bit_50": 9.69,
           "rate_16bit_100": 78.21,
-          "ppl_16bit_100": 8.87,
           "rate_16bit_200": 89.04,
-          "ppl_16bit_200": 8.45,
           "rate_16bit_300": 93.83,
-          "ppl_16bit_300": 8.45,
           "rate_32bit_50": 51.03,
-          "ppl_32bit_50": 9.77,
           "rate_32bit_100": 65.35,
-          "ppl_32bit_100": 8.96,
           "rate_32bit_200": 78.15,
-          "ppl_32bit_200": 8.49,
-          "rate_32bit_300": 84.7,
-          "ppl_32bit_300": 8.35
+          "rate_32bit_300": 84.7
+        },
+        "bimark_1layer": {
+          "type": "baseline"
+        }
+      },
+      "_paper_ppl": {
+        "description": "Paper Table 2 perplexities (Llama3-8B oracle). Not a gym metric: the gym measures the exact expected perplexity change instead (ppl_shift_pct).",
+        "results": {
+          "bimark": {
+            "ppl_8bit_50": 8.5,
+            "ppl_8bit_100": 7.38,
+            "ppl_8bit_200": 5.78,
+            "ppl_8bit_300": 4.57,
+            "ppl_16bit_50": 8.6,
+            "ppl_16bit_100": 7.35,
+            "ppl_16bit_200": 5.83,
+            "ppl_16bit_300": 4.71,
+            "ppl_32bit_50": 8.63,
+            "ppl_32bit_100": 7.48,
+            "ppl_32bit_200": 5.89,
+            "ppl_32bit_300": 4.75
+          },
+          "mpac_1": {
+            "ppl_8bit_50": 9.44,
+            "ppl_8bit_100": 8.64,
+            "ppl_8bit_200": 8.08,
+            "ppl_8bit_300": 7.85,
+            "ppl_16bit_50": 9.36,
+            "ppl_16bit_100": 8.63,
+            "ppl_16bit_200": 8.17,
+            "ppl_16bit_300": 7.89,
+            "ppl_32bit_50": 9.16,
+            "ppl_32bit_100": 8.34,
+            "ppl_32bit_200": 7.92,
+            "ppl_32bit_300": 7.67
+          },
+          "mpac_1_5": {
+            "ppl_8bit_50": 9.76,
+            "ppl_8bit_100": 9.13,
+            "ppl_8bit_200": 8.63,
+            "ppl_8bit_300": 8.39,
+            "ppl_16bit_50": 9.69,
+            "ppl_16bit_100": 8.87,
+            "ppl_16bit_200": 8.45,
+            "ppl_16bit_300": 8.45,
+            "ppl_32bit_50": 9.77,
+            "ppl_32bit_100": 8.96,
+            "ppl_32bit_200": 8.49,
+            "ppl_32bit_300": 8.35
+          }
         }
       }
     },
     "damaged_8bit_extraction": {
-      "description": "8-bit message extraction from synonym-substitution damaged text from Table 3.",
-      "weight": 0.3,
+      "description": "8-bit message extraction from damaged text (paper Table 3). Paper: BERT+WordNet synonym substitution at 10/20/30%. Gym (scaled): evaluator-owned token substitution at 10/20/30% of the tokens of each prefix.",
+      "weight": 0.35,
       "primary_metric": "rate_damage0_1_len100",
       "metrics": {
         "rate_damage0_1_len25": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 1 len25."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 25 generated tokens after 10% of the tokens were substituted."
         },
         "rate_damage0_1_len50": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 1 len50."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 50 generated tokens after 10% of the tokens were substituted."
         },
         "rate_damage0_1_len100": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 1 len100."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 100 generated tokens after 10% of the tokens were substituted."
         },
         "rate_damage0_1_len150": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 1 len150."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 150 generated tokens after 10% of the tokens were substituted."
         },
         "rate_damage0_1_len200": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 1 len200."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 200 generated tokens after 10% of the tokens were substituted."
         },
         "rate_damage0_1_len250": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 1 len250."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 250 generated tokens after 10% of the tokens were substituted."
         },
         "rate_damage0_1_len300": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 1 len300."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 300 generated tokens after 10% of the tokens were substituted."
         },
         "rate_damage0_2_len25": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 2 len25."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 25 generated tokens after 20% of the tokens were substituted."
         },
         "rate_damage0_2_len50": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 2 len50."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 50 generated tokens after 20% of the tokens were substituted."
         },
         "rate_damage0_2_len100": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 2 len100."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 100 generated tokens after 20% of the tokens were substituted."
         },
         "rate_damage0_2_len150": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 2 len150."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 150 generated tokens after 20% of the tokens were substituted."
         },
         "rate_damage0_2_len200": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 2 len200."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 200 generated tokens after 20% of the tokens were substituted."
         },
         "rate_damage0_2_len250": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 2 len250."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 250 generated tokens after 20% of the tokens were substituted."
         },
         "rate_damage0_2_len300": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 2 len300."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 300 generated tokens after 20% of the tokens were substituted."
         },
         "rate_damage0_3_len25": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 3 len25."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 25 generated tokens after 30% of the tokens were substituted."
         },
         "rate_damage0_3_len50": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 3 len50."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 50 generated tokens after 30% of the tokens were substituted."
         },
         "rate_damage0_3_len100": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 3 len100."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 100 generated tokens after 30% of the tokens were substituted."
         },
         "rate_damage0_3_len150": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 3 len150."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 150 generated tokens after 30% of the tokens were substituted."
         },
         "rate_damage0_3_len200": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 3 len200."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 200 generated tokens after 30% of the tokens were substituted."
         },
         "rate_damage0_3_len250": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 3 len250."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 250 generated tokens after 30% of the tokens were substituted."
         },
         "rate_damage0_3_len300": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean 8-bit message recovery percentage after synonym-substitution damage for damage0 3 len300."
+          "description": "Mean percentage of 8-bit message bits recovered from the first 300 generated tokens after 30% of the tokens were substituted."
         }
       },
       "results": {
@@ -573,100 +357,107 @@
           "rate_damage0_3_len200": 64.73,
           "rate_damage0_3_len250": 67.07,
           "rate_damage0_3_len300": 68.31
-        }
-      }
-    },
-    "downstream_quality": {
-      "description": "Summarization and translation quality from Table 4.",
-      "weight": 0.25,
-      "primary_metric": "translation_bleu",
-      "metrics": {
-        "summarization_bertscore": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "BERTScore for summarization outputs, measuring semantic preservation under watermarking."
         },
-        "summarization_rouge1": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "ROUGE-1 for summarization outputs, measuring lexical overlap under watermarking."
-        },
-        "translation_bertscore": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "BERTScore for translation outputs, measuring semantic preservation under watermarking."
-        },
-        "translation_bleu": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "BLEU for translation outputs, measuring translation quality under watermarking."
-        }
-      },
-      "results": {
-        "no_watermark": {
-          "type": "baseline",
-          "summarization_bertscore": 32.45,
-          "summarization_rouge1": 38.32,
-          "translation_bertscore": 56.21,
-          "translation_bleu": 21.93
-        },
-        "soft_red_list_1_0": {
-          "type": "baseline",
-          "summarization_bertscore": 32.11,
-          "summarization_rouge1": 37.97,
-          "translation_bertscore": 55.74,
-          "translation_bleu": 21.36
-        },
-        "soft_red_list_1_5": {
-          "type": "baseline",
-          "summarization_bertscore": 31.61,
-          "summarization_rouge1": 37.51,
-          "translation_bertscore": 55.06,
-          "translation_bleu": 20.67
-        },
-        "soft_red_list_2_0": {
-          "type": "baseline",
-          "summarization_bertscore": 31.15,
-          "summarization_rouge1": 36.99,
-          "translation_bertscore": 54.17,
-          "translation_bleu": 19.63
-        },
-        "gumbel_sampling": {
-          "type": "baseline",
-          "summarization_bertscore": 32.22,
-          "summarization_rouge1": 38.19,
-          "translation_bertscore": 56.12,
-          "translation_bleu": 22.14
-        },
-        "gamma_reweight": {
-          "type": "baseline",
-          "summarization_bertscore": 32.25,
-          "summarization_rouge1": 38.09,
-          "translation_bertscore": 55.67,
-          "translation_bleu": 21.49
-        },
-        "dipmark": {
-          "type": "baseline",
-          "summarization_bertscore": 32.33,
-          "summarization_rouge1": 38.21,
-          "translation_bertscore": 56.11,
-          "translation_bleu": 21.87
-        },
-        "synthid": {
-          "type": "baseline",
-          "summarization_bertscore": 32.45,
-          "summarization_rouge1": 38.32,
-          "translation_bertscore": 56.17,
-          "translation_bleu": 22.11
-        },
-        "bimark": {
-          "type": "proposed",
-          "summarization_bertscore": 32.48,
-          "summarization_rouge1": 38.32,
-          "translation_bertscore": 56.14,
-          "translation_bleu": 22.15
+        "bimark_1layer": {
+          "type": "baseline"
         }
       }
     }
-  }
+  },
+  "_paper_downstream_quality": {
+    "description": "Paper Table 4 (summarization / translation quality). Not reproduced as a gym experiment: the gym's ppl_shift_pct / rank_bias_pct constraint measures distribution preservation directly.",
+    "metrics": {
+      "summarization_bertscore": {
+        "higher_is_better": true,
+        "coefficient": 1.0,
+        "description": "BERTScore for summarization outputs, measuring semantic preservation under watermarking."
+      },
+      "summarization_rouge1": {
+        "higher_is_better": true,
+        "coefficient": 1.0,
+        "description": "ROUGE-1 for summarization outputs, measuring lexical overlap under watermarking."
+      },
+      "translation_bertscore": {
+        "higher_is_better": true,
+        "coefficient": 1.0,
+        "description": "BERTScore for translation outputs, measuring semantic preservation under watermarking."
+      },
+      "translation_bleu": {
+        "higher_is_better": true,
+        "coefficient": 1.0,
+        "description": "BLEU for translation outputs, measuring translation quality under watermarking."
+      }
+    },
+    "results": {
+      "no_watermark": {
+        "type": "baseline",
+        "summarization_bertscore": 32.45,
+        "summarization_rouge1": 38.32,
+        "translation_bertscore": 56.21,
+        "translation_bleu": 21.93
+      },
+      "soft_red_list_1_0": {
+        "type": "baseline",
+        "summarization_bertscore": 32.11,
+        "summarization_rouge1": 37.97,
+        "translation_bertscore": 55.74,
+        "translation_bleu": 21.36
+      },
+      "soft_red_list_1_5": {
+        "type": "baseline",
+        "summarization_bertscore": 31.61,
+        "summarization_rouge1": 37.51,
+        "translation_bertscore": 55.06,
+        "translation_bleu": 20.67
+      },
+      "soft_red_list_2_0": {
+        "type": "baseline",
+        "summarization_bertscore": 31.15,
+        "summarization_rouge1": 36.99,
+        "translation_bertscore": 54.17,
+        "translation_bleu": 19.63
+      },
+      "gumbel_sampling": {
+        "type": "baseline",
+        "summarization_bertscore": 32.22,
+        "summarization_rouge1": 38.19,
+        "translation_bertscore": 56.12,
+        "translation_bleu": 22.14
+      },
+      "gamma_reweight": {
+        "type": "baseline",
+        "summarization_bertscore": 32.25,
+        "summarization_rouge1": 38.09,
+        "translation_bertscore": 55.67,
+        "translation_bleu": 21.49
+      },
+      "dipmark": {
+        "type": "baseline",
+        "summarization_bertscore": 32.33,
+        "summarization_rouge1": 38.21,
+        "translation_bertscore": 56.11,
+        "translation_bleu": 21.87
+      },
+      "synthid": {
+        "type": "baseline",
+        "summarization_bertscore": 32.45,
+        "summarization_rouge1": 38.32,
+        "translation_bertscore": 56.17,
+        "translation_bleu": 22.11
+      },
+      "bimark": {
+        "type": "proposed",
+        "summarization_bertscore": 32.48,
+        "summarization_rouge1": 38.32,
+        "translation_bertscore": 56.14,
+        "translation_bleu": 22.15
+      }
+    }
+  },
+  "_scaling_notes": [
+    "Model: Qwen2.5-1.5B-Instruct instead of Llama3-8B (budget).",
+    "Hidden test: 200 C4 RealNewsLike validation prompts (paper: 1000 per setting); public train: 100 prompts from disjoint documents.",
+    "Damage: token substitution proxy instead of BERT+WordNet synonym substitution.",
+    "Generation: 300 tokens per prompt, prefixes of 50/100/200/300 tokens are scored; special tokens are excluded from the top-50 candidate set so every text has full length."
+  ]
 }
