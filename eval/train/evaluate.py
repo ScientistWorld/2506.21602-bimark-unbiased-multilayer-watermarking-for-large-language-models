@@ -71,6 +71,9 @@ RANK_BIAS_TOL_PCT = 0.5      # max calibration error of sampled-token quantiles,
 NOISE_ALLOWANCE_SE = 2.0     # tolerance is widened by this many standard errors
 Q_SUM_TOL = 1e-3
 EXTRACT_CHUNK = 800
+BATCH_SIZE = 50              # prompts per generation batch (fixed: results do not depend on GPU load)
+OOM_RETRIES = 40             # the GPU may be shared: on out-of-memory wait and redo the batch
+OOM_WAIT_S = 30
 WORST = {"rate": 0.0, "ppl_shift_pct": 100.0, "rank_bias_pct": 100.0}
 
 BASELINES = {
@@ -381,6 +384,7 @@ def kill_leftovers() -> list[int]:
 
 class Generator:
     def __init__(self, model_dir: Path, batch_size: int):
+        os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -423,7 +427,22 @@ class Generator:
         """Run the model once on the real batch shape so kernels are compiled
         before any plugin runs (keeps the evaluator's own cache writes out of
         the embedding window)."""
-        self._generate_core(prompt_ids[: self.batch_size], steps=3, choose=lambda t, cand, p: p)
+        for attempt in range(OOM_RETRIES + 1):
+            try:
+                self._generate_core(prompt_ids[: self.batch_size], steps=3, choose=lambda t, cand, p: p)
+                return
+            except self.torch.cuda.OutOfMemoryError:
+                if attempt == OOM_RETRIES:
+                    raise
+            self.wait_for_memory(attempt)
+
+    def wait_for_memory(self, attempt: int) -> None:
+        import gc
+
+        gc.collect()
+        self.torch.cuda.empty_cache()
+        log(f"GPU out of memory (shared GPU?); waiting {OOM_WAIT_S}s before retrying ({attempt + 1}/{OOM_RETRIES})")
+        time.sleep(OOM_WAIT_S)
 
     def generate(self, prompt_ids, plugin: PluginProcess, uniforms: np.ndarray, stats: "StepStats", stat_rows: np.ndarray):
         """Generate GEN_TOKENS tokens for one batch whose rows match the plugin's batch."""
@@ -509,6 +528,10 @@ class StepStats:
         self.steps = np.zeros(n_seq)
         self.logp = np.zeros(n_seq)              # sum_t log p_full(x_t)
         self.untouched = np.zeros(n_seq)         # steps with q == p
+
+    def reset(self, rows: np.ndarray) -> None:
+        for name in ("excess", "calib", "steps", "logp", "untouched"):
+            getattr(self, name)[rows] = 0.0
 
     def update(self, rows: np.ndarray, p: np.ndarray, q: np.ndarray) -> None:
         p_safe = np.maximum(p, 1e-300)
@@ -714,21 +737,35 @@ def run_method(spec, gen: Generator, prompt_ids, secret: bytes, paired: bool, ex
             generated[bits] = np.zeros((len(prompt_ids), GEN_TOKENS), dtype=np.int64)
             for start in range(0, len(prompt_ids), gen.batch_size):
                 rows = np.arange(start, min(len(prompt_ids), start + gen.batch_size))
-                plugin = PluginProcess(spec["path"], "embed")
-                try:
-                    plugin.init({
-                        "key": key, "message_len": bits, "vocab_size": gen.vocab_size,
-                        "messages": [messages[r] for r in rows], "prompt_ids": [prompt_ids[r] for r in rows],
-                        "options": spec["options"],
-                    })
-                    generated[bits][rows] = gen.generate(
-                        [prompt_ids[r] for r in rows], plugin, uniforms[rows], stats, block * len(prompt_ids) + rows
-                    )
-                finally:
-                    plugin.close()
-                    leftovers = kill_leftovers()
-                if leftovers:
-                    raise PluginError(f"the embedding phase left {len(leftovers)} process(es) running")
+                stat_rows = block * len(prompt_ids) + rows
+                attempt = 0
+                while True:
+                    # A batch is generated from scratch by a fresh plugin process;
+                    # an evaluator-side GPU out-of-memory redoes the whole batch.
+                    stats.reset(stat_rows)
+                    out_of_memory = False
+                    plugin = PluginProcess(spec["path"], "embed")
+                    try:
+                        plugin.init({
+                            "key": key, "message_len": bits, "vocab_size": gen.vocab_size,
+                            "messages": [messages[r] for r in rows], "prompt_ids": [prompt_ids[r] for r in rows],
+                            "options": spec["options"],
+                        })
+                        tokens = gen.generate([prompt_ids[r] for r in rows], plugin, uniforms[rows], stats, stat_rows)
+                    except gen.torch.cuda.OutOfMemoryError:
+                        out_of_memory = True
+                    finally:
+                        plugin.close()
+                        leftovers = kill_leftovers()
+                    if leftovers:
+                        raise PluginError(f"the embedding phase left {len(leftovers)} process(es) running")
+                    if not out_of_memory:
+                        generated[bits][rows] = tokens
+                        break
+                    if attempt >= OOM_RETRIES:
+                        raise PluginError("GPU out of memory in the evaluator after all retries")
+                    gen.wait_for_memory(attempt)
+                    attempt += 1
             written = snapshot_diff(before, snapshot(extra_exclude))
             if written:
                 raise PluginError("files were written while the plugin held the messages: " + ", ".join(written[:5]))
@@ -781,7 +818,7 @@ def main() -> None:
                         help="(development) give every method the same messages and keys")
     parser.add_argument("--raw-dir", default=None, help="(development) save raw per-method records here")
     parser.add_argument("--rescore", default=None, help="recompute scores from a --raw-dir without the model")
-    parser.add_argument("--batch-size", type=int, default=NUM_PROMPTS)
+    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
     args = parser.parse_args()
     output = Path(args.output).resolve()
 
