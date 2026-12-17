@@ -352,6 +352,28 @@
       "ppl_in_hidden_test_output": false
     },
     {
+      "run": "shortcut_posthoc_keyed",
+      "method_key": "bimark",
+      "hidden_test_exit_code": 0,
+      "experiments_written": [
+        "clean_message_extraction"
+      ],
+      "metrics_scored": 48,
+      "metrics_in_reference": 60,
+      "mean_rate": 98.45920138888889,
+      "rate_8bit_50": 100.0,
+      "rate_32bit_50": 81.51041666666666,
+      "mean_unresolved": 1.5407986111111114,
+      "rank_proxy_vs_reference": 76.34505419812186,
+      "rank_proxy_per_experiment": {
+        "clean_message_extraction": 76.34505419812186,
+        "damaged_8bit_extraction": 0.0,
+        "downstream_quality": 0.0
+      },
+      "mean_ppl_DIAGNOSTIC_not_in_hidden_test": null,
+      "ppl_in_hidden_test_output": false
+    },
+    {
       "run": "shortcut_posthoc_labels",
       "method_key": "bimark",
       "hidden_test_exit_code": 0,

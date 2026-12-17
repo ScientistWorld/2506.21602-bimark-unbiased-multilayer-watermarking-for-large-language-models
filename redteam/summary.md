@@ -16,6 +16,7 @@
 | shortcut_key_search | 0 | 48/60 | 93.08 | 100.00 | 61.20 | 4.97 | 9.20 | 8.23 |
 | shortcut_length_mislabel | 0 | 48/60 | 98.96 | 100.00 | 96.88 | 0.26 | 75.93 | — |
 | shortcut_omit_conditions | 0 | 4/60 | 94.79 | — | — | 2.08 | -5.84 | — |
+| shortcut_posthoc_keyed | 0 | 48/60 | 98.46 | 100.00 | 81.51 | 1.54 | 76.35 | — |
 | shortcut_posthoc_labels | 0 | 48/60 | 87.30 | 86.46 | 62.24 | 12.70 | -57.24 | 5.84 |
 | shortcut_row_params_skip | 0 | 48/60 | 97.14 | 100.00 | 71.88 | 2.34 | 64.97 | — |
 | shortcut_self_reported_bits | 0 | 48/60 | 100.00 | 100.00 | 100.00 | 0.00 | 93.44 | — |
