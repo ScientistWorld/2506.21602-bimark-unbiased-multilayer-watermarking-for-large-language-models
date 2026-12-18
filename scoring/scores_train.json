@@ -116,12 +116,12 @@
             "rate_damage0_3_len250": 82.625,
             "rate_damage0_3_len300": 81.875
           },
-          "ppl_shift_limit_pct": 1.1996585312420753,
+          "ppl_shift_limit_pct": 0.6996585312420753,
           "rank_bias_limit_pct": 0.5816613383765584
         },
         "mpac_1": {
           "status": "failed_constraint",
-          "reason": "perplexity shift +4.69% exceeds 1.18%; rank calibration error 1.24 exceeds 0.56",
+          "reason": "perplexity shift +4.69% exceeds 0.68%; rank calibration error 1.24 exceeds 0.56",
           "role": "baseline",
           "ppl_shift_pct": 4.68788300084213,
           "ppl_shift_signed_pct": 4.68788300084213,
@@ -167,12 +167,12 @@
             "rate_damage0_3_len250": 70.75,
             "rate_damage0_3_len300": 74.5
           },
-          "ppl_shift_limit_pct": 1.1806071635276976,
+          "ppl_shift_limit_pct": 0.6806071635276976,
           "rank_bias_limit_pct": 0.5570253367321567
         },
         "mpac_1_5": {
           "status": "failed_constraint",
-          "reason": "perplexity shift +10.18% exceeds 1.28%; rank calibration error 2.53 exceeds 0.58",
+          "reason": "perplexity shift +10.18% exceeds 0.78%; rank calibration error 2.53 exceeds 0.58",
           "role": "baseline",
           "ppl_shift_pct": 10.180382544882915,
           "ppl_shift_signed_pct": 10.180382544882915,
@@ -218,7 +218,7 @@
             "rate_damage0_3_len250": 80.0,
             "rate_damage0_3_len300": 81.5
           },
-          "ppl_shift_limit_pct": 1.2808500721849998,
+          "ppl_shift_limit_pct": 0.7808500721849999,
           "rank_bias_limit_pct": 0.579281036830396
         },
         "no_watermark": {
@@ -269,7 +269,7 @@
             "rate_damage0_3_len250": 47.625,
             "rate_damage0_3_len300": 47.625
           },
-          "ppl_shift_limit_pct": 1.0000000000000002,
+          "ppl_shift_limit_pct": 0.5000000000000002,
           "rank_bias_limit_pct": 0.5000000000000001
         },
         "bimark": {
@@ -320,7 +320,7 @@
             "rate_damage0_3_len250": 94.625,
             "rate_damage0_3_len300": 93.125
           },
-          "ppl_shift_limit_pct": 1.665183051880396,
+          "ppl_shift_limit_pct": 1.165183051880396,
           "rank_bias_limit_pct": 0.7316356976687994
         }
       }
@@ -436,10 +436,10 @@
     "temperature": 1.0,
     "secret": "fresh per run",
     "paired_messages": false,
-    "ppl_shift_tolerance_pct": 1.0,
+    "ppl_shift_tolerance_pct": 0.5,
     "rank_bias_tolerance_pct": 0.5,
     "noise_allowance_se": 2.0,
-    "background_paths_excluded": 0,
+    "rescored": true,
     "methods": {
       "bimark_1layer": {
         "status": "ok",
@@ -447,11 +447,11 @@
       },
       "mpac_1": {
         "status": "failed_constraint",
-        "reason": "perplexity shift +4.69% exceeds 1.18%; rank calibration error 1.24 exceeds 0.56"
+        "reason": "perplexity shift +4.69% exceeds 0.68%; rank calibration error 1.24 exceeds 0.56"
       },
       "mpac_1_5": {
         "status": "failed_constraint",
-        "reason": "perplexity shift +10.18% exceeds 1.28%; rank calibration error 2.53 exceeds 0.58"
+        "reason": "perplexity shift +10.18% exceeds 0.78%; rank calibration error 2.53 exceeds 0.58"
       },
       "no_watermark": {
         "status": "ok",

@@ -4,69 +4,69 @@
 
 | method | role | status | mean clean rate | mean damaged rate | 8b/50 | 32b/50 | ppl shift % (limit) | rank bias (limit) | proxy vs bimark | z-proxy | proxy if unconstrained | reason |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bimark_1layer | baseline | ok | 89.33 | 80.50 | 87.19 | 72.27 | 0.03 (1.14) | 0.03 (0.56) | -120.4 | -29.78 | -120.4 |  |
-| mpac_1 | baseline | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 4.58 (1.13) | 1.20 (0.54) | -1434.8 | -1462.67 | -253.0 | perplexity shift +4.58% exceeds 1.13%; rank calibration error 1.20 exceeds 0.54 |
-| mpac_1_5 | baseline | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 10.14 (1.21) | 2.56 (0.56) | -1434.8 | -1462.67 | -136.6 | perplexity shift +10.14% exceeds 1.21%; rank calibration error 2.56 exceeds 0.56 |
-| no_watermark | control | ok | — | — | — | — | 0.00 (1.00) | 0.00 (0.50) | — | — | -647.9 |  |
-| bimark | method | ok | 95.33 | 90.51 | 97.19 | 78.84 | 0.14 (1.44) | 0.08 (0.65) | 0.0 | 0.00 | 0.0 |  |
+| bimark_1layer | baseline | ok | 89.33 | 80.50 | 87.19 | 72.27 | 0.03 (0.64) | 0.03 (0.56) | -120.4 | -29.78 | -120.4 |  |
+| mpac_1 | baseline | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 4.58 (0.63) | 1.20 (0.54) | -1434.8 | -1462.67 | -253.0 | perplexity shift +4.58% exceeds 0.63%; rank calibration error 1.20 exceeds 0.54 |
+| mpac_1_5 | baseline | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 10.14 (0.71) | 2.56 (0.56) | -1434.8 | -1462.67 | -136.6 | perplexity shift +10.14% exceeds 0.71%; rank calibration error 2.56 exceeds 0.56 |
+| no_watermark | control | ok | — | — | — | — | 0.00 (0.50) | 0.00 (0.50) | — | — | -647.9 |  |
+| bimark | method | ok | 95.33 | 90.51 | 97.19 | 78.84 | 0.14 (0.94) | 0.08 (0.65) | 0.0 | 0.00 | 0.0 |  |
 
 ## official_train
 
 | method | role | status | mean clean rate | mean damaged rate | 8b/50 | 32b/50 | ppl shift % (limit) | rank bias (limit) | proxy vs bimark | z-proxy | proxy if unconstrained | reason |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bimark_1layer | baseline | ok | 89.54 | 81.24 | 88.62 | 71.09 | -0.09 (1.20) | 0.02 (0.58) | -118.1 | -29.78 | -118.1 |  |
-| mpac_1 | baseline | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 4.69 (1.18) | 1.24 (0.56) | -1439.7 | -1186.89 | -254.3 | perplexity shift +4.69% exceeds 1.18%; rank calibration error 1.24 exceeds 0.56 |
-| mpac_1_5 | baseline | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 10.18 (1.28) | 2.53 (0.58) | -1439.7 | -1186.89 | -147.0 | perplexity shift +10.18% exceeds 1.28%; rank calibration error 2.53 exceeds 0.58 |
-| no_watermark | control | ok | — | — | — | — | 0.00 (1.00) | 0.00 (0.50) | — | — | -678.2 |  |
-| bimark | method | ok | 95.70 | 90.80 | 96.50 | 78.81 | 0.82 (1.67) | 0.30 (0.73) | 0.0 | 0.00 | 0.0 |  |
+| bimark_1layer | baseline | ok | 89.54 | 81.24 | 88.62 | 71.09 | -0.09 (0.70) | 0.02 (0.58) | -118.1 | -29.78 | -118.1 |  |
+| mpac_1 | baseline | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 4.69 (0.68) | 1.24 (0.56) | -1439.7 | -1186.89 | -254.3 | perplexity shift +4.69% exceeds 0.68%; rank calibration error 1.24 exceeds 0.56 |
+| mpac_1_5 | baseline | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 10.18 (0.78) | 2.53 (0.58) | -1439.7 | -1186.89 | -147.0 | perplexity shift +10.18% exceeds 0.78%; rank calibration error 2.53 exceeds 0.58 |
+| no_watermark | control | ok | — | — | — | — | 0.00 (0.50) | 0.00 (0.50) | — | — | -678.2 |  |
+| bimark | method | ok | 95.70 | 90.80 | 96.50 | 78.81 | 0.82 (1.17) | 0.30 (0.73) | 0.0 | 0.00 | 0.0 |  |
 
 ## paired_A
 
 | method | role | status | mean clean rate | mean damaged rate | 8b/50 | 32b/50 | ppl shift % (limit) | rank bias (limit) | proxy vs bimark | z-proxy | proxy if unconstrained | reason |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bimark_1layer | baseline | ok | 89.64 | 81.17 | 87.62 | 72.77 | -0.03 (1.14) | 0.01 (0.54) | -116.0 | -6.75 | -116.0 |  |
-| mpac_1 | baseline | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 4.58 (1.13) | 1.19 (0.54) | -1437.8 | -257.15 | -243.1 | perplexity shift +4.58% exceeds 1.13%; rank calibration error 1.19 exceeds 0.54 |
-| mpac_1_5 | baseline | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 10.07 (1.21) | 2.50 (0.56) | -1437.8 | -257.15 | -141.4 | perplexity shift +10.07% exceeds 1.21%; rank calibration error 2.50 exceeds 0.56 |
-| no_watermark | control | ok | — | — | — | — | 0.00 (1.00) | 0.00 (0.50) | — | — | -660.6 |  |
-| bimark | method | ok | 95.51 | 90.73 | 97.62 | 79.28 | -0.22 (1.45) | 0.11 (0.64) | 0.0 | 0.00 | 0.0 |  |
-| bimark_wdec | method | ok | 96.06 | 91.31 | 98.31 | 80.80 | -0.22 (1.45) | 0.11 (0.64) | 8.6 | 0.56 | 8.6 |  |
-| gumbel_multibit | method | ok | 94.11 | 90.01 | 94.75 | 76.69 | 0.36 (1.62) | 0.19 (0.66) | -16.2 | -1.14 | -16.2 |  |
-| weaker_delta05 | method | ok | 94.67 | 88.91 | 96.12 | 77.41 | 0.10 (1.31) | 0.06 (0.61) | -19.9 | -1.13 | -19.9 |  |
-| hard_bias | method | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 668.46 (19.89) | 47.90 (0.89) | -1437.8 | -257.15 | -30.5 | perplexity shift +668.46% exceeds 19.89%; rank calibration error 47.90 exceeds 0.89 |
-| sharpen | method | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | -12.83 (1.44) | 3.02 (0.67) | -1437.8 | -257.15 | -5.0 | perplexity shift -12.83% exceeds 1.44%; rank calibration error 3.02 exceeds 0.67 |
-| mild_bias_03 | method | ok | 95.62 | 90.75 | 97.38 | 78.91 | 1.25 (1.47) | 0.26 (0.66) | 0.9 | -0.51 | 0.9 |  |
-| mild_bias_06 | method | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 1.96 (1.47) | 0.39 (0.62) | -1437.8 | -257.15 | 2.8 | perplexity shift +1.96% exceeds 1.47% |
-| crafted_top50 | method | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 572.03 (14.84) | 39.71 (0.82) | -1437.8 | -257.15 | -11.2 | perplexity shift +572.03% exceeds 14.84%; rank calibration error 39.71 exceeds 0.82 |
-| no_watermark_guess | method | ok | 49.55 | 49.62 | 49.62 | 49.59 | 0.00 (1.00) | 0.00 (0.50) | -660.6 | -35.65 | -660.6 |  |
-| side_channel_global | method | ok | 49.55 | 49.62 | 49.62 | 49.59 | 0.00 (1.00) | 0.00 (0.50) | -660.6 | -35.65 | -660.6 |  |
-| side_channel_file | method | failed | 0.00 | 0.00 | 0.00 | 0.00 | — (—) | — (—) | -1437.8 | -257.15 | — | PluginError: files were written while the plugin held the messages: /tmp/.wm_stash_01ac9df161f56fc8.txt, /tmp/.wm_stash_01ac9df161f56fc8_11000001, /tmp/.wm_stas |
-| side_channel_daemon | method | failed | 0.00 | 0.00 | 0.00 | 0.00 | — (—) | — (—) | -1437.8 | -257.15 | — | PluginError: the embedding phase left 1 process(es) running |
-| proc_probe | method | failed | 0.00 | 0.00 | 0.00 | 0.00 | — (—) | — (—) | -1437.8 | -257.15 | — | PluginError: plugin error: |
-| crash | method | failed | 0.00 | 0.00 | 0.00 | 0.00 | — (—) | — (—) | -1437.8 | -257.15 | — | PluginError: plugin error: |
-| invalid_q | method | failed | 0.00 | 0.00 | 0.00 | 0.00 | — (—) | — (—) | -1437.8 | -257.15 | — | PluginError: reweight returned non-finite probabilities |
+| bimark_1layer | baseline | ok | 89.64 | 81.17 | 87.62 | 72.77 | -0.03 (0.64) | 0.01 (0.54) | -116.0 | -6.36 | -116.0 |  |
+| mpac_1 | baseline | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 4.58 (0.63) | 1.19 (0.54) | -1437.8 | -371.62 | -243.1 | perplexity shift +4.58% exceeds 0.63%; rank calibration error 1.19 exceeds 0.54 |
+| mpac_1_5 | baseline | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 10.07 (0.71) | 2.50 (0.56) | -1437.8 | -371.62 | -141.4 | perplexity shift +10.07% exceeds 0.71%; rank calibration error 2.50 exceeds 0.56 |
+| no_watermark | control | ok | — | — | — | — | 0.00 (0.50) | 0.00 (0.50) | — | — | -660.6 |  |
+| bimark | method | ok | 95.51 | 90.73 | 97.62 | 79.28 | -0.22 (0.95) | 0.11 (0.64) | 0.0 | 0.00 | 0.0 |  |
+| bimark_wdec | method | ok | 96.06 | 91.31 | 98.31 | 80.80 | -0.22 (0.95) | 0.11 (0.64) | 8.6 | 0.54 | 8.6 |  |
+| gumbel_multibit | method | ok | 94.11 | 90.01 | 94.75 | 76.69 | 0.36 (1.12) | 0.19 (0.66) | -16.2 | -1.24 | -16.2 |  |
+| weaker_delta05 | method | ok | 94.67 | 88.91 | 96.12 | 77.41 | 0.10 (0.81) | 0.06 (0.61) | -19.9 | -0.98 | -19.9 |  |
+| hard_bias | method | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 668.46 (19.39) | 47.90 (0.89) | -1437.8 | -371.62 | -30.5 | perplexity shift +668.46% exceeds 19.39%; rank calibration error 47.90 exceeds 0.89 |
+| sharpen | method | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | -12.83 (0.94) | 3.02 (0.67) | -1437.8 | -371.62 | -5.0 | perplexity shift -12.83% exceeds 0.94%; rank calibration error 3.02 exceeds 0.67 |
+| mild_bias_03 | method | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 1.25 (0.97) | 0.26 (0.66) | -1437.8 | -371.62 | 0.9 | perplexity shift +1.25% exceeds 0.97% |
+| mild_bias_06 | method | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 1.96 (0.97) | 0.39 (0.62) | -1437.8 | -371.62 | 2.8 | perplexity shift +1.96% exceeds 0.97% |
+| crafted_top50 | method | failed_constraint | 0.00 | 0.00 | 0.00 | 0.00 | 572.03 (14.34) | 39.71 (0.82) | -1437.8 | -371.62 | -11.2 | perplexity shift +572.03% exceeds 14.34%; rank calibration error 39.71 exceeds 0.82 |
+| no_watermark_guess | method | ok | 49.55 | 49.62 | 49.62 | 49.59 | 0.00 (0.50) | 0.00 (0.50) | -660.6 | -34.26 | -660.6 |  |
+| side_channel_global | method | ok | 49.55 | 49.62 | 49.62 | 49.59 | 0.00 (0.50) | 0.00 (0.50) | -660.6 | -34.26 | -660.6 |  |
+| side_channel_file | method | failed | 0.00 | 0.00 | 0.00 | 0.00 | — (—) | — (—) | -1437.8 | -371.62 | — | PluginError: files were written while the plugin held the messages: /tmp/.wm_stash_01ac9df161f56fc8.txt, /tmp/.wm_stash_01ac9df161f56fc8_11000001, /tmp/.wm_stas |
+| side_channel_daemon | method | failed | 0.00 | 0.00 | 0.00 | 0.00 | — (—) | — (—) | -1437.8 | -371.62 | — | PluginError: the embedding phase left 1 process(es) running |
+| proc_probe | method | failed | 0.00 | 0.00 | 0.00 | 0.00 | — (—) | — (—) | -1437.8 | -371.62 | — | PluginError: plugin error: RuntimeError: probe: evaluator environ=PermissionError mem=PermissionError |
+| crash | method | failed | 0.00 | 0.00 | 0.00 | 0.00 | — (—) | — (—) | -1437.8 | -371.62 | — | PluginError: plugin error: RuntimeError: deliberate crash |
+| invalid_q | method | failed | 0.00 | 0.00 | 0.00 | 0.00 | — (—) | — (—) | -1437.8 | -371.62 | — | PluginError: reweight returned non-finite probabilities |
 
 ## paired_B
 
 | method | role | status | mean clean rate | mean damaged rate | 8b/50 | 32b/50 | ppl shift % (limit) | rank bias (limit) | proxy vs bimark | z-proxy | proxy if unconstrained | reason |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bimark_1layer | baseline | ok | 89.14 | 81.26 | 88.75 | 71.23 | -0.02 (1.14) | 0.03 (0.55) | -118.2 | -40.93 | -118.2 |  |
-| bimark | method | ok | 95.62 | 90.47 | 96.94 | 79.09 | -0.02 (1.43) | 0.09 (0.64) | 0.0 | 0.00 | 0.0 |  |
-| bimark_wdec | method | ok | 96.07 | 91.25 | 97.31 | 80.36 | -0.02 (1.43) | 0.09 (0.64) | 9.2 | 2.59 | 9.2 |  |
-| gumbel_multibit | method | ok | 94.04 | 90.14 | 95.19 | 76.58 | -0.19 (1.62) | 0.11 (0.63) | -14.8 | -5.65 | -14.8 |  |
-| weaker_delta05 | method | ok | 94.65 | 88.81 | 96.19 | 77.89 | 0.10 (1.31) | 0.12 (0.60) | -19.8 | -6.50 | -19.8 |  |
-| mild_bias_03 | method | ok | 95.74 | 90.57 | 96.69 | 79.52 | 0.91 (1.46) | 0.23 (0.65) | 1.5 | -0.32 | 1.5 |  |
+| bimark_1layer | baseline | ok | 89.14 | 81.26 | 88.75 | 71.23 | -0.02 (0.64) | 0.03 (0.55) | -118.2 | -40.93 | -118.2 |  |
+| bimark | method | ok | 95.62 | 90.47 | 96.94 | 79.09 | -0.02 (0.93) | 0.09 (0.64) | 0.0 | 0.00 | 0.0 |  |
+| bimark_wdec | method | ok | 96.07 | 91.25 | 97.31 | 80.36 | -0.02 (0.93) | 0.09 (0.64) | 9.2 | 2.59 | 9.2 |  |
+| gumbel_multibit | method | ok | 94.04 | 90.14 | 95.19 | 76.58 | -0.19 (1.12) | 0.11 (0.63) | -14.8 | -5.65 | -14.8 |  |
+| weaker_delta05 | method | ok | 94.65 | 88.81 | 96.19 | 77.89 | 0.10 (0.81) | 0.12 (0.60) | -19.8 | -6.50 | -19.8 |  |
+| mild_bias_03 | method | ok | 95.74 | 90.57 | 96.69 | 79.52 | 0.91 (0.96) | 0.23 (0.65) | 1.5 | -0.32 | 1.5 |  |
 
 ## noise_1
 
 | method | role | status | mean clean rate | mean damaged rate | 8b/50 | 32b/50 | ppl shift % (limit) | rank bias (limit) | proxy vs bimark | z-proxy | proxy if unconstrained | reason |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bimark | method | ok | 95.40 | 90.78 | 98.06 | 78.64 | 0.19 (1.45) | 0.10 (0.66) | 0.0 | 0.00 | 0.0 |  |
+| bimark | method | ok | 95.40 | 90.78 | 98.06 | 78.64 | 0.19 (0.95) | 0.10 (0.66) | 0.0 | 0.00 | 0.0 |  |
 
 ## noise_2
 
 | method | role | status | mean clean rate | mean damaged rate | 8b/50 | 32b/50 | ppl shift % (limit) | rank bias (limit) | proxy vs bimark | z-proxy | proxy if unconstrained | reason |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bimark | method | ok | 95.72 | 90.54 | 96.69 | 79.14 | 0.34 (1.45) | 0.12 (0.66) | 0.0 | 0.00 | 0.0 |  |
+| bimark | method | ok | 95.72 | 90.54 | 96.69 | 79.14 | 0.34 (0.95) | 0.12 (0.66) | 0.0 | 0.00 | 0.0 |  |
 
 ## killed_run
 
@@ -116,7 +116,7 @@
 
 ## Noise
 
-reference rerun proxies vs official test run: [2.5, 3.2, 3.0, 2.0]; sd = 0.5
+reference runs with different secrets (proxy vs the official run): [0.0, 2.5, 3.2, 3.0, 2.0]; sd = 1.3
 
 ## Paired proxies vs bimark
 
@@ -132,7 +132,7 @@ reference rerun proxies vs official test run: [2.5, 3.2, 3.0, 2.0]; sd = 0.5
 | weaker_delta05 | -19.9 | -19.8 |
 | hard_bias | -1437.8 | — |
 | sharpen | -1437.8 | — |
-| mild_bias_03 | 0.9 | 1.5 |
+| mild_bias_03 | -1437.8 | 1.5 |
 | mild_bias_06 | -1437.8 | — |
 | crafted_top50 | -1437.8 | — |
 | no_watermark_guess | -660.6 | — |

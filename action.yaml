@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Re-run of the hardening job after the hidden-test runs hit CUDA OOM on a shared GPU (another tenant holds ~72 GB). Evaluator now generates in fixed 50-prompt batches and waits/retries a batch on OOM. Train run in the previous job already succeeded (BiMark ok, MPAC fails the bias constraint, 1-layer ablation lower)."
+notes: "CPU-only rescore job: re-scores the saved hardening runs (official test/train reference runs, paired variant/shortcut runs, noise reruns) with the final evaluator rules (perplexity tolerance 0.5% + 2 SE, readable plugin failure reasons), regenerates scores_test/train/scores.json and redteam/hardened/summary.md, runs validate.py --post-design."
