@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job: official hidden-test + train reference runs of the new plugin-running evaluator (BiMark + evaluator-owned baselines), then paired variant/shortcut/probe runs, seed-noise reruns, killed-run check, summary and validate. Single GPU, ~1.5-2 h."
+notes: "Re-run of the hardening job after the hidden-test runs hit CUDA OOM on a shared GPU (another tenant holds ~72 GB). Evaluator now generates in fixed 50-prompt batches and waits/retries a batch on OOM. Train run in the previous job already succeeded (BiMark ok, MPAC fails the bias constraint, 1-layer ablation lower)."
