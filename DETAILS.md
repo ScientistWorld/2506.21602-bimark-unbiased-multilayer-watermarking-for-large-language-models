@@ -21,15 +21,15 @@ The paper studies inference-time watermarking for LLM text where a watermark sho
 
 ## Research Question
 
-Can generated LLM text carry a recoverable multi-bit provenance message while preserving the utility and fluency of the generated text, and can that message be extracted without access to the generating model?
+Can generated LLM text carry a recoverable multi-bit provenance message while preserving the language model's output distribution, and can that message be extracted from the text alone, without access to the generating model?
 
 ## Why It Matters
 
-Practical AI-text provenance needs more than binary detection. A useful watermark should encode metadata such as source, time, or policy information, work on short generated passages, survive light text edits, and avoid harming downstream uses of the generated text.
+Practical AI-text provenance needs more than binary detection. A useful watermark should encode metadata such as source, time, or policy information, work on short generated passages, survive light text edits, and avoid changing what the model would have written.
 
 ## Success Criteria
 
-A successful system should recover embedded bits at high accuracy across message lengths and output lengths, maintain low perplexity or comparable downstream task quality relative to unwatermarked text, and remain robust when text is lightly damaged. Evaluation should include both benefit metrics, such as extraction rate, and constraint metrics, such as perplexity and downstream task scores.
+A successful method recovers embedded bits at high accuracy across message lengths (8-32 bits) and output lengths (50-300 tokens) and after token substitution damage, while keeping every next-token distribution unbiased: averaged over secret keys, the watermarked distribution must equal the model's. The benchmark scores both sides: extraction rates (benefit) and the measured perplexity change and calibration error of the reweighted distributions (constraint, with a hard pass/fail limit).
 
 ---
 
@@ -51,20 +51,51 @@ The primary claim is that BiMark improves multi-bit message extraction, especial
 
 # Evaluation
 
-## Metrics
+## What is measured
 
-- **Message extraction rate:** percentage of embedded bits correctly recovered from generated text. Higher is better.
-- **Perplexity:** oracle-model perplexity of generated text, used as a generation-quality proxy. Lower is better.
-- **Damaged-text extraction rate:** message extraction rate after synonym substitution damage. Higher is better.
-- **Downstream task quality:** BERTScore-F1 and ROUGE-1 for summarization, and BERTScore-F1 and BLEU for translation. Higher is better.
+- **Message extraction rate** (higher is better): percentage of embedded message bits recovered from generated text, from the text alone plus the secret key.
+- **Damaged-text extraction rate** (higher is better): the same after a fixed fraction of the tokens has been substituted.
+- **Unbiasedness constraint** (lower is better, with a pass/fail limit): how much the watermark changes the language model's next-token distribution, measured exactly at every generation step as (a) the change in expected log-perplexity, reported as a percentage of perplexity, and (b) the calibration error of where sampled tokens fall in the model's own cumulative distribution.
 
-## Baselines and Targets
+## Protocol (fixed by `eval/`)
 
-The main multi-bit baseline is MPAC with two watermark strengths, reported as MPAC (1) and MPAC (1.5). Quality preservation is compared against no watermark and watermarking baselines including Soft Red List, Gumbel Sampling, gamma-Reweight, DiPmark, and SynthID. Paper target values are stored in `scoring/reference.json` from Tables 2-4.
+- Model: Qwen2.5-1.5B-Instruct, no chat template, prompts are news-article openings (C4 RealNewsLike). Next-token candidates are the model's top-50 tokens at temperature 1 (special tokens excluded); every generation is exactly 300 tokens.
+- Messages: 8-, 16- and 32-bit, drawn uniformly at random from a secret created fresh at every evaluation run, together with the secret key handed to the method. Scored on the first 50/100/200/300 generated tokens.
+- Damage: 8-bit messages, 10/20/30% of the tokens of each prefix (25-300 tokens) replaced by other tokens of the same text.
+- The evaluator samples every token itself (inverse-CDF with secret randomness that is shared by all methods), so a method shapes *distributions*, never picks samples.
+- Hidden test: 200 held-out prompts. Public train: 100 prompts from disjoint documents (`data/prompts/c4_train_prompts.jsonl`), same protocol.
+- Baselines run by the evaluator: MPAC with delta 1.0 and 1.5 and a single-layer bit-flip reweighting; an unwatermarked control is reported in diagnostics only.
 
-## Evaluation Protocol
+## Pass/fail rules
 
-For clean multi-bit watermarking, evaluate generated text at 8-, 16-, and 32-bit message lengths and 50, 100, 200, and 300 token output lengths. Report extraction rate and perplexity for every condition. For damaged-text robustness, evaluate 8-bit messages after synonym substitution damage at ratios 0.1, 0.2, and 0.3 over output lengths from 25 to 300 tokens. For task-quality preservation, evaluate summarization and translation outputs using the task metrics reported by the paper. All methods should use the same prompts, output lengths, tokenizer, random seeds where applicable, and evaluation preprocessing.
+- A run fails the unbiasedness constraint when |perplexity change| > 0.5% + 2 standard errors or the calibration error > 0.5 points + 2 standard errors (standard errors over generated sequences, so an exactly unbiased method passes with overwhelming probability).
+- A failed run (constraint violated, crash, invalid distribution, malformed decode, files written or processes left behind while the messages were known) gets the worst value in every scored metric: 0 for rates, 100 for the two constraint metrics.
+
+## Method interface
+
+A method is a directory `method/<name>/` with a `plugin.py` exposing
+
+```python
+def build(key: int, message_len: int, vocab_size: int) -> Watermark
+
+class Watermark:
+    def new_batch(self, messages: list[str], prompt_ids: list[list[int]]) -> Embedder
+    def extract(self, token_ids: list[int]) -> str          # message_len chars of '0'/'1'
+
+class Embedder:
+    def reweight(self, contexts: list[list[int]],            # prompt + generated ids so far, per row
+                 cand_ids: np.ndarray,                       # (B, 50) int64, model's top-50, descending prob
+                 cand_probs: np.ndarray) -> np.ndarray       # (B, 50) float64 -> new (B, 50) distribution
+```
+
+- Embedding and extraction run in two separate CPU-only processes started by the evaluator; the extraction process receives the key, the message length and token ids (decoded and re-tokenized text, shuffled across prompts and conditions), never the messages. The embedding process may not write files.
+- Everything the method needs at evaluation time must already be on disk (e.g. fitted parameters inside `method/<name>/`). The evaluator has no wall-clock limit.
+
+## Running it
+
+- `bash scripts/evaluate.sh` (public train, all methods on disk, writes `scoring/scores.json`); `bash scripts/evaluate_train.sh` writes `scoring/scores_train.json`.
+- Development flags of `eval/train/evaluate.py`: `--only a,b`, `--plugin NAME=PATH`, `--seed S --paired` (identical messages, keys and sampling randomness for every method: use this for A/B comparisons; unpaired runs differ by a few tenths of a rate point from secret to secret), `--raw-dir DIR` (keep generations and decodes), `--rescore DIR`.
+- Per-method diagnostics (constraint statistics and limits, perplexity of the generated text, extraction rates a constraint-failing method would have had) are in each scores file under `experiments.<exp>._diagnostics` and `_run.methods`.
 
 ---
 
@@ -588,6 +619,74 @@ For clean multi-bit watermarking, evaluate generated text at 8-, 16-, and 32-bit
 - Final verification populated `damaged_8bit_extraction` in `scoring/scores.json` and revalidated the workspace.
 - Fixed score/documentation alignment so `scoring/EXPERIMENTS.md` matches the active score experiments and train/test split evaluators remain clean-extraction only.
 - Kept the milestone at `core_claim_plus`: the clean extraction claim is reproduced across additional settings, while damaged robustness remains a scored but not successfully reproduced secondary surface.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 48m | **GPU**: 1.1h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-27 19:25] - none
+- Started from the provided BiMark paper and reproduction scaffold.
+
+### [2026-05-27 21:49] - core_claim
+- Implemented and ran the paper's actual BiMark algorithm: XOR-enhanced position allocation, multilayer bit-flip unbiased reweighting, and model-agnostic voting extraction.
+- Demonstrated clean multi-bit message recovery against MPAC baselines on a scaled local setup.
+
+### [2026-05-27 23:26] - core_claim_plus
+- Extended the clean extraction benchmark to the full active grid: 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens.
+- Validated `scoring/scores.json` against `scoring/reference.json` with `python validate.py --compare`.
+
+### [2026-05-27 23:34] - core_claim
+- Continuing-agent audit found that `core_claim_plus` should not be restored until the full grid is rerun after fixes.
+- Confirmed the BiMark implementation is the actual paper algorithm, then fixed MPAC baseline repeated-context handling and the evaluator's future-method artifact contract.
+- Configured the next job to regenerate the active clean extraction grid from scratch with paper-stated BiMark settings (`delta=1.0`, `d=10`).
+
+### [2026-05-28 00:38] - core_claim
+- Job `926a6776-b19` timed out after generating all 8-bit artifacts, almost all 16-bit artifacts, and no corrected 32-bit artifacts.
+- Added explicit resume commands for the missing 16-bit BiMark 300-token artifact and all corrected 32-bit artifacts, followed by full-grid evaluation.
+
+### [2026-05-28 19:35] - core_claim
+- Audited the resume state and found the stale `*_32bit_len*` folders contained 8-bit messages due to an unexported shell variable in `scripts/run.sh`.
+- Fixed the resume script to pass the 32-bit message explicitly while regenerating all 32-bit control, MPAC, and BiMark artifacts.
+
+### [2026-05-28 20:34] - core_claim
+- Job `2d21af2f-256` regenerated the missing corrected artifacts, verified all 8-, 16-, and 32-bit message lengths, and wrote the full-grid official `scoring/scores.json`.
+- The job failed only in the no-watermark diagnostic control because `no_watermark` was not yet an explicit evaluator decoder; fixed that evaluator path and configured an evaluation-only verification job.
+
+### [2026-05-28 20:49] - core_claim_plus
+- Job `25535d11-578` completed the evaluation-only verification run with exit code 0.
+- Verified corrected clean-extraction artifacts, rewrote `scoring/scores.json`, wrote `scoring/control_scores.json` for the no-watermark diagnostic control, and passed `python validate.py --compare`.
+- Restored `core_claim_plus`: the active clean extraction grid covers 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens after the MPAC and 32-bit artifact fixes.
+
+### [2026-05-28 21:27] - core_claim_plus
+- Completed final packaging audit after subagent review.
+- Made `scripts/run.sh` self-contained for a fresh compact reproduction if ignored output artifacts are absent.
+- Expanded `scoring/scores.json` with anti-abstention metrics already used by the train/test evaluators, removed tracked scheduler job logs, marked official upstream scripts as archival, and revalidated the workspace.
+
+### [2026-05-28 21:35] - core_claim_plus
+- Completed final verification of folder structure, scoring, train/test split, download portability, and method-agnostic documentation.
+- Fixed documentation clarity around deviations and tightened the standalone evaluator interface.
+- Kept the milestone at `core_claim_plus`; no critical issues were found.
+
+### [2026-05-28 21:40] - core_claim_plus
+- Added a damaged-text robustness scorer for the 8-bit Table 3 benchmark surface while preserving the method/eval separation.
+- Configured a CPU evaluation job to merge damaged robustness scores into `scoring/scores.json` and validate the combined scoring file.
+- Kept the milestone at `core_claim_plus` until the new robustness job finishes successfully.
+
+### [2026-05-28 21:46] - core_claim_plus
+- Final verification populated `damaged_8bit_extraction` in `scoring/scores.json` and revalidated the workspace.
+- Fixed score/documentation alignment so `scoring/EXPERIMENTS.md` matches the active score experiments and train/test split evaluators remain clean-extraction only.
+- Kept the milestone at `core_claim_plus`: the clean extraction claim is reproduced across additional settings, while damaged robustness remains a scored but not successfully reproduced secondary surface.
+
+### [2026-12-18] - core_claim_plus
+- Hardening iteration: the hidden test now runs each method as a plugin with secret messages/keys, evaluator-owned sampling, damage and bit comparison, and an exact per-step unbiasedness constraint (see `HARDENING.md`).
+- Restored the paper's generation settings (top-50, temperature 1; no inherited top-p 0.8 / repetition penalty 1.1, which biased the reference) and Algorithm 2's tie rule.
+- Hidden test (200 held-out C4 prompts): BiMark mean clean rate 95.3, mean damaged rate 90.5, perplexity shift +0.14% (unbiased); single-layer ablation 89.3 / 80.5; MPAC fails the unbiasedness constraint (+4.6% / +10.1% perplexity) and, even unconstrained, extracts less (79.8 / 87.8 clean, 72.7 / 80.1 damaged). The damaged-text comparison now follows the paper's direction.
 
 </details>
 

@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU-only rescore job: re-scores the saved hardening runs (official test/train reference runs, paired variant/shortcut runs, noise reruns) with the final evaluator rules (perplexity tolerance 0.5% + 2 SE, readable plugin failure reasons), regenerates scores_test/train/scores.json and redteam/hardened/summary.md, runs validate.py --post-design."
+notes: "Hardening done (see HARDENING.md). The hidden test now runs each method plugin on 200 held-out prompts with secret per-run messages/keys and evaluator-owned sampling, damage and bit comparison. Embedding and extraction are isolated (no file writes, snapshot and leftover-process checks, non-dumpable evaluator). An exact per-step unbiasedness constraint applies (0.5% perplexity / 0.5 points + 2 SE); any failure gets worst values. Reference BiMark: clean 95.3, damaged 90.5, perplexity shift +0.14%. MPAC fails the constraint. Single-layer ablation scores -120 rank-proxy points. The better decoder scores +8.6/+9.2 paired vs seed noise SD 1.3. Every REDTEAM shortcut and new side-channel probe now fails, scores chance or is structurally closed. Open: a mild bias (~1% perplexity) fails on one seed and passes on the other, gaining only ~1 noise SD. validate.py --post-design passes."
