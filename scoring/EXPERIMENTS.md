@@ -2,12 +2,10 @@
 
 ## clean_message_extraction
 
-Tests the central benchmark condition: whether a generated passage can carry a multi-bit message that is recovered accurately across several message sizes and output lengths. This experiment also checks whether better recovery is obtained without degrading generation quality, using perplexity as the quality constraint.
+Establishes the central claim: a generated passage can carry a multi-bit message that is recovered accurately for several message sizes and output lengths, *without* biasing the language model's next-token distributions. Each method embeds secret random messages (fresh at every evaluation run) into 300-token continuations of held-out news prompts; the evaluator recovers nothing itself but compares the method's decoded bits from the text with the truth on 50/100/200/300-token prefixes, for 8-, 16- and 32-bit messages.
 
-The active score file covers 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens. The reproduced setup uses a smaller local open model and a lightweight prompt set, so the values should be interpreted as a scaled benchmark surface rather than a claim of exact numeric parity with the original publication.
-
-The active `scores.json` compares all generated artifacts that follow the benchmark output contract. `control_scores.json` separately reports the same extraction test on unwatermarked generations as a diagnostic sanity check; those control numbers should stay near chance and are not an optimization target.
+The two constraint metrics (`ppl_shift_pct`, `rank_bias_pct`) measure, exactly from the per-step distributions, whether the watermark changes what the model would generate. A method beyond the tolerance is scored as failed in every metric of every experiment, so higher extraction bought with a biased distribution cannot rank. Scale-down: Qwen2.5-1.5B-Instruct instead of Llama3-8B and 200 hidden prompts instead of 1000 per setting.
 
 ## damaged_8bit_extraction
 
-Tests robustness when generated text has been lightly modified before extraction. The original paper uses semantic synonym substitution; this packaged evaluator uses a deterministic token-level corruption proxy so the benchmark remains offline, reproducible, and independent of extra model downloads. The metric names mirror the paper's damage ratios and text lengths.
+Establishes robustness: whether an 8-bit message is still recovered after 10%, 20% or 30% of the tokens of a 25-300 token prefix are substituted. The damage is applied by the evaluator; the paper's BERT/WordNet synonym substitution is replaced by a token-substitution proxy so the benchmark stays offline and deterministic given the run's secret.

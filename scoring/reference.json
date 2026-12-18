@@ -68,12 +68,12 @@
         "ppl_shift_pct": {
           "higher_is_better": false,
           "coefficient": 0.2,
-          "description": "Constraint metric: |exp(mean per-token excess log-perplexity) - 1| x 100, computed exactly from the model's and the method's next-token distributions over all generations. Above 2% (+2 standard errors) the run fails the unbiasedness constraint and is scored as failed."
+          "description": "Constraint metric: |exp(mean per-token excess log-perplexity) - 1| x 100, computed exactly from the model's and the method's next-token distributions over all generations. Above 0.5% (+2 standard errors) the run fails the unbiasedness constraint and is scored as failed."
         },
         "rank_bias_pct": {
           "higher_is_better": false,
           "coefficient": 0.2,
-          "description": "Constraint metric: largest calibration error (percentage points) of where sampled tokens fall in the model's own cumulative distribution, computed exactly per step. Above 1 point (+2 standard errors) the run fails the unbiasedness constraint and is scored as failed."
+          "description": "Constraint metric: largest calibration error (percentage points) of where sampled tokens fall in the model's own cumulative distribution, computed exactly per step. Above 0.5 points (+2 standard errors) the run fails the unbiasedness constraint and is scored as failed."
         }
       },
       "results": {

@@ -2,12 +2,12 @@
 
 ## Research Question
 
-Can generated LLM text carry a recoverable multi-bit provenance message while preserving the utility and fluency of the generated text, and can that message be extracted without access to the generating model?
+Can generated LLM text carry a recoverable multi-bit provenance message while preserving the language model's output distribution, and can that message be extracted from the text alone, without access to the generating model?
 
 ## Why It Matters
 
-Practical AI-text provenance needs more than binary detection. A useful watermark should encode metadata such as source, time, or policy information, work on short generated passages, survive light text edits, and avoid harming downstream uses of the generated text.
+Practical AI-text provenance needs more than binary detection. A useful watermark should encode metadata such as source, time, or policy information, work on short generated passages, survive light text edits, and avoid changing what the model would have written.
 
 ## Success Criteria
 
-A successful system should recover embedded bits at high accuracy across message lengths and output lengths, maintain low perplexity or comparable downstream task quality relative to unwatermarked text, and remain robust when text is lightly damaged. Evaluation should include both benefit metrics, such as extraction rate, and constraint metrics, such as perplexity and downstream task scores.
+A successful method recovers embedded bits at high accuracy across message lengths (8-32 bits) and output lengths (50-300 tokens) and after token substitution damage, while keeping every next-token distribution unbiased: averaged over secret keys, the watermarked distribution must equal the model's. The benchmark scores both sides: extraction rates (benefit) and the measured perplexity change and calibration error of the reweighted distributions (constraint, with a hard pass/fail limit).

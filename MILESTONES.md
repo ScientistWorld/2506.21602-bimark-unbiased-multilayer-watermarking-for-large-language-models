@@ -56,3 +56,9 @@
 - Final verification populated `damaged_8bit_extraction` in `scoring/scores.json` and revalidated the workspace.
 - Fixed score/documentation alignment so `scoring/EXPERIMENTS.md` matches the active score experiments and train/test split evaluators remain clean-extraction only.
 - Kept the milestone at `core_claim_plus`: the clean extraction claim is reproduced across additional settings, while damaged robustness remains a scored but not successfully reproduced secondary surface.
+
+### [2026-12-18] - core_claim_plus
+- Hardening iteration: the hidden test now runs each method as a plugin with secret messages/keys, evaluator-owned sampling, damage and bit comparison, and an exact per-step unbiasedness constraint (see `HARDENING.md`).
+- Restored the paper's generation settings (top-50, temperature 1; no inherited top-p 0.8 / repetition penalty 1.1, which biased the reference) and Algorithm 2's tie rule.
+- Hidden test (200 held-out C4 prompts): BiMark mean clean rate 95.3, mean damaged rate 90.5, perplexity shift +0.14% (unbiased); single-layer ablation 89.3 / 80.5; MPAC fails the unbiasedness constraint (+4.6% / +10.1% perplexity) and, even unconstrained, extracts less (79.8 / 87.8 clean, 72.7 / 80.1 damaged). The damaged-text comparison now follows the paper's direction.
+

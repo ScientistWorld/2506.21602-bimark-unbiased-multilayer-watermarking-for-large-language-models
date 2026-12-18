@@ -1,25 +1,23 @@
 # Evaluation Targets
 
-## Active Target: clean_message_extraction
+## clean_message_extraction (weight 0.65)
 
-Tests whether a system can recover multi-bit messages from clean generated text across short and medium output lengths while preserving generation quality.
+- **Benefit metrics:** `rate_{8,16,32}bit_{50,100,200,300}` — percentage of message bits recovered from the first N generated tokens; higher is better (coefficient 1.0 each).
+- **Constraint metrics:** `ppl_shift_pct` (|expected change of log-perplexity| in % of perplexity) and `rank_bias_pct` (calibration error of sampled-token quantiles, in points); lower is better (coefficient 0.2 each). Hard limit: 0.5% / 0.5 points plus 2 standard errors; beyond it the run is scored as failed.
+- **Primary metric:** `rate_8bit_50`.
+- **Paper surface:** Table 2 (same message and output lengths). Paper perplexities are kept in `reference.json` under `_paper_ppl` for context only.
 
-- **Metric:** message extraction rate for each bit-length and output-length condition; higher is better.
-- **Constraint metric:** perplexity for the same generated text; lower is better.
-- **Active run surface:** 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens for every scored artifact in `scores.json`; an unwatermarked control is written separately to `scoring/control_scores.json`.
-- **Original reported surface:** 8-, 16-, and 32-bit messages at 50, 100, 200, and 300 generated tokens.
-- **How to run:** generate watermarked text for the selected bit-length and output-length conditions, then evaluate bit recovery and perplexity.
+## damaged_8bit_extraction (weight 0.35)
 
-## Active Target: damaged_8bit_extraction
+- **Benefit metrics:** `rate_damage{0_1,0_2,0_3}_len{25,50,100,150,200,250,300}` — percentage of 8-bit message bits recovered after the given fraction of tokens is substituted; higher is better (coefficient 1.0 each).
+- **Constraint:** the same unbiasedness check as above (a failing run gets worst values here too); damage construction, ratios and lengths are fixed by the evaluator.
+- **Primary metric:** `rate_damage0_1_len100`.
+- **Paper surface:** Table 3 (synonym substitution; the gym uses token substitution).
 
-Tests whether an 8-bit message can still be recovered after generated text is lightly damaged.
+## How to run
 
-- **Metric:** message extraction rate after 10%, 20%, and 30% token-level corruption at 25, 50, 100, 150, 200, 250, and 300 generated-token prefixes; higher is better.
-- **Constraint metric:** the corruption ratio and prefix length are fixed by the evaluator; methods should not change the damaged-input construction to improve this score.
-- **Active run surface:** the 8-bit method artifacts passed to `scripts/evaluate.sh`; the evaluator reuses the shortest clean generation that covers each damaged prefix length.
-- **Original reported surface:** Table 3 uses 8-bit messages and BERT + WordNet synonym substitution at the same damage ratios and lengths.
-- **How to run:** `scripts/evaluate.sh` writes this experiment by default; `scripts/run.sh` can score and merge only this experiment from existing artifacts.
+`bash scripts/evaluate_train.sh` (public prompts) runs every `method/<name>/plugin.py` plus the evaluator's baselines and writes `scoring/scores_train.json`; the hidden test (`scripts/evaluate_test.sh`, no arguments) does the same on held-out prompts. Interface: `briefing/evaluation.md`.
 
-## Reference-Only Extension
+## Not scored
 
-Downstream task quality remains in `scoring/reference.json` as reference-only context. It is not an active optimization target for this packaged reproduction because this workspace does not write a corresponding entry to `scoring/scores.json`.
+Paper Table 4 (summarization/translation quality) is kept in `reference.json` under `_paper_downstream_quality` for context; the unbiasedness constraint measures distribution preservation directly instead.

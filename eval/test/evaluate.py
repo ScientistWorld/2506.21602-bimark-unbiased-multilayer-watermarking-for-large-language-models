@@ -65,7 +65,7 @@ DAMAGE_LENGTHS = (25, 50, 100, 150, 200, 250, 300)
 TOP_K = 50
 TEMPERATURE = 1.0
 CAL_GRID = np.round(np.linspace(0.05, 0.95, 19), 4)
-PPL_SHIFT_TOL_PCT = 1.0      # |E[log-ppl] change| allowed, in percent of perplexity
+PPL_SHIFT_TOL_PCT = 0.5      # |E[log-ppl] change| allowed, in percent of perplexity
 RANK_BIAS_TOL_PCT = 0.5      # max calibration error of sampled-token quantiles, in points
 NOISE_ALLOWANCE_SE = 2.0     # tolerance is widened by this many standard errors
 Q_SUM_TOL = 1e-3
@@ -201,8 +201,9 @@ class PluginProcess:
         except (ValueError, UnicodeDecodeError) as exc:
             raise PluginError(f"plugin sent malformed status: {exc}") from exc
         if not isinstance(status, dict) or status.get("ok") is not True:
-            error = status.get("error") if isinstance(status, dict) else str(status)
-            raise PluginError(f"plugin error:\n{error}")
+            error = str(status.get("error") if isinstance(status, dict) else status)
+            lines = [line for line in error.splitlines() if line.strip()]
+            raise PluginError(f"plugin error: {lines[-1].strip()[:200] if lines else '?'}\n{error}")
         return status
 
     def tail(self) -> str:
@@ -612,12 +613,25 @@ def bias_summary(stats: dict[str, Any]) -> dict[str, float]:
     }
 
 
+def failure_reason(error: str) -> str:
+    """One informative line: the evaluator's message, plus the plugin's own
+    exception line when the plugin raised."""
+    lines = [line.strip() for line in error.splitlines() if line.strip()]
+    reason = lines[0] if lines else "failed"
+    if reason.endswith("plugin error:"):
+        cause = next((line for line in lines[1:] if re.match(r"^[A-Za-z_.]*(Error|Exception|Interrupt|Exit)\b", line)
+                      and not line.startswith("PluginError")), None)
+        if cause:
+            reason = f"{reason} {cause}"
+    return reason[:300]
+
+
 def score_record(record: dict[str, Any]) -> tuple[str, str, dict[str, dict[str, float]], dict[str, Any]]:
     """Return (status, reason, metrics-by-experiment, diagnostics) for one method."""
     diag: dict[str, Any] = {"role": record.get("role")}
     if record.get("error"):
         diag["error"] = record["error"]
-        return "failed", record["error"].splitlines()[0][:300], worst_metrics(), diag
+        return "failed", failure_reason(record["error"]), worst_metrics(), diag
 
     messages = {int(k): v for k, v in record["messages"].items()}
     per_cond: dict[tuple, list[float]] = collections.defaultdict(list)

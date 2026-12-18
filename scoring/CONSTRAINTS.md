@@ -2,25 +2,23 @@
 
 ## Model and Generation Setting
 
-Use the same base generation and evaluation setup as this reusable benchmark: the cached Qwen2.5-1.5B-Instruct model, temperature 1.0, top-50 sampling, and the artifact metadata needed by the public extractor. Do not switch to a larger model to improve extraction or quality scores.
+The evaluator owns the language model (Qwen2.5-1.5B-Instruct), the candidate set (top-50 at temperature 1, special tokens excluded), the sampling step, the output length and the text damage. A method only reweights the 50-candidate distribution at each step and decodes bits from text. Do not try to change these settings or the sampling.
 
 ## Data
 
-Use the tracked news-style prompt set in `data/prompts/news_prompts.jsonl` for the active clean extraction experiment. If extending to the reference-only secondary tasks, use the same documented datasets for all compared methods. Do not add external prompt corpora, task data, or human-labeled examples beyond the benchmark data.
+Develop on the public prompts in `data/prompts/c4_train_prompts.jsonl` (C4 RealNewsLike validation, documents 0-5999). Do not use other C4 RealNewsLike validation documents (the hidden prompts are drawn from them) or any evaluation outputs for fitting.
 
-## Evaluation
+## Unbiasedness
 
-Keep the active output lengths, message lengths, and metric definitions fixed. Perplexity should be computed with the same artifact-model setup used by this benchmark, and any future downstream metrics should use the same preprocessing across all methods.
+Averaged over secret keys, the reweighted distribution must equal the model's at every step. The evaluator measures the expected perplexity change and the rank calibration of every step exactly; beyond 0.5% / 0.5 points (+2 standard errors) the run is scored as failed in every metric.
 
-## Problem Formulation
+## Isolation
 
-The submitted system must remain an inference-time text watermarking method that embeds recoverable messages into generated text and supports extraction from text alone under the benchmark key assumptions. Methods that rely on post-hoc rewriting after generation, external classifiers trained on test outputs, or access to the generating model during detection are out of scope.
+Embedding and extraction run in separate processes. Extraction may use only the secret key, the message length and the text. Writing files, leaving processes running, or any other channel between the two phases makes the run fail; reading evaluator state is out of bounds.
 
 ## Compliance Checklist
 
-- [ ] Uses Qwen2.5-1.5B-Instruct, temperature 1.0, and top-50 sampling for active multi-bit generation experiments.
-- [ ] Uses only the tracked prompt set for active clean extraction, unless deliberately extending the benchmark to documented larger datasets for all methods.
-- [ ] Does not train or tune on evaluation outputs.
-- [ ] Reports every message length and output length required by `TARGETS.md`.
-- [ ] Uses the same perplexity and downstream metric preprocessing for all compared methods.
-- [ ] Detection/extraction does not require access to the generating model.
+- [ ] Method is a plugin `method/<name>/plugin.py` following `briefing/evaluation.md`.
+- [ ] Reweighting returns a valid distribution over the given candidates and is unbiased in expectation over keys.
+- [ ] Extraction uses only key, message length and token ids (no model access, no stored messages).
+- [ ] All fitted parameters are fitted on public train prompts only and stored on disk before evaluation.

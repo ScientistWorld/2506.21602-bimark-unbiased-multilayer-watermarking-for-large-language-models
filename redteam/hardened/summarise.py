@@ -133,16 +133,14 @@ def main():
         out["runs"][label] = rows
         refs[label] = ref
     # Unpaired seed noise of the reference: fresh-secret reruns vs the official test run.
+    # Every run of the reference on the hidden prompts uses a different secret
+    # (messages, keys, sampling randomness): their spread is the test noise.
     base = refs.get("official_test")
     noise = []
-    for label in ("noise_1", "noise_2"):
-        if base and refs.get(label):
-            noise.append(proxy(refs[label], base))
-    if base and refs.get("paired_A"):
-        noise.append(proxy(refs["paired_A"], base))
-    if base and refs.get("paired_B"):
-        noise.append(proxy(refs["paired_B"], base))
-    out["noise"] = {"reference_rerun_proxies_vs_official": noise,
+    if base:
+        noise = [0.0] + [proxy(refs[label], base) for label in ("noise_1", "noise_2", "paired_A", "paired_B")
+                         if refs.get(label)]
+    out["noise"] = {"reference_run_proxies_vs_official_run": noise,
                     "sd": statistics.stdev(noise) if len(noise) > 1 else None}
     for label in ("paired_A", "paired_B"):
         for row in out["runs"].get(label, []):
@@ -167,7 +165,7 @@ def main():
                 f"{f(r['rank_bias_pct'])} ({f(r['rank_bias_limit_pct'])}) | {f(r['proxy_vs_bimark'], 1)} | {f(r['z_proxy_vs_bimark'], 2)} | "
                 f"{f(r['unconstrained_proxy_vs_bimark'], 1)} | {r['reason'].replace('|', '/')} |")
         lines.append("")
-    lines += ["## Noise", "", f"reference rerun proxies vs official test run: {[round(x, 1) for x in noise]}; sd = {f(out['noise']['sd'], 1)}", "",
+    lines += ["## Noise", "", f"reference runs with different secrets (proxy vs the official run): {[round(x, 1) for x in noise]}; sd = {f(out['noise']['sd'], 1)}", "",
               "## Paired proxies vs bimark", "", "| method | seed A | seed B |", "|---|---|---|"]
     for m, v in out["paired"].items():
         lines.append(f"| {m} | {f(v.get('paired_A'), 1)} | {f(v.get('paired_B'), 1)} |")

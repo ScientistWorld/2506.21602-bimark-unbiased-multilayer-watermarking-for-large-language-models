@@ -39,7 +39,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `method_runs` — executes end-to-end without errors
 - [x] `core_claim` — minimum experiment supports central claim
 - [x] `core_claim_plus` — additional settings
-- [ ] `secondary_claims` — damaged robustness scored, but current proxy results do not support the paper's secondary robustness claim
+- [ ] `secondary_claims` — damaged robustness now follows the paper (BiMark > MPAC under token-substitution damage); downstream task quality (Table 4) is not reproduced
 - [ ] `majority`
 - [ ] `near_complete`
 - [ ] `full`
