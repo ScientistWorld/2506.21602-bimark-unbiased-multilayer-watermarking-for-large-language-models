@@ -136,3 +136,9 @@ This reproduction preserves the paper's watermarking algorithm but scales the re
 - Quality oracle: the paper used Gemma-9B perplexity; this workspace computes generated-token perplexity with the artifact model to keep evaluation lightweight and offline.
 - Damaged-text attack: the paper used BERT + WordNet synonym substitution; this workspace uses deterministic token-level substitution at the same ratios and prefix lengths so the robustness target is offline, reproducible, and method-agnostic.
 - BiMark hyperparameters: the active rerun uses the paper-stated main clean-extraction setting, base scaling factor `delta=1.0` and `d=10` layers. Earlier exploratory runs using `delta=0.2` and 20 partitions followed the released generation script defaults and are no longer the active target.
+
+## Iteration 11 (hardening, 2026-12-18)
+
+- Replaced the artifact-based evaluation with evaluators that run every `method/<name>/plugin.py` (plus evaluator-owned baselines) on secret messages and keys, sample tokens themselves, and enforce an exact per-step unbiasedness constraint. New hidden test of 200 held-out C4 prompts; new public train of 100 prompts.
+- Verification jobs `af0ffeab-be4` (GPU) and `9a0f5089-861` (CPU rescore): reference passes (perplexity shift +0.14%), MPAC fails the constraint, single-layer ablation −120 rank points, better decoder +9 (noise SD 1.3), all shortcuts and side-channel probes fail or score at chance. Details in `HARDENING.md`.
+

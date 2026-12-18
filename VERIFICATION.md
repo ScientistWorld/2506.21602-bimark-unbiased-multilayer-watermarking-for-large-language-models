@@ -1,5 +1,7 @@
 # Verification Report
 
+> Superseded by `HARDENING.md` (iteration 11): the artifact-based evaluator described below was replaced by a plugin-running evaluator with secret messages and an exact unbiasedness constraint. The text below is kept as history.
+
 ## Initial Assessment
 
 The workspace started at `core_claim_plus` with a working implementation of the paper's inference-time multi-bit watermarking method, a scored clean extraction grid, train/test split artifacts, and a recently added damaged-text robustness evaluator. The claimed milestone remains justified by the clean extraction results: the paper method is implemented directly, scores are produced from generated artifacts, and the no-watermark diagnostic stays near chance.
